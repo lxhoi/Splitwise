@@ -1,0 +1,28 @@
+# Splitwise redesign: where does $148 come from?
+
+A concept redesign of Splitwise for iOS. Splitwise tells you what you owe; this version shows the sum behind the number, on the same screen.
+
+| Trip | Settle up | Add expense |
+|---|---|---|
+| ![Trip screen](assets/after/home.png) | ![Settle up screen](assets/after/settle.png) | ![Add expense screen](assets/after/add.png) |
+
+## View it
+
+Open `index.html` for the case study (Vietnamese and English) or `prototype/index.html` for the prototype. There is nothing to install or build. It also works on GitHub Pages from the repository root.
+
+## Files
+
+- `index.html`, `styles.css`: the case study
+- `prototype/engine.js`: balances, splits and payment routes, in whole cents
+- `prototype/data.js`: the invented sample trip
+- `prototype/app.js`, `prototype/style.css`: the interface
+- `tests/engine.test.js`: run with `node --test tests/engine.test.js`
+- `docs/shots.mjs`: re-creates the screenshots in `assets/after` with `node docs/shots.mjs`
+
+## Status
+
+Self-initiated concept, not affiliated with Splitwise and not tested with users. The case study lists what is unproven.
+
+## Credits
+
+Screenshots in `assets/before` and `assets/refs` come from [Mobbin](https://mobbin.com) and belong to their owners. They are included for commentary. Typeface: Archivo (SIL OFL, licence in `assets/fonts`). Icons: Lucide (ISC).

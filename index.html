@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splitwise redesign: where does $148 come from?</title>
+<meta name="description" content="A concept redesign of Splitwise for iOS that shows the sum behind every balance.">
+<link rel="stylesheet" href="assets/fonts/archivo.css">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    var saved; try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var lang = saved || (navigator.language.indexOf("vi") === 0 ? "vi" : "en");
+    document.documentElement.lang = document.documentElement.dataset.lang = lang;
+  })();
+</script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top"><span><span lang="en">Splitwise for iOS, concept redesign, 2026</span><span lang="vi">Splitwise cho iOS, concept redesign, 2026</span></span>
+      <div class="lang" role="group" aria-label="Language"><button data-set="vi">Tiếng Việt</button><button data-set="en">English</button></div></div>
+    <div class="hero-grid">
+      <div>
+        <h1><span lang="en">Where does $148 come from?</span><span lang="vi">$148 này ở đâu ra?</span></h1>
+        <p class="lead"><span lang="en">Splitwise tells you what you owe. To check that number, its help centre sends you to a spreadsheet export. This redesign puts the sum on the screen, right where the number appears.</span><span lang="vi">Splitwise cho bạn biết mình nợ bao nhiêu. Muốn kiểm tra con số đó, trung tâm trợ giúp của họ hướng dẫn xuất bảng tính. Bản redesign này đưa phép tính lên màn hình, ngay chỗ con số xuất hiện.</span></p>
+        <p class="links"><a class="cta" href="#try"><span lang="en">Try the prototype</span><span lang="vi">Dùng thử prototype</span></a><a href="#limits"><span lang="en">What is still unproven</span><span lang="vi">Những gì chưa được chứng minh</span></a></p>
+      </div>
+      <div class="hero-crops">
+        <figure><div class="crop c-head"><img src="assets/before/group.webp" alt="Splitwise group header: Sam L. owes you $148.00, followed by a question mark icon"></div><figcaption><span lang="en">Today: the number has a question mark beside it.</span><span lang="vi">Hiện tại: cạnh con số là một dấu hỏi.</span></figcaption></figure>
+        <figure><div class="crop c-sum"><img src="assets/after/home.png" alt="Redesigned header: you owe $95.00. You paid $114.00 minus your share $209.00"></div><figcaption><span lang="en">Redesign: the sum sits under it.</span><span lang="vi">Bản mới: phép tính nằm ngay bên dưới.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap split">
+  <div class="text">
+    <h2><span lang="en">Adding up the screen gives $90</span><span lang="vi">Cộng cả màn hình chỉ được $90</span></h2>
+    <p><span lang="en">I took one Splitwise group screen from Mobbin and added up every row it shows for Alex, the account owner. The rows come to $90. The header says $148.</span><span lang="vi">Tôi lấy một màn hình nhóm Splitwise trên Mobbin rồi cộng mọi dòng đang hiện cho Alex, chủ tài khoản. Tổng là $90. Tiêu đề ghi $148.</span></p>
+    <p><span lang="en">Splitwise is probably right: older expenses sit below the fold. But Alex can only confirm that by scrolling, remembering seven amounts, and turning “lent” and “borrowed” into plus and minus.</span><span lang="vi">Nhiều khả năng Splitwise vẫn đúng, vì các khoản cũ hơn nằm phía dưới. Nhưng muốn chắc, Alex phải cuộn, nhớ bảy số tiền, rồi tự đổi “lent” và “borrowed” thành cộng và trừ.</span></p>
+    <p><span lang="en">Splitwise’s own help article on double-checking a balance recommends the activity feed, a desktop summary, or a spreadsheet export. That export has what the group screen lacks: one signed number per person, per expense.</span><span lang="vi">Bài trợ giúp của chính Splitwise về cách kiểm tra lại số dư gợi ý xem lịch sử hoạt động, mở bản tổng kết trên máy tính, hoặc xuất bảng tính. File xuất có đúng thứ màn hình nhóm thiếu: một con số có dấu cho mỗi người, ở mỗi khoản chi.</span> <a href="https://kb.splitwise.com/balances-and-expenses/how-can-i-double-check-my-balances"><span lang="en">Help article</span><span lang="vi">Bài trợ giúp</span></a></p>
+  </div>
+  <div class="evidence">
+    <figure class="shot before"><img src="assets/before/group.webp" alt="Splitwise group screen for Winter Trip with seven visible rows"><figcaption><a href="https://mobbin.com/screens/e0d16eba-18ae-4a6f-bd5a-0c7ac71d06c3">Splitwise, Mobbin</a></figcaption></figure>
+    <table>
+      <caption><span lang="en">The seven visible rows, oldest first</span><span lang="vi">Bảy dòng nhìn thấy, từ cũ đến mới</span></caption>
+      <thead><tr><th><span lang="en">Row</span><span lang="vi">Dòng</span></th><th><span lang="en">Change</span><span lang="vi">Thay đổi</span></th><th><span lang="en">Total</span><span lang="vi">Cộng dồn</span></th></tr></thead>
+      <tbody>
+      <tr><td>Hotel</td><td>+140.00</td><td>140.00</td></tr><tr><td>Groceries</td><td>−45.00</td><td>95.00</td></tr>
+      <tr><td>Taxi</td><td>+20.00</td><td>115.00</td></tr><tr><td>Souvenir</td><td>−20.00</td><td>95.00</td></tr>
+      <tr><td>Dinner</td><td>+27.50</td><td>122.50</td></tr><tr><td>Tour</td><td>−22.50</td><td>100.00</td></tr>
+      <tr><td>Sam paid you</td><td>−10.00</td><td>90.00</td></tr></tbody>
+      <tfoot><tr><th colspan="2"><span lang="en">Header says</span><span lang="vi">Tiêu đề ghi</span></th><td>148.00</td></tr></tfoot>
+    </table>
+  </div>
+</section>
+
+<section class="tint"><div class="wrap">
+  <h2 class="wide"><span lang="en">The same gap appears in three more places</span><span lang="vi">Lỗ hổng này lặp lại ở ba chỗ khác</span></h2>
+  <div class="three">
+    <figure><div class="crop c-friend"><img src="assets/before/record-done.webp" alt="Friend page after a payment, with a row reading Settle all balances, you borrowed $200.00" loading="lazy"></div>
+      <figcaption><h3><span lang="en">Paying looks like borrowing</span><span lang="vi">Trả nợ mà trông như vay thêm</span></h3><p><span lang="en">Alex pays John $180. The history then gains a second row: “Settle all balances”, with $200 marked as borrowed.</span><span lang="vi">Alex trả John $180. Lịch sử liền có thêm một dòng “Settle all balances”, ghi là vừa vay $200.</span> <a href="https://mobbin.com/flows/b4fc54bb-498a-4a9f-803c-dbd6f270ffaf">Mobbin</a></p></figcaption></figure>
+    <figure><div class="crop c-video"><img src="assets/before/balances.webp" alt="Group balances page with a video thumbnail explaining Simplify debts" loading="lazy"></div>
+      <figcaption><h3><span lang="en">Rerouting needs a video</span><span lang="vi">Đổi người nhận phải xem video</span></h3><p><span lang="en">“Simplify debts” can change who you pay. The balances page explains it with a video thumbnail and an on/off line, without your names or amounts.</span><span lang="vi">“Simplify debts” có thể đổi người bạn phải trả. Trang số dư giải thích bằng một video và dòng bật/tắt, không có tên hay số tiền của bạn.</span> <a href="https://mobbin.com/screens/a65c5e3d-efa0-456e-8cf2-dc87f760e198">Mobbin</a></p></figcaption></figure>
+    <figure><div class="crop c-add"><img src="assets/before/add.webp" alt="Add expense form with the button Paid by you and split equally" loading="lazy"></div>
+      <figcaption><h3><span lang="en">Save before you see the result</span><span lang="vi">Lưu xong mới thấy kết quả</span></h3><p><span lang="en">The form says “Paid by you and split equally”. What each person will owe is on another screen, behind that button.</span><span lang="vi">Form chỉ ghi “Paid by you and split equally”. Mỗi người sẽ nợ bao nhiêu thì nằm ở màn hình khác, sau nút đó.</span> <a href="https://mobbin.com/flows/f81af914-b22e-44a1-a1fc-8918505516f0">Mobbin</a></p></figcaption></figure>
+  </div>
+  <p class="principle"><span lang="en">So I worked with one rule: any number about money must open into the sum that made it.</span><span lang="vi">Vì vậy tôi làm theo một quy tắc: mọi con số về tiền đều phải mở ra được phép tính tạo nên nó.</span></p>
+</div></section>
+
+<section class="wrap split">
+  <div class="text">
+    <h2><span lang="en">Give every row a change and a balance</span><span lang="vi">Mỗi dòng có phần thay đổi và số dư</span></h2>
+    <p><span lang="en">The header is now a subtraction: what you paid, minus your share. Below it, each expense shows how it moved your balance and where the balance stood afterwards. The top row always matches the header.</span><span lang="vi">Phần đầu giờ là một phép trừ: số bạn đã trả, trừ phần của bạn. Bên dưới, mỗi khoản chi cho thấy số dư thay đổi bao nhiêu và còn lại bao nhiêu. Dòng trên cùng luôn khớp với tiêu đề.</span></p>
+    <p><span lang="en">Two apps on Mobbin already do half of this. Buddy writes its settle-up page as a short calculation. GoHenry prints the remaining balance under every transaction, as a bank statement does.</span><span lang="vi">Trên Mobbin có hai app đã làm được một nửa. Buddy trình bày trang thanh toán như một bài tính ngắn. GoHenry in số dư còn lại dưới mỗi giao dịch, giống sao kê ngân hàng.</span></p>
+    <dl><dt><span lang="en">Rejected</span><span lang="vi">Đã loại</span></dt><dd><span lang="en">Keeping the question mark and writing a better explanation behind it. The number would still be unverified for anyone who doesn’t tap.</span><span lang="vi">Giữ dấu hỏi và viết lời giải thích tốt hơn phía sau. Ai không bấm thì vẫn không kiểm tra được con số.</span></dd>
+    <dt><span lang="en">Cost</span><span lang="vi">Cái giá</span></dt><dd><span lang="en">The cover photo and the Charts, Totals, Whiteboard and Export buttons left this screen. I haven’t designed where they go.</span><span lang="vi">Ảnh bìa và các nút Charts, Totals, Whiteboard, Export rời khỏi màn hình này. Tôi chưa thiết kế chỗ mới cho chúng.</span></dd></dl>
+    <div class="refs"><a href="https://mobbin.com/screens/e1f4374b-33cc-4fcd-b282-b2a3ed6ed3b8"><img src="assets/refs/buddy.webp" alt="" loading="lazy">Buddy</a><a href="https://mobbin.com/screens/95fdc222-f604-49de-b181-e2d3b25fe4ab"><img src="assets/refs/gohenry.webp" alt="" loading="lazy">GoHenry</a></div>
+  </div>
+  <div class="phones"><figure class="shot"><img src="assets/after/expanded.png" alt="Redesigned trip screen with the Canyon tour row open, showing three shares of $60.00" loading="lazy"><figcaption><span lang="en">Opening a row shows how it was split.</span><span lang="vi">Mở một dòng để xem cách chia.</span></figcaption></figure></div>
+</section>
+
+<section class="wrap split">
+  <div class="text">
+    <h2><span lang="en">Explain the reroute with your own debts</span><span lang="vi">Giải thích việc đổi đường bằng chính khoản nợ của bạn</span></h2>
+    <p><span lang="en">In the sample trip you owe Khoa $106, but the app asks for $95. Mai owes you $8 and Linh owes you $3, so both pay Khoa instead. The settle page lists those three lines and the expenses behind each one.</span><span lang="vi">Trong chuyến đi mẫu, bạn nợ Khoa $106 nhưng app chỉ yêu cầu $95. Mai nợ bạn $8, Linh nợ bạn $3, nên cả hai trả thẳng cho Khoa. Trang thanh toán liệt kê ba dòng đó, kèm các khoản chi đứng sau từng dòng.</span></p>
+    <p><span lang="en">A switch compares both routes. The trip needs six payments one way and three the other, and nobody’s total changes. Revolut puts a similar option in its group settings; here it sits where you are about to pay.</span><span lang="vi">Một nút chuyển cho so sánh hai cách trả. Một cách cần sáu lần chuyển tiền, cách kia chỉ ba, và tổng của mỗi người không đổi. Revolut đặt tuỳ chọn tương tự trong cài đặt nhóm; ở đây nó nằm ngay chỗ bạn sắp trả tiền.</span></p>
+    <p><span lang="en">The page also says that Splitwise only records the payment before you confirm. Today that message comes after saving.</span><span lang="vi">Trang này cũng báo trước khi bạn xác nhận rằng Splitwise chỉ ghi nhận khoản trả. Hiện tại, lời nhắc đó chỉ xuất hiện sau khi lưu.</span></p>
+    <dl><dt><span lang="en">Rejected</span><span lang="vi">Đã loại</span></dt><dd><span lang="en">Dropping rerouting and showing only original debts. It explains itself, but doubles the payments in this trip.</span><span lang="vi">Bỏ hẳn việc đổi đường, chỉ hiện nợ gốc. Cách này không cần giải thích, nhưng chuyến đi này sẽ phải chuyển tiền gấp đôi số lần.</span></dd>
+    <dt><span lang="en">Cost</span><span lang="vi">Cái giá</span></dt><dd><span lang="en">There is more to read before paying. The button stays fixed at the bottom so people who trust the number can skip the rest.</span><span lang="vi">Phải đọc nhiều hơn trước khi trả. Nút xác nhận luôn cố định ở đáy để ai đã tin con số có thể bỏ qua phần còn lại.</span></dd></dl>
+    <div class="refs"><a href="https://mobbin.com/screens/9cefa3b7-4c45-4770-ae2f-9d45f86f4dd4"><img src="assets/refs/revolut.webp" alt="" loading="lazy">Revolut</a></div>
+  </div>
+  <div class="phones two"><figure class="shot"><img src="assets/after/settle.png" alt="Settle page: $106.00 owed to Khoa, minus $8.00 from Mai, minus $3.00 from Linh, equals $95.00" loading="lazy"><figcaption><span lang="en">How $106 becomes $95.</span><span lang="vi">Vì sao $106 thành $95.</span></figcaption></figure><figure class="shot"><img src="assets/after/original.png" alt="The same page showing the six original debts as arrows between four people" loading="lazy"><figcaption><span lang="en">The six original debts.</span><span lang="vi">Sáu khoản nợ gốc.</span></figcaption></figure></div>
+</section>
+
+<section class="wrap split">
+  <div class="text">
+    <h2><span lang="en">Show the new balance before saving</span><span lang="vi">Cho thấy số dư mới trước khi lưu</span></h2>
+    <p><span lang="en">Payer, people and shares are on one page. As you type, each share updates, and the line above the button shows your balance before and after: −$95 becomes −$59.</span><span lang="vi">Người trả, người tham gia và phần của mỗi người nằm chung một trang. Khi bạn gõ, từng phần cập nhật theo, và dòng phía trên nút cho thấy số dư trước và sau: −$95 thành −$59.</span></p>
+    <p><span lang="en">KOHO lists each person’s share before you add an expense. I added the effect on your overall balance, since that is the number people will later question.</span><span lang="vi">KOHO liệt kê phần của từng người trước khi thêm khoản chi. Tôi thêm phần ảnh hưởng tới số dư chung, vì đó là con số mà sau này người ta sẽ thắc mắc.</span></p>
+    <dl><dt><span lang="en">Rejected</span><span lang="vi">Đã loại</span></dt><dd><span lang="en">All five Splitwise split methods as icon tabs. The prototype covers equal shares and exact amounts.</span><span lang="vi">Đưa đủ năm cách chia của Splitwise vào hàng tab biểu tượng. Prototype chỉ có chia đều và nhập số tiền cụ thể.</span></dd>
+    <dt><span lang="en">Cost</span><span lang="vi">Cái giá</span></dt><dd><span lang="en">Percentages, shares and adjustments need another step, and groups larger than four need a different payer picker.</span><span lang="vi">Chia theo phần trăm, theo suất và điều chỉnh sẽ cần thêm một bước. Nhóm trên bốn người cần cách chọn người trả khác.</span></dd></dl>
+    <div class="refs"><a href="https://mobbin.com/screens/475292ac-19e3-4c1f-87f5-c75473e5db4b"><img src="assets/refs/koho.webp" alt="" loading="lazy">KOHO</a></div>
+  </div>
+  <div class="phones two"><figure class="shot before"><img src="assets/before/split.webp" alt="Splitwise screen asking how the expense was split, with four preset answers" loading="lazy"><figcaption><span lang="en">Today: results on a separate screen. </span><span lang="vi">Hiện tại: kết quả ở màn hình riêng. </span><a href="https://mobbin.com/screens/836c3b1f-c0f0-47c4-8b2a-e5fa9f9f5c27">Mobbin</a></figcaption></figure><figure class="shot"><img src="assets/after/add.png" alt="Redesigned add expense page with four $12.00 shares and a balance preview" loading="lazy"><figcaption><span lang="en">Redesign: shares and new balance together.</span><span lang="vi">Bản mới: phần chia và số dư mới cùng một chỗ.</span></figcaption></figure></div>
+</section>
+
+<section class="tint"><div class="wrap">
+  <h2 class="wide"><span lang="en">The first build repeated a mistake I was criticising</span><span lang="vi">Bản dựng đầu tiên lặp lại đúng lỗi tôi đang chê</span></h2>
+  <div class="fixes">
+    <div><div class="pair"><div class="crop c-toast"><img src="assets/process/done-v1.png" alt="First build: the Payment recorded message covers two rows" loading="lazy"></div><div class="crop c-toast2"><img src="assets/after/done.png" alt="Final build: the message has its own space below the list" loading="lazy"></div></div>
+    <p><span lang="en">Splitwise’s floating button hides the Hotel amount in the first screenshot. My “Payment recorded” message covered two rows the same way. It now takes its own space and the list ends above it.</span><span lang="vi">Ở ảnh đầu bài, nút nổi của Splitwise che mất số tiền dòng Hotel. Thông báo “Payment recorded” của tôi cũng che hai dòng y như vậy. Giờ nó có chỗ riêng, danh sách kết thúc phía trên nó.</span></p></div>
+    <div><div class="pair"><div class="crop c-wrap"><img src="assets/process/home-v1.png" alt="First build: three descriptions wrap onto a second line" loading="lazy"></div><div class="crop c-wrap2"><img src="assets/after/home.png" alt="Final build: every description fits on one line" loading="lazy"></div></div>
+    <p><span lang="en">Two money columns squeezed the descriptions, and three of six rows wrapped. I dropped “.00” from the amounts in the grey text and kept cents only in the columns you add up.</span><span lang="vi">Hai cột tiền làm phần mô tả bị chật, ba trên sáu dòng phải xuống hàng. Tôi bỏ “.00” ở các số trong dòng chữ xám, chỉ giữ số lẻ ở những cột cần cộng.</span></p></div>
+  </div>
+</div></section>
+
+<section class="wrap split try" id="try">
+  <div class="text">
+    <h2><span lang="en">Try to catch it out</span><span lang="vi">Thử bắt lỗi nó</span></h2>
+    <p><span lang="en">Every number is calculated live from the expense list. Three things worth trying:</span><span lang="vi">Mọi con số đều được tính trực tiếp từ danh sách chi tiêu. Ba việc nên thử:</span></p>
+    <ol><li><span lang="en">Find out why you pay Khoa $95 when you owe Khoa $106.</span><span lang="vi">Tìm xem vì sao bạn trả Khoa $95 trong khi đang nợ Khoa $106.</span></li>
+    <li><span lang="en">Add a $400 dinner that you paid for, and see who should pay whom now.</span><span lang="vi">Thêm một bữa tối $400 do bạn trả, rồi xem giờ ai phải trả ai.</span></li>
+    <li><span lang="en">Record the payment, then check that the top row matches the header.</span><span lang="vi">Ghi nhận khoản trả, rồi xem dòng trên cùng có khớp tiêu đề không.</span></li></ol>
+    <p><a class="cta dark" href="prototype/index.html"><span lang="en">Open full screen</span><span lang="vi">Mở toàn màn hình</span></a></p>
+  </div>
+  <div class="device"><iframe src="prototype/index.html" title="Splitwise redesign prototype" loading="lazy"></iframe></div>
+</section>
+
+<section class="wrap limits" id="limits">
+  <h2 class="wide"><span lang="en">What is still unproven</span><span lang="vi">Những gì chưa được chứng minh</span></h2>
+  <div class="cols">
+    <div><p><span lang="en">This is a self-initiated concept with no link to Splitwise. No users have tested it. The problems come from my review of screens published on Mobbin and from Splitwise’s help pages, so they are observations about the interface, and I can’t say how many people they affect.</span><span lang="vi">Đây là concept tự làm, không liên quan tới Splitwise. Chưa có người dùng nào thử. Các vấn đề được rút ra từ việc xem màn hình trên Mobbin và trang trợ giúp của Splitwise, nên đó là nhận xét về giao diện. Tôi không biết chúng ảnh hưởng tới bao nhiêu người.</span></p>
+    <p><span lang="en">What I could check is the arithmetic. Automated tests settle 300 random groups by both routes and confirm that everyone ends at zero.</span><span lang="vi">Phần tôi kiểm tra được là phép tính. Bộ test tự động thanh toán 300 nhóm ngẫu nhiên theo cả hai cách và xác nhận mọi người đều về 0.</span></p></div>
+    <div><p><span lang="en">The bet is that people pay sooner when they can check the number themselves. I would test it with people who already share costs, using their own app and this prototype:</span><span lang="vi">Điều tôi đặt cược là người ta sẽ trả sớm hơn khi tự kiểm tra được con số. Tôi sẽ thử với những người đang chia tiền chung, so app họ dùng với prototype này:</span></p>
+    <ul><li><span lang="en">Can they explain, in their own words, why they owe that amount?</span><span lang="vi">Họ có tự giải thích được vì sao mình nợ số đó không?</span></li><li><span lang="en">Can they find an expense that was entered wrongly, and how long does it take?</span><span lang="vi">Họ có tìm ra khoản bị nhập sai không, và mất bao lâu?</span></li><li><span lang="en">Does the running balance help, or do they read past it?</span><span lang="vi">Cột số dư cộng dồn có giúp gì không, hay họ lướt qua?</span></li></ul>
+    <p><span lang="en">Several currencies in one group, receipt scanning and groups above four people are not designed yet.</span><span lang="vi">Nhóm dùng nhiều loại tiền, quét hoá đơn và nhóm trên bốn người chưa được thiết kế.</span></p></div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><p><span lang="en">Splitwise and the other apps shown belong to their owners. Screenshots via Mobbin, used for commentary. The trip and the people in the prototype are invented.</span><span lang="vi">Splitwise và các app khác thuộc về chủ sở hữu tương ứng. Ảnh chụp màn hình lấy từ Mobbin, dùng để bình luận. Chuyến đi và nhân vật trong prototype là hư cấu.</span></p></footer>
+<script>
+  document.querySelectorAll("[data-set]").forEach(function (b) {
+    function sync() { b.setAttribute("aria-pressed", b.dataset.set === document.documentElement.dataset.lang); }
+    sync(); document.addEventListener("langchange", sync);
+    b.addEventListener("click", function () {
+      document.documentElement.lang = document.documentElement.dataset.lang = b.dataset.set;
+      try { localStorage.setItem("lang", b.dataset.set); } catch (e) {}
+      document.dispatchEvent(new Event("langchange"));
+    });
+  });
+</script>
+</body>
+</html>
