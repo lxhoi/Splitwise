@@ -26,6 +26,7 @@ Open `index.html` for the case study (Vietnamese and English) or `prototype/inde
 
 - Open `ios/SplitConcept.xcodeproj` in Xcode 16 or later and run it on an iPhone simulator (iOS 17+).
 - `ios/TripLedger` is a Swift package with the balance calculations. Test it with `swift test --package-path ios/TripLedger` (needs Xcode).
+- No Xcode? `ios/MacPreview/build.sh --open` builds the same views as a Mac app inside an iPhone frame. It needs macOS 15+ and the Command Line Tools (`xcode-select --install`). The app lands in `ios/MacPreview/.build`.
 
 ## Status
 

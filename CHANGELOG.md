@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
+- Bản xem thử trên Mac trong `ios/MacPreview`: chạy app SwiftUI trong khung iPhone 393 × 852 pt, build bằng `ios/MacPreview/build.sh`, không cần Xcode.
 - File `CHANGELOG.md` để ghi lại mọi thay đổi của dự án.
 - App SwiftUI trong `ios/` với ba màn hình: chuyến đi, thanh toán và thêm khoản chi. App dùng dữ liệu mẫu, không có backend.
 - Swift package `ios/TripLedger` chứa phần tính tiền, chuyển từ `prototype/engine.js`, kèm test.
