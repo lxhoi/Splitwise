@@ -197,7 +197,7 @@ Audit bản Splitwise iOS 25.10.1 qua ảnh chụp trên Mobbin. Kết quả ghi
 - [x] **Hiệu quả:** Có vấn đề. Đổi người trả và cách chia phải qua hai đến ba màn hình (UX-03).
 - [x] **Tối giản:** Có vấn đề. Nút nổi Add expense che số tiền trong danh sách (UX-05).
 - [ ] **Khắc phục lỗi:** Chưa đủ dữ liệu.
-- [x] **Trợ giúp:** Đạt một phần. Totals có trang giải thích thuật ngữ, còn Simplify debts chỉ có video.
+- [x] **Trợ giúp:** Có vấn đề. Totals có trang giải thích thuật ngữ, còn Simplify debts chỉ có video (UX-02).
 - [x] **Accessibility:** Có vấn đề. Chữ trắng trên nút Add expense đạt khoảng 3:1, dưới mức 4,5:1 của WCAG AA; icon thông báo chỉ khác nhau bằng màu (UX-06). Screen reader và phóng chữ: Chưa đủ dữ liệu.
 - [x] **Visual & content:** Có vấn đề. “You received $10.00” dùng cùng màu cam với “You owe” (UX-06).
 
