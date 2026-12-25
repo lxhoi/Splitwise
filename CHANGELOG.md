@@ -11,7 +11,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
-- Tài liệu Tuần 2 `docs/tuan-2-define-look-feel.md`: IA và sitemap đề xuất, bộ 36 thẻ card sorting, audit 7 đối thủ trên 4 sao, benchmarking, 6 insight, 3 user flow, moodboard và 2 Look. Card sorting với người thật và việc stakeholder chọn Look chưa làm.
+- Tài liệu Tuần 2 `docs/tuan-2-define-look-feel.md`: IA và sitemap đề xuất, bộ 36 thẻ card sorting, audit 7 đối thủ trên 4 sao, benchmarking, 6 insight, 3 user flow, moodboard và 2 Look. Card sorting với người thật và việc stakeholder chọn Look chưa làm. Cùng nội dung nằm ở trang “Tuần 2” trong file Figma SplitWise, thêm sitemap, sơ đồ flow, bộ thẻ, ảnh đối thủ, moodboard và 2 Look chỉnh sửa được.
 - File `CLAUDE.md` ghi các quy định làm việc của dự án.
 - Tài liệu Tuần 1 `docs/tuan-1-brief-function-list.md`: brief, function list và UX audit cho dự án redesign, dựa trên 65 flow Splitwise iOS trên Mobbin. Cùng nội dung được đặt trong file Figma SplitWise, gồm 5 frame “Tuần 1”.
 - Bản xem thử trên Mac trong `ios/MacPreview`: chạy app SwiftUI trong khung iPhone 393 × 852 pt, build bằng `ios/MacPreview/build.sh`, không cần Xcode.
