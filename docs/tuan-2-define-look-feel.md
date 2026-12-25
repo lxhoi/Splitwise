@@ -132,7 +132,7 @@ Nhóm module chỉ là điểm xuất phát; kết quả card sorting có thể 
 | LK-04 | Thiết kế Look A | “Statement”, 393 × 852 pt | Mentee | Xong |
 | LK-05 | Thiết kế Look B | “Trip line”, cùng màn hình và nội dung | Mentee | Xong |
 | LK-06 | Phân tích ưu và nhược điểm | So sánh hai Look theo cùng tiêu chí | Mentee | Xong |
-| LK-07 | Trình bày và chốt hướng | Review với stakeholder, ghi lại quyết định | Mentor, Mentee | Chờ stakeholder chọn |
+| LK-07 | Trình bày và chốt hướng | Review với stakeholder, ghi lại quyết định | Mentor, Mentee | Đã chọn Look B, ngày 25/12/2026 |
 
 ## C. Kết quả tuần 2
 
@@ -629,7 +629,7 @@ Số dư được vẽ thành một đường theo thời gian: mỗi bậc là 
 | Theo ràng buộc thương hiệu | Đủ | Đúng màu và ý nghĩa màu, đổi font |
 | Công sức làm tiếp | Nhỏ | Vừa |
 
-**Đề xuất:** chọn Look A làm nền, vì mục tiêu số 1 là dò và tin con số, và nó dùng được cho nhóm nhiều khoản chi. Có thể mang biểu đồ của Look B vào Summary. Nhận định về người mới và tốc độ dò lỗi là suy luận, cần thử với người dùng. **Quyết định của stakeholder:** chưa có.
+**Đề xuất:** chọn Look A làm nền, vì mục tiêu số 1 là dò và tin con số, và nó dùng được cho nhóm nhiều khoản chi. Có thể mang biểu đồ của Look B vào Summary. Nhận định về người mới và tốc độ dò lỗi là suy luận, cần thử với người dùng. **Quyết định của stakeholder:** chọn Look B, Trip line, ngày 25/12/2026.
 
 ## D. Checklist
 
@@ -653,7 +653,7 @@ Kết quả: **Đạt / Có vấn đề / Chưa đủ dữ liệu / Không áp d
 - [x] D2-03: Báo cáo Insight và Benchmarking, liên kết pain points tuần 1. **Đạt:** 6 insight.
 - [x] D2-04: User flow cho 3 tính năng, có happy path và edge case quan trọng. **Đạt**, chờ mentor review.
 - [x] D2-05: Moodboard và 2 Look, kèm phân tích ưu và nhược điểm. **Đạt.**
-- [ ] Hướng thị giác đã được stakeholder xác nhận. **Chưa.**
+- [x] Hướng thị giác đã được stakeholder xác nhận: Look B, Trip line, ngày 25/12/2026.
 
 ## E. Nguồn tham khảo
 

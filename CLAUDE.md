@@ -23,6 +23,10 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 - Card sorting: danh sách thẻ có mã (CS-02), thẻ xếp theo nhóm (CS-04), rồi tổng hợp thành IA (CS-05). Trong IA, mỗi module một tông màu, đậm ở cấp trên và nhạt dần ở cấp dưới.
 - User flow: vẽ dạng swimlane, mỗi làn một vai, làn Hệ thống ở trên cùng, có dải chặng ở đầu sơ đồ.
 
+## Hướng thị giác đã chốt
+
+- Look B, Trip line (chốt ngày 2026-12-25): khối xanh đậm có số dư lớn và biểu đồ bậc thang, thẻ khoản chi theo ngày, font Bricolage Grotesque.
+
 ## Nơi lưu
 
 - Tài liệu từng tuần: `docs/tuan-<số>-*.md`, và cùng nội dung trong file Figma của dự án.
