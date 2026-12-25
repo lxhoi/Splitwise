@@ -19,6 +19,8 @@ Open `index.html` for the case study (Vietnamese and English) or `prototype/inde
 - `tests/engine.test.js`: run with `node --test tests/engine.test.js`
 - `docs/shots.mjs`: re-creates the screenshots in `assets/after` with `node docs/shots.mjs`
 - `docs/tuan-1-brief-function-list.md`: week 1 brief, function list and UX audit (in Vietnamese)
+- `docs/tuan-2-define-look-feel.md`: week 2 information architecture, competitor audit, insights, user flows and two visual directions (in Vietnamese)
+- `CLAUDE.md`: working rules for this project (in Vietnamese)
 - `CHANGELOG.md`: every change to the project, newest first (in Vietnamese)
 
 ## iOS app
