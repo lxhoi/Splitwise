@@ -460,7 +460,7 @@ Dự án là concept nên business goal lấy từ mục tiêu ở tuần 1. Ba 
 
 #### Look A: Statement
 
-Màn hình đọc như một bảng sao kê. Phép tính viết thành cột dọc, thẳng hàng với cột Balance của danh sách, nên mắt đi thẳng từ khoản chi đầu tiên tới số −$95.00.
+Màn hình đọc như một bảng sao kê. Phép tính viết thành cột dọc, thẳng hàng với cột Balance của danh sách. Danh sách bắt đầu từ “Trip starts $0.00”, nên cộng từ dưới lên sẽ ra đúng −$95.00.
 
 - **Layout:** một cột, đường kẻ mảnh, không thẻ; hai cột số Change và Balance.
 - **Màu:** nền trắng, chữ #10231F, chỉ số tiền có màu; nút chính #0B3B33.
@@ -470,10 +470,10 @@ Màn hình đọc như một bảng sao kê. Phép tính viết thành cột d�
 
 #### Look B: Trip line
 
-Số dư được vẽ thành một đường theo thời gian: mỗi cột là số dư sau một khoản chi. Người dùng thấy ngay khoản nào kéo mình xuống và khoản nào kéo lên.
+Số dư được vẽ thành một đường theo thời gian: mỗi bậc là số dư sau một khoản chi. Người dùng thấy ngay khoản nào kéo mình xuống và khoản nào kéo lên.
 
 - **Layout:** nửa trên là khối xanh đậm với số lớn và biểu đồ; nửa dưới là thẻ theo ngày, có ảnh đại diện người trả.
-- **Màu:** khối #0B3B33, nền danh sách #E3EFE9, thẻ trắng; cam nhạt #FFB48A cho số nợ và nút chính trên nền tối.
+- **Màu:** khối #0B3B33, nền danh sách #E3EFE9, thẻ trắng; cam nhạt #FFB48A cho số nợ trên nền tối và cho nút Settle.
 - **Typography:** Bricolage Grotesque, tiêu đề và số có nét riêng.
 - **Ưu điểm:** hiểu bằng mắt trước khi đọc số; có nhận diện riêng; thấy rõ ai trả.
 - **Nhược điểm:** biểu đồ chỉ rõ với khoảng 3 đến 12 khoản, danh sách dài phải gộp theo ngày; số trong thẻ khó dò theo cột hơn; font mới nằm ngoài ràng buộc Archivo; thêm việc làm component.
