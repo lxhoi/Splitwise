@@ -19,6 +19,13 @@ Open `index.html` for the case study (Vietnamese and English) or `prototype/inde
 - `tests/engine.test.js`: run with `node --test tests/engine.test.js`
 - `docs/shots.mjs`: re-creates the screenshots in `assets/after` with `node docs/shots.mjs`
 
+## iOS app
+
+`ios/` holds a SwiftUI version of the three screens. It has no backend: the sample trip is built in and changes are saved on the device.
+
+- Open `ios/SplitConcept.xcodeproj` in Xcode 16 or later and run it on an iPhone simulator (iOS 17+).
+- `ios/TripLedger` is a Swift package with the balance calculations. Test it with `swift test --package-path ios/TripLedger` (needs Xcode).
+
 ## Status
 
 Self-initiated concept, not affiliated with Splitwise and not tested with users. The case study lists what is unproven.
