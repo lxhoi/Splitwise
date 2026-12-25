@@ -18,6 +18,11 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 
 - Thông tin chưa xác minh ghi "Cần kiểm chứng". Không tự tạo kết quả phỏng vấn, card sorting hay ý kiến stakeholder.
 
+## Format trong Figma
+
+- Card sorting: danh sách thẻ có mã (CS-02), thẻ xếp theo nhóm (CS-04), rồi tổng hợp thành IA (CS-05). Trong IA, mỗi module một tông màu, đậm ở cấp trên và nhạt dần ở cấp dưới.
+- User flow: vẽ dạng swimlane, mỗi làn một vai, làn Hệ thống ở trên cùng, có dải chặng ở đầu sơ đồ.
+
 ## Nơi lưu
 
 - Tài liệu từng tuần: `docs/tuan-<số>-*.md`, và cùng nội dung trong file Figma của dự án.

@@ -1,0 +1,1642 @@
+{
+ "ia": [
+  [
+   "Nhóm",
+   "TAB",
+   [
+    [
+     [
+      "GR-01",
+      "Xem danh sách nhóm",
+      0,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "GR-02",
+      "Tạo nhóm mới",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "GR-04",
+      "Xem tôi đang nợ hay được nợ",
+      1,
+      0
+     ],
+     [
+      [
+       "GR-05",
+       "Xem vì sao tôi nợ số này",
+       1,
+       0
+      ],
+      [
+       "GR-06",
+       "Mở nhanh cách chia",
+       0,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "GR-07",
+      "Xem số dư của mọi người",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "IA-03",
+      "Group info",
+      0,
+      0
+     ],
+     [
+      [
+       "GR-03",
+       "Mời người vào nhóm",
+       1,
+       0
+      ],
+      [
+       "SE-G2",
+       "Quản lý thành viên",
+       0,
+       0
+      ],
+      [
+       "GR-08",
+       "Ghi chú chung của nhóm",
+       1,
+       0
+      ],
+      [
+       "SE-G1",
+       "Sửa thông tin nhóm",
+       0,
+       0
+      ],
+      [
+       "SE-G5",
+       "Nhắc thanh toán định kỳ",
+       0,
+       1
+      ],
+      [
+       "SE-G6",
+       "Cảnh báo số dư",
+       0,
+       1
+      ],
+      [
+       "SE-G7",
+       "Rời nhóm",
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Khoản chi",
+   "TRONG NHÓM",
+   [
+    [
+     [
+      "EX-01",
+      "Thêm khoản chi",
+      1,
+      0
+     ],
+     [
+      [
+       "EX-02",
+       "Xem số dư trước và sau",
+       0,
+       0
+      ],
+      [
+       "EX-03",
+       "Chọn ai đã trả",
+       1,
+       0
+      ],
+      [
+       "EX-04",
+       "Chia đều",
+       0,
+       0
+      ],
+      [
+       "EX-05",
+       "Đổi cách chia",
+       1,
+       0
+      ],
+      [
+       "EX-06",
+       "Chia theo phần trăm",
+       1,
+       0
+      ],
+      [
+       "EX-07",
+       "Đặt khoản lặp lại hằng tháng",
+       1,
+       0
+      ],
+      [
+       "EX-08",
+       "Chọn nhóm, danh mục, ghi chú",
+       0,
+       0
+      ],
+      [
+       "EX-09",
+       "Đổi tiền tệ của khoản chi",
+       0,
+       0
+      ],
+      [
+       "SE-G4",
+       "Cách chia mặc định",
+       0,
+       1
+      ],
+      [
+       "EX-13",
+       "Hoàn tác vừa lưu",
+       0,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "RC-01",
+      "Quét hóa đơn",
+      1,
+      1
+     ],
+     [
+      [
+       "RC-02",
+       "Kiểm tra từng món",
+       0,
+       1
+      ],
+      [
+       "RC-03",
+       "Thêm khoản điều chỉnh",
+       0,
+       1
+      ],
+      [
+       "RC-04",
+       "Gán món cho từng người",
+       1,
+       1
+      ],
+      [
+       "RC-05",
+       "Nhập giao dịch từ ngân hàng, thẻ",
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      "EX-10",
+      "Xem chi tiết khoản chi",
+      0,
+      0
+     ],
+     [
+      [
+       "EX-11",
+       "Sửa khoản chi",
+       1,
+       0
+      ],
+      [
+       "EX-12",
+       "Khôi phục khoản đã xóa",
+       1,
+       0
+      ],
+      [
+       "EX-14",
+       "Bình luận về một khoản",
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Thanh toán",
+   "TRONG NHÓM",
+   [
+    [
+     [
+      "BL-01",
+      "Xem tôi phải trả ai",
+      1,
+      0
+     ],
+     [
+      [
+       "BL-02",
+       "Xem vì sao phải trả người này",
+       1,
+       0
+      ],
+      [
+       "BL-03",
+       "Gộp nợ để chuyển ít lần hơn",
+       1,
+       0
+      ],
+      [
+       "SE-G3",
+       "Bật/tắt đơn giản hóa nợ",
+       0,
+       0
+      ],
+      [
+       "BL-06",
+       "Trả một phần",
+       1,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "BL-04",
+      "Ghi lại là tôi đã trả",
+      1,
+      0
+     ],
+     [
+      [
+       "BL-05",
+       "Hoàn tác thanh toán vừa ghi",
+       0,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "BL-07",
+      "Xem, sửa, xóa lần thanh toán",
+      0,
+      0
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "Tổng kết",
+   "TRONG NHÓM",
+   [
+    [
+     [
+      "ST-01",
+      "Xem cả nhóm đã tiêu bao nhiêu",
+      1,
+      0
+     ],
+     [
+      [
+       "ST-02",
+       "Xem số liệu bổ sung",
+       0,
+       1
+      ]
+     ]
+    ],
+    [
+     [
+      "ST-03",
+      "Xem biểu đồ chi tiêu",
+      1,
+      1
+     ],
+     []
+    ],
+    [
+     [
+      "ST-04",
+      "Tìm khoản chi cũ",
+      1,
+      1
+     ],
+     []
+    ],
+    [
+     [
+      "ST-05",
+      "Xuất dữ liệu",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "ST-06",
+      "Quy đổi về một loại tiền",
+      1,
+      1
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "Bạn bè",
+   "TAB",
+   [
+    [
+     [
+      "FR-01",
+      "Xem ai đang nợ tôi",
+      1,
+      0
+     ],
+     [
+      [
+       "FR-04",
+       "Lọc bạn bè",
+       0,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "FR-02",
+      "Thêm bạn",
+      0,
+      0
+     ],
+     [
+      [
+       "FR-03",
+       "Thêm bạn bằng mã QR",
+       0,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "FR-05",
+      "Xem số dư với một người",
+      1,
+      0
+     ],
+     [
+      [
+       "FR-06",
+       "Nhắc bạn trả tiền",
+       1,
+       0
+      ],
+      [
+       "FR-07",
+       "Chặn một người",
+       1,
+       0
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Hoạt động",
+   "TAB",
+   [
+    [
+     [
+      "AC-01",
+      "Xem ai vừa sửa gì",
+      1,
+      0
+     ],
+     [
+      [
+       "AC-02",
+       "Mở từ nhật ký",
+       0,
+       0
+      ]
+     ]
+    ]
+   ]
+  ],
+  [
+   "Tài khoản",
+   "TAB",
+   [
+    [
+     [
+      "SE-A1",
+      "Sửa hồ sơ",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "SE-A2",
+      "Quyền riêng tư",
+      0,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "SE-A3",
+      "Đóng tài khoản",
+      0,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "SE-N1",
+      "Chọn thông báo muốn nhận",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "SE-S1",
+      "Khóa app bằng Face ID",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "SE-P1",
+      "Đổi hoặc hủy gói Pro",
+      1,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "AU-06",
+      "Đăng xuất",
+      0,
+      0
+     ],
+     []
+    ]
+   ]
+  ],
+  [
+   "Truy cập",
+   "TRƯỚC KHI VÀO APP",
+   [
+    [
+     [
+      "AU-01",
+      "Đăng ký tài khoản",
+      0,
+      0
+     ],
+     [
+      [
+       "AU-02",
+       "Chọn tiền tệ mặc định",
+       0,
+       0
+      ],
+      [
+       "AU-03",
+       "Giới thiệu sau đăng ký",
+       0,
+       0
+      ]
+     ]
+    ],
+    [
+     [
+      "AU-04",
+      "Đăng nhập",
+      0,
+      0
+     ],
+     []
+    ],
+    [
+     [
+      "AU-05",
+      "Quên mật khẩu",
+      0,
+      0
+     ],
+     []
+    ]
+   ]
+  ]
+ ],
+ "insight": [
+  [
+   "Giải thích số dư",
+   [
+    [
+     "IN-01 · Phép tính bằng số thật",
+     "Buddy tính ra số nợ qua ba bước, có số thật.",
+     "Đặt phép tính ngay dưới số dư, thêm số dư sau mỗi khoản.",
+     "GR-04 · GR-05",
+     "https://mobbin.com/flows/9a6f51d4-b8c6-4863-889c-c55c418a19c5"
+    ],
+    [
+     "IN-05 · Nút theo chiều nợ",
+     "Monzo chỉ hiện Send reminder với người nợ mình.",
+     "Đang nợ thì hiện Settle, được nợ thì hiện Remind.",
+     "BL-01 · FR-06",
+     "https://mobbin.com/flows/c71be1b2-24c0-4470-b64e-f13bcfa8e4ca"
+    ]
+   ]
+  ],
+  [
+   "Thanh toán",
+   [
+    [
+     "IN-02 · Giải thích lúc sắp trả",
+     "Vipps đặt câu hỏi “vì sao” ngay dưới nút Pay.",
+     "Chuyển đơn giản hóa nợ từ cài đặt vào Settle up (IA-01).",
+     "BL-02 · BL-03 · SE-G3",
+     "https://mobbin.com/flows/91de0fd0-fc41-4b48-9b2c-a0d359f8a81b"
+    ],
+    [
+     "IN-04 · Ghi nhận khác chuyển tiền",
+     "Revolut ghi “Marked as paid” trên từng khoản.",
+     "Mỗi lần trả là một dòng, báo trước khi xác nhận.",
+     "BL-04 · BL-07",
+     "https://mobbin.com/flows/dc26942b-ed7e-4fdd-a056-16717405a3d6"
+    ]
+   ]
+  ],
+  [
+   "Khoản chi và bạn bè",
+   [
+    [
+     "IN-03 · Một màn hình",
+     "Venmo hiện phần từng người ngay trên form.",
+     "Gom người trả, người chia và từng phần vào EX-01.",
+     "EX-02 · EX-03 · EX-05",
+     "https://mobbin.com/flows/0e623600-cf40-4591-b6a4-608a08e6c888"
+    ],
+    [
+     "IN-06 · Hệ quả cạnh nút",
+     "Vipps ghi hệ quả ngay dưới Leave settlement.",
+     "Ghi hệ quả và số dư còn lại dưới nút Block.",
+     "FR-07 · SE-G7",
+     "https://mobbin.com/flows/94986dcb-af94-4462-bd71-69515d87f43c"
+    ]
+   ]
+  ]
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "t": "Flow 01 · Thêm khoản chi",
+   "s": "Từ lúc mở nhóm đến khi mọi người thấy số dư mới. EX-01 đến EX-05, EX-13",
+   "lanes": [
+    [
+     "Hệ thống",
+     "Tính toán,\nkiểm tra, lưu",
+     2
+    ],
+    [
+     "Thành viên\n(bạn)",
+     "Nhập khoản chi,\nchọn cách chia",
+     2
+    ],
+    [
+     "Thành viên\nkhác",
+     "Người có phần\ntrong khoản chi",
+     2
+    ]
+   ],
+   "ph": [
+    [
+     "01A · Nhập khoản chi",
+     0,
+     3
+    ],
+    [
+     "01B · Chia tiền",
+     4,
+     6
+    ],
+    [
+     "01C · Kiểm tra và lưu",
+     7,
+     9
+    ],
+    [
+     "01D · Báo cho nhóm",
+     10,
+     12
+    ]
+   ],
+   "n": {
+    "S": [
+     "s",
+     "Màn hình\nnhóm",
+     0,
+     1,
+     0
+    ],
+    "A": [
+     "a",
+     "Bấm Add expense",
+     1,
+     1,
+     0
+    ],
+    "B": [
+     "a",
+     "Nhập số tiền\nvà nội dung",
+     2,
+     1,
+     0
+    ],
+    "C": [
+     "a",
+     "Chọn người trả\nvà người chia",
+     3,
+     1,
+     0
+    ],
+    "D": [
+     "d",
+     "Chia đều?",
+     4,
+     1,
+     0
+    ],
+    "H": [
+     "a",
+     "Nhập số tiền\ntừng người",
+     5,
+     1,
+     1
+    ],
+    "I": [
+     "d",
+     "Các phần\nkhớp tổng?",
+     5,
+     0,
+     1
+    ],
+    "X1": [
+     "x",
+     "Báo “$4.00 left to split”\nKhóa nút lưu",
+     6,
+     0,
+     1
+    ],
+    "G": [
+     "a",
+     "Tính phần từng người\nNgười trả nhận xu lẻ",
+     5,
+     0,
+     0
+    ],
+    "J": [
+     "a",
+     "Hiện số dư\ntrước và sau khi lưu",
+     7,
+     0,
+     0
+    ],
+    "K": [
+     "a",
+     "Xem lại và bấm Save",
+     7,
+     1,
+     0
+    ],
+    "N": [
+     "d",
+     "Có mạng?",
+     8,
+     0,
+     1
+    ],
+    "X2": [
+     "x",
+     "Lưu trên máy, ghi\n“Waiting to sync”",
+     8,
+     0,
+     0
+    ],
+    "M": [
+     "a",
+     "Cập nhật số dư\ncủa cả nhóm",
+     9,
+     0,
+     1
+    ],
+    "P": [
+     "a",
+     "Thấy số dư mới\nCó nút Undo 6 giây",
+     9,
+     1,
+     0
+    ],
+    "E": [
+     "e",
+     "Đã lưu",
+     9,
+     1,
+     1
+    ],
+    "Q": [
+     "a",
+     "Nhận thông báo\ncó khoản chi mới",
+     10,
+     2,
+     0
+    ],
+    "R": [
+     "d",
+     "Đã có\ntài khoản?",
+     11,
+     2,
+     0
+    ],
+    "T": [
+     "e",
+     "Thấy trong\nActivity",
+     12,
+     2,
+     0
+    ],
+    "U": [
+     "x",
+     "Hiện là Invited\nNhận lời mời tham gia",
+     11,
+     2,
+     1
+    ]
+   },
+   "e": [
+    [
+     "S",
+     "A"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D"
+    ],
+    [
+     "D",
+     "G",
+     "Có",
+     "y",
+     "vh"
+    ],
+    [
+     "D",
+     "H",
+     "Không",
+     "n",
+     "vh"
+    ],
+    [
+     "H",
+     "I"
+    ],
+    [
+     "I",
+     "G",
+     "Có",
+     "y"
+    ],
+    [
+     "I",
+     "X1",
+     "Không",
+     "n"
+    ],
+    [
+     "X1",
+     "H",
+     "",
+     "d",
+     "vh"
+    ],
+    [
+     "G",
+     "J"
+    ],
+    [
+     "J",
+     "K"
+    ],
+    [
+     "K",
+     "N",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "N",
+     "M",
+     "Có",
+     "y"
+    ],
+    [
+     "N",
+     "X2",
+     "Không",
+     "n"
+    ],
+    [
+     "X2",
+     "M",
+     "Có mạng lại",
+     "d",
+     "hv"
+    ],
+    [
+     "M",
+     "P"
+    ],
+    [
+     "P",
+     "E"
+    ],
+    [
+     "M",
+     "Q",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "Q",
+     "R"
+    ],
+    [
+     "R",
+     "T",
+     "Có",
+     "y"
+    ],
+    [
+     "R",
+     "U",
+     "Không",
+     "n"
+    ]
+   ]
+  },
+  {
+   "id": "F2",
+   "t": "Flow 02 · Thanh toán",
+   "s": "Ví dụ nhóm Đà Lạt trip: nợ gốc $106 với Khoa, gộp nợ còn $95. Nhánh trong và ngoài nhóm dùng số của lỗi UX-08. BL-01 đến BL-07",
+   "lanes": [
+    [
+     "Hệ thống",
+     "Tính toán,\nkiểm tra, lưu",
+     2
+    ],
+    [
+     "Người nợ\n(bạn)",
+     "Xem phải trả ai,\nghi lại đã trả",
+     2
+    ],
+    [
+     "Người nhận\n(Khoa)",
+     "Kiểm tra đã\nnhận tiền",
+     2
+    ]
+   ],
+   "ph": [
+    [
+     "02A · Xem phải trả ai",
+     0,
+     4
+    ],
+    [
+     "02B · Hiểu vì sao",
+     5,
+     6
+    ],
+    [
+     "02C · Trả và ghi nhận",
+     7,
+     9
+    ],
+    [
+     "02D · Người nhận kiểm tra",
+     10,
+     12
+    ]
+   ],
+   "n": {
+    "S": [
+     "s",
+     "Màn hình\nnhóm",
+     0,
+     1,
+     0
+    ],
+    "A": [
+     "a",
+     "Bấm Settle $95.00",
+     1,
+     1,
+     0
+    ],
+    "B": [
+     "a",
+     "Gộp nợ,\ntính khoản phải trả",
+     1,
+     0,
+     1
+    ],
+    "C": [
+     "d",
+     "Nợ cả\nngoài nhóm?",
+     2,
+     0,
+     1
+    ],
+    "X1": [
+     "x",
+     "Bù trừ: $200 trong nhóm\n− $20 ngoài nhóm = $180",
+     2,
+     0,
+     0
+    ],
+    "D": [
+     "d",
+     "Nợ mấy\nngười?",
+     3,
+     0,
+     1
+    ],
+    "G": [
+     "a",
+     "Chọn một khoản",
+     3,
+     1,
+     0
+    ],
+    "H": [
+     "a",
+     "Thấy trả ai, bao nhiêu\nSửa số để trả một phần",
+     4,
+     1,
+     0
+    ],
+    "I": [
+     "d",
+     "Muốn biết\nvì sao?",
+     5,
+     1,
+     0
+    ],
+    "J": [
+     "a",
+     "Mở “How we got $95”",
+     5,
+     1,
+     1
+    ],
+    "K": [
+     "a",
+     "So sánh gộp nợ\nvà nợ gốc",
+     6,
+     1,
+     1
+    ],
+    "M": [
+     "a",
+     "Đọc “This records a payment.\nSend the money first.”",
+     6,
+     1,
+     0
+    ],
+    "N": [
+     "a",
+     "Chuyển tiền bằng\napp ngân hàng",
+     7,
+     1,
+     0
+    ],
+    "O": [
+     "a",
+     "Bấm Record payment",
+     8,
+     1,
+     0
+    ],
+    "P": [
+     "d",
+     "Đã có người\nghi khoản này?",
+     8,
+     0,
+     1
+    ],
+    "X2": [
+     "x",
+     "Hỏi: “Khoa recorded\n$95 today”",
+     8,
+     0,
+     0
+    ],
+    "Q": [
+     "d",
+     "Cùng một\nlần trả?",
+     9,
+     0,
+     0
+    ],
+    "R": [
+     "a",
+     "Giữ dòng đã có,\nkhông ghi thêm",
+     10,
+     0,
+     0
+    ],
+    "T": [
+     "a",
+     "Ghi một dòng Payment\nCập nhật số dư",
+     9,
+     0,
+     1
+    ],
+    "U": [
+     "a",
+     "Thấy “You're settled up”\nCó nút Undo 6 giây",
+     9,
+     1,
+     0
+    ],
+    "E": [
+     "e",
+     "Đã ghi",
+     9,
+     1,
+     1
+    ],
+    "V": [
+     "a",
+     "Nhận thông báo\n“You recorded $95”",
+     10,
+     2,
+     0
+    ],
+    "W": [
+     "d",
+     "Đã nhận\ntiền?",
+     11,
+     2,
+     0
+    ],
+    "Y": [
+     "e",
+     "Khớp sổ",
+     12,
+     2,
+     0
+    ],
+    "Z": [
+     "x",
+     "Mở Payment để\nbình luận hoặc xóa",
+     11,
+     2,
+     1
+    ]
+   },
+   "e": [
+    [
+     "S",
+     "A"
+    ],
+    [
+     "A",
+     "B"
+    ],
+    [
+     "B",
+     "C"
+    ],
+    [
+     "C",
+     "D",
+     "Không",
+     "n"
+    ],
+    [
+     "C",
+     "X1",
+     "Có",
+     "y"
+    ],
+    [
+     "X1",
+     "D",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "D",
+     "H",
+     "Một",
+     "",
+     "hv"
+    ],
+    [
+     "D",
+     "G",
+     "Nhiều",
+     ""
+    ],
+    [
+     "G",
+     "H"
+    ],
+    [
+     "H",
+     "I"
+    ],
+    [
+     "I",
+     "M",
+     "Không",
+     "n"
+    ],
+    [
+     "I",
+     "J",
+     "Có",
+     "y"
+    ],
+    [
+     "J",
+     "K"
+    ],
+    [
+     "K",
+     "M"
+    ],
+    [
+     "M",
+     "N"
+    ],
+    [
+     "N",
+     "O"
+    ],
+    [
+     "O",
+     "P"
+    ],
+    [
+     "P",
+     "T",
+     "Không",
+     "n"
+    ],
+    [
+     "P",
+     "X2",
+     "Có",
+     "y"
+    ],
+    [
+     "X2",
+     "Q"
+    ],
+    [
+     "Q",
+     "R",
+     "Có",
+     "y"
+    ],
+    [
+     "Q",
+     "T",
+     "Không",
+     "n"
+    ],
+    [
+     "T",
+     "U"
+    ],
+    [
+     "U",
+     "E"
+    ],
+    [
+     "T",
+     "V",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "V",
+     "W"
+    ],
+    [
+     "W",
+     "Y",
+     "Có",
+     "y"
+    ],
+    [
+     "W",
+     "Z",
+     "Không",
+     "n"
+    ]
+   ]
+  },
+  {
+   "id": "F3",
+   "t": "Flow 03 · Kiểm tra số dư và sửa khoản sai",
+   "s": "Bắt đầu từ câu hỏi “sao tôi nợ số này?” (UX-01). GR-04 đến GR-06, EX-10 đến EX-14",
+   "lanes": [
+    [
+     "Hệ thống",
+     "Tính toán,\nkiểm tra, lưu",
+     2
+    ],
+    [
+     "Thành viên\n(bạn)",
+     "Dò số dư,\nsửa khoản sai",
+     2
+    ],
+    [
+     "Người tạo\nkhoản chi",
+     "Được báo khi\nkhoản bị đổi",
+     2
+    ]
+   ],
+   "ph": [
+    [
+     "03A · Đọc số dư",
+     0,
+     2
+    ],
+    [
+     "03B · Tìm khoản sai",
+     3,
+     6
+    ],
+    [
+     "03C · Sửa và lưu",
+     7,
+     9
+    ],
+    [
+     "03D · Báo cho người tạo",
+     10,
+     12
+    ]
+   ],
+   "n": {
+    "S": [
+     "s",
+     "Danh sách\nnhóm",
+     0,
+     1,
+     0
+    ],
+    "B": [
+     "a",
+     "Tính số dư và số dư\nsau mỗi khoản",
+     0,
+     0,
+     1
+    ],
+    "A": [
+     "a",
+     "Mở nhóm, đọc số dư\nvà phép tính",
+     1,
+     1,
+     0
+    ],
+    "C": [
+     "d",
+     "Đúng như\nnghĩ?",
+     2,
+     1,
+     0
+    ],
+    "E1": [
+     "e",
+     "Yên tâm",
+     2,
+     1,
+     1
+    ],
+    "D": [
+     "a",
+     "Dò cột Balance\ntừng khoản",
+     3,
+     1,
+     0
+    ],
+    "F": [
+     "d",
+     "Thấy\nkhoản lạ?",
+     4,
+     1,
+     0
+    ],
+    "X1": [
+     "x",
+     "Mở Earlier để xem\ncác tháng trước",
+     4,
+     1,
+     1
+    ],
+    "G": [
+     "a",
+     "Mở tại chỗ: ai trả,\nchia thế nào",
+     5,
+     1,
+     0
+    ],
+    "H": [
+     "d",
+     "Nhập sai?",
+     6,
+     1,
+     0
+    ],
+    "E2": [
+     "e",
+     "Đã hiểu\nsố dư",
+     6,
+     1,
+     1
+    ],
+    "I": [
+     "a",
+     "Bấm Edit và sửa",
+     7,
+     1,
+     0
+    ],
+    "J": [
+     "d",
+     "Do người\nkhác tạo?",
+     7,
+     0,
+     1
+    ],
+    "X2": [
+     "x",
+     "Báo trước: “Khoa will\nbe notified”",
+     7,
+     0,
+     0
+    ],
+    "K": [
+     "a",
+     "Tính số dư\ntrước và sau",
+     8,
+     0,
+     1
+    ],
+    "L": [
+     "a",
+     "Xem lại và bấm Save",
+     8,
+     1,
+     0
+    ],
+    "M": [
+     "a",
+     "Lưu và ghi\nlịch sử thay đổi",
+     9,
+     0,
+     1
+    ],
+    "N": [
+     "a",
+     "Cập nhật số dư\ncủa cả nhóm",
+     10,
+     0,
+     1
+    ],
+    "E3": [
+     "e",
+     "Số dư\nđúng",
+     11,
+     1,
+     0
+    ],
+    "O": [
+     "a",
+     "Nhận thông báo\nkhoản chi đã đổi",
+     10,
+     2,
+     0
+    ],
+    "P": [
+     "d",
+     "Đồng ý?",
+     11,
+     2,
+     0
+    ],
+    "E4": [
+     "e",
+     "Xong",
+     12,
+     2,
+     0
+    ],
+    "Q": [
+     "x",
+     "Bình luận\nhoặc sửa lại",
+     11,
+     2,
+     1
+    ]
+   },
+   "e": [
+    [
+     "S",
+     "B"
+    ],
+    [
+     "B",
+     "A",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "A",
+     "C"
+    ],
+    [
+     "C",
+     "E1",
+     "Có",
+     "y"
+    ],
+    [
+     "C",
+     "D",
+     "Không",
+     "n"
+    ],
+    [
+     "D",
+     "F"
+    ],
+    [
+     "F",
+     "X1",
+     "Không",
+     "n"
+    ],
+    [
+     "X1",
+     "D",
+     "",
+     "d",
+     "hv"
+    ],
+    [
+     "F",
+     "G",
+     "Có",
+     "y"
+    ],
+    [
+     "G",
+     "H"
+    ],
+    [
+     "H",
+     "E2",
+     "Không",
+     "n"
+    ],
+    [
+     "H",
+     "I",
+     "Có",
+     "y"
+    ],
+    [
+     "I",
+     "J"
+    ],
+    [
+     "J",
+     "K",
+     "Không",
+     "n"
+    ],
+    [
+     "J",
+     "X2",
+     "Có",
+     "y"
+    ],
+    [
+     "X2",
+     "K",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "K",
+     "L"
+    ],
+    [
+     "L",
+     "M",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "M",
+     "N"
+    ],
+    [
+     "N",
+     "E3",
+     "",
+     "",
+     "hv"
+    ],
+    [
+     "N",
+     "O"
+    ],
+    [
+     "O",
+     "P"
+    ],
+    [
+     "P",
+     "E4",
+     "Có",
+     "y"
+    ],
+    [
+     "P",
+     "Q",
+     "Không",
+     "n"
+    ]
+   ]
+  }
+ ]
+}

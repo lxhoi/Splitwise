@@ -29,7 +29,7 @@ Tuần 1 đã làm rõ brief, function list và kết quả UX/UI Audit của Sp
 
 | **Mã** | **Sản phẩm** | **Mô tả** | **Mục liên quan** |
 |---|---|---|---|
-| D2-01 | IA và Sitemap | Bản đề xuất từ function list, kèm bộ 36 thẻ để chạy card sorting | B.1, C.1 |
+| D2-01 | IA và Sitemap | Bản đề xuất từ function list, kèm 68 thẻ, trong đó 36 thẻ rút gọn để chạy card sorting | B.1, C.1 |
 | D2-02 | Bản Competitor audit | Audit 7 đối thủ theo cùng 8 tiêu chí | B.2, C.2 |
 | D2-03 | Báo cáo Insight và Benchmarking | 1 báo cáo gộp, liên kết pain points tuần 1, nêu cơ hội khác biệt | B.3, C.3 |
 | D2-04 | User flows | 3 tính năng trọng tâm, gồm happy path và edge case quan trọng nhất | B.4, C.4 |
@@ -52,9 +52,9 @@ Cột Trạng thái ghi đúng tình hình ngày 25/12/2026. “Cần người t
 | **Mã** | **Công việc** | **Mô tả** | **Thực hiện** | **Trạng thái** |
 |---|---|---|---|---|
 | CS-01 | Chuẩn bị template | Tạo khung card sorting và khung Sitemap | Mentor | Đã có bản nháp |
-| CS-02 | Lập danh sách thẻ | 36 thẻ lấy từ function list, đặt tên theo ngôn ngữ người dùng | Mentee | Xong |
+| CS-02 | Lập danh sách thẻ | 68 thẻ lấy từ function list; 36 thẻ rút gọn đặt tên theo ngôn ngữ người dùng | Mentee | Xong |
 | CS-03 | Chọn kiểu và người tham gia | Hybrid; 15 người gồm Thành viên, Người dùng Pro, Người được mời | Mentee | Đã đề xuất, chưa tuyển người |
-| CS-04 | Chạy card sorting | Ghi nhóm, tên nhóm và ghi chú của từng người | Mentee | Chưa làm, cần người thật |
+| CS-04 | Chạy card sorting | Ghi nhóm, tên nhóm và ghi chú của từng người | Mentee | Mới có nhóm dự kiến; chưa chạy, cần người thật |
 | CS-05 | Tổng hợp thành IA | Tính mức đồng thuận, thống nhất tên nhóm, dựng IA theo cấp | Mentee | IA mới là giả thuyết |
 | CS-06 | Vẽ Sitemap | Sơ đồ cây; đánh dấu chức năng chỉ có ở gói Pro | Mentee | Xong bản đề xuất |
 | CS-07 | Review IA và Sitemap | Đối chiếu với pain points tuần 1 và góp ý | Mentor | Chờ mentor |
@@ -138,20 +138,24 @@ Nhóm module chỉ là điểm xuất phát; kết quả card sorting có thể 
 
 ### 1. D2-01: IA và Sitemap
 
-**Cách làm:** 36 thẻ, card sorting kiểu hybrid, có sẵn 6 tên nhóm và người tham gia được thêm nhóm mới. Tuyển 15 người theo [khuyến nghị của Nielsen Norman Group](https://www.nngroup.com/articles/card-sorting-how-many-users-to-test/): 10 Thành viên, 3 Người dùng Pro, 2 người chưa có tài khoản. Mỗi buổi khoảng 30 phút.
+**Cách làm:** danh sách đầy đủ có 68 thẻ, mỗi chức năng một thẻ (CS-02). Mỗi người chỉ xếp 36 thẻ rút gọn, in đậm trong bảng dưới. Card sorting kiểu hybrid: có sẵn 8 tên nhóm và người tham gia được thêm nhóm mới. Tuyển 15 người theo [khuyến nghị của Nielsen Norman Group](https://www.nngroup.com/articles/card-sorting-how-many-users-to-test/): 10 Thành viên, 3 Người dùng Pro, 2 người chưa có tài khoản. Mỗi buổi khoảng 30 phút.
 
 **Cách tính đồng thuận:** với mỗi thẻ, lấy số người đặt vào nhóm được chọn nhiều nhất chia cho tổng số người. Từ 60% thì chốt; 40–59% thì xem ghi chú và bàn lại; dưới 40% thì đổi tên thẻ và thử lại. Ba ngưỡng này do dự án đặt.
 
-**Bộ 36 thẻ**
+**Nhóm dự kiến của 68 thẻ (CS-04)**
 
-| **Nhóm gợi ý** | **Thẻ (mã chức năng)** |
-|---|---|
-| Số dư của tôi | Xem tôi đang nợ hay được nợ (GR-04) · Xem vì sao tôi nợ số này (GR-04) · Xem số dư của mọi người (GR-07) · Xem ai đang nợ tôi (FR-01) · Xem số dư với một người (FR-05) |
-| Khoản chi | Thêm khoản chi (EX-01) · Chọn ai đã trả (EX-03) · Đổi cách chia (EX-05) · Chia theo phần trăm (EX-06) · Đặt khoản lặp lại hằng tháng (EX-07) · Quét hóa đơn (RC-01) · Gán món cho từng người (RC-04) · Sửa khoản chi (EX-11) · Khôi phục khoản đã xóa (EX-12) · Bình luận về một khoản (EX-14) |
-| Trả tiền | Xem tôi phải trả ai (BL-01) · Xem vì sao phải trả người này (BL-02) · Gộp nợ để chuyển ít lần hơn (BL-03) · Ghi lại là tôi đã trả (BL-04) · Trả một phần (BL-06) · Nhắc bạn trả tiền (FR-06) |
-| Tổng kết | Xem cả nhóm đã tiêu bao nhiêu (ST-01) · Xem biểu đồ chi tiêu (ST-03) · Tìm khoản chi cũ (ST-04) · Xuất dữ liệu (ST-05) · Quy đổi về một loại tiền (ST-06) · Xem ai vừa sửa gì (AC-01) |
-| Nhóm và bạn bè | Tạo nhóm mới (GR-02) · Mời người vào nhóm (GR-03) · Ghi chú chung của nhóm (GR-08) · Rời nhóm (SE-G7) · Chặn một người (FR-07) |
-| Tài khoản | Sửa hồ sơ (SE-A1) · Chọn thông báo muốn nhận (SE-N1) · Khóa app bằng Face ID (SE-S1) · Đổi hoặc hủy gói Pro (SE-P1) |
+Đây là cách dự án tự xếp để làm mốc so sánh, chưa phải kết quả từ người tham gia.
+
+| **Nhóm dự kiến** | **Số thẻ** | **Thẻ (mã chức năng)** |
+|---|---|---|
+| Nhóm | 13 | Xem danh sách nhóm (GR-01) · **Tạo nhóm mới (GR-02)** · **Xem tôi đang nợ hay được nợ (GR-04)** · **Xem vì sao tôi nợ số này (GR-05)** · Mở nhanh cách chia (GR-06) · **Xem số dư của mọi người (GR-07)** · **Mời người vào nhóm (GR-03)** · Quản lý thành viên (SE-G2) · **Ghi chú chung của nhóm (GR-08)** · Sửa thông tin nhóm (SE-G1) · Nhắc thanh toán định kỳ (SE-G5) · Cảnh báo số dư (SE-G6) · **Rời nhóm (SE-G7)** |
+| Khoản chi | 20 | **Thêm khoản chi (EX-01)** · Xem số dư trước và sau (EX-02) · **Chọn ai đã trả (EX-03)** · Chia đều (EX-04) · **Đổi cách chia (EX-05)** · **Chia theo phần trăm (EX-06)** · **Đặt khoản lặp lại hằng tháng (EX-07)** · Chọn nhóm, danh mục, ghi chú (EX-08) · Đổi tiền tệ của khoản chi (EX-09) · Cách chia mặc định (SE-G4) · Hoàn tác vừa lưu (EX-13) · **Quét hóa đơn (RC-01)** · Kiểm tra từng món (RC-02) · Thêm khoản điều chỉnh (RC-03) · **Gán món cho từng người (RC-04)** · Nhập giao dịch từ ngân hàng, thẻ (RC-05) · Xem chi tiết khoản chi (EX-10) · **Sửa khoản chi (EX-11)** · **Khôi phục khoản đã xóa (EX-12)** · **Bình luận về một khoản (EX-14)** |
+| Thanh toán | 8 | **Xem tôi phải trả ai (BL-01)** · **Xem vì sao phải trả người này (BL-02)** · **Gộp nợ để chuyển ít lần hơn (BL-03)** · Bật/tắt đơn giản hóa nợ (SE-G3) · **Trả một phần (BL-06)** · **Ghi lại là tôi đã trả (BL-04)** · Hoàn tác thanh toán vừa ghi (BL-05) · Xem, sửa, xóa lần thanh toán (BL-07) |
+| Tổng kết | 6 | **Xem cả nhóm đã tiêu bao nhiêu (ST-01)** · Xem số liệu bổ sung (ST-02) · **Xem biểu đồ chi tiêu (ST-03)** · **Tìm khoản chi cũ (ST-04)** · **Xuất dữ liệu (ST-05)** · **Quy đổi về một loại tiền (ST-06)** |
+| Bạn bè | 7 | **Xem ai đang nợ tôi (FR-01)** · Lọc bạn bè (FR-04) · Thêm bạn (FR-02) · Thêm bạn bằng mã QR (FR-03) · **Xem số dư với một người (FR-05)** · **Nhắc bạn trả tiền (FR-06)** · **Chặn một người (FR-07)** |
+| Hoạt động | 2 | **Xem ai vừa sửa gì (AC-01)** · Mở từ nhật ký (AC-02) |
+| Tài khoản | 7 | **Sửa hồ sơ (SE-A1)** · Quyền riêng tư (SE-A2) · Đóng tài khoản (SE-A3) · **Chọn thông báo muốn nhận (SE-N1)** · **Khóa app bằng Face ID (SE-S1)** · **Đổi hoặc hủy gói Pro (SE-P1)** · Đăng xuất (AU-06) |
+| Truy cập | 5 | Đăng ký tài khoản (AU-01) · Chọn tiền tệ mặc định (AU-02) · Giới thiệu sau đăng ký (AU-03) · Đăng nhập (AU-04) · Quên mật khẩu (AU-05) |
 
 **IA đề xuất** giữ 4 tab vì chưa có dữ liệu để đổi, và sửa ba chỗ sau. Đây là giả thuyết, card sorting sẽ xác nhận hoặc bác bỏ.
 
@@ -352,7 +356,9 @@ Kết luận từ bảng: 5 trên 7 đối thủ có ít nhất một phần l�
 
 ### 4. D2-04: User flows
 
-**Ký hiệu:** hình viên thuốc là điểm bắt đầu và kết thúc; chữ nhật là hành động hoặc màn hình; hình thoi là quyết định; viền cam là lỗi hoặc trường hợp bất thường.
+**Dạng sơ đồ:** swimlane. Mỗi làn ngang là một vai: Hệ thống, người đang dùng app, và người còn lại. Dải trên cùng chia flow thành các chặng.
+
+**Ký hiệu:** hình tròn là điểm bắt đầu và kết thúc (nền xanh là kết thúc); chữ nhật xanh là hành động hoặc màn hình; hình thoi là quyết định; ô vàng là cảnh báo hoặc trường hợp bất thường; mũi tên xanh lá là Có, đỏ là Không, nét đứt là quay lại hoặc chờ.
 
 #### F1. Thêm khoản chi
 
@@ -360,14 +366,54 @@ Mã chức năng: EX-01, EX-02, EX-03, EX-04, EX-05, EX-13. Người dùng: Thà
 
 ```mermaid
 flowchart LR
-  S([Mở nhóm]) --> A[Bấm Add expense] --> B[Nhập số tiền và nội dung] --> C[Chọn người trả] --> D[Chọn người chia] --> E{Chia đều?}
-  E -- Có --> G[Xem phần từng người]
-  E -- Không --> H[Nhập số tiền từng người] --> I{Khớp tổng?}
-  I -- Có --> G
-  I -- Không --> X1[Báo còn thiếu $X, khóa nút lưu] --> H
-  G --> J[Xem số dư trước và sau] --> K[Bấm Save] --> L{Có mạng?}
-  L -- Có --> M([Số dư mới, có Undo])
-  L -- Không --> X2[Lưu trên máy, ghi Waiting to sync] --> M
+  subgraph L0["Hệ thống"]
+    F1I{"Các phần khớp tổng?"}
+    F1X1["Báo “$4.00 left to split” Khóa nút lưu"]
+    F1G["Tính phần từng người Người trả nhận xu lẻ"]
+    F1J["Hiện số dư trước và sau khi lưu"]
+    F1N{"Có mạng?"}
+    F1X2["Lưu trên máy, ghi “Waiting to sync”"]
+    F1M["Cập nhật số dư của cả nhóm"]
+  end
+  subgraph L1["Thành viên (bạn)"]
+    F1S(("Màn hình nhóm"))
+    F1A["Bấm Add expense"]
+    F1B["Nhập số tiền và nội dung"]
+    F1C["Chọn người trả và người chia"]
+    F1D{"Chia đều?"}
+    F1H["Nhập số tiền từng người"]
+    F1K["Xem lại và bấm Save"]
+    F1P["Thấy số dư mới Có nút Undo 6 giây"]
+    F1E(("Đã lưu"))
+  end
+  subgraph L2["Thành viên khác"]
+    F1Q["Nhận thông báo có khoản chi mới"]
+    F1R{"Đã có tài khoản?"}
+    F1T(("Thấy trong Activity"))
+    F1U["Hiện là Invited Nhận lời mời tham gia"]
+  end
+  F1S --> F1A
+  F1A --> F1B
+  F1B --> F1C
+  F1C --> F1D
+  F1D -->|Có| F1G
+  F1D -->|Không| F1H
+  F1H --> F1I
+  F1I -->|Có| F1G
+  F1I -->|Không| F1X1
+  F1X1 -.-> F1H
+  F1G --> F1J
+  F1J --> F1K
+  F1K --> F1N
+  F1N -->|Có| F1M
+  F1N -->|Không| F1X2
+  F1X2 -.->|Có mạng lại| F1M
+  F1M --> F1P
+  F1P --> F1E
+  F1M --> F1Q
+  F1Q --> F1R
+  F1R -->|Có| F1T
+  F1R -->|Không| F1U
 ```
 
 | **Edge case** | **App xử lý** | **Căn cứ** |
@@ -384,18 +430,65 @@ Mã chức năng: BL-01 đến BL-06. Người dùng: Thành viên đang nợ. V
 
 ```mermaid
 flowchart LR
-  S([Bấm Settle]) --> A{Nợ mấy người?}
-  A -- Một --> C[Thấy trả ai, bao nhiêu]
-  A -- Nhiều --> B[Chọn một khoản] --> C
-  C --> D{Muốn biết vì sao?}
-  D -- Có --> E[Xem How we got $95] --> F[So sánh gộp nợ và nợ gốc] --> G
-  D -- Không --> G[Đọc: This records a payment. Send the money first.]
-  G --> H{Nợ cả ngoài nhóm?}
-  H -- Không --> I[Bấm Record payment]
-  H -- Có --> X1[Hiện $200 nhóm − $20 ngoài nhóm = $180] --> I
-  I --> J{Đã có người ghi?}
-  J -- Không --> K([Một dòng Payment, có Undo])
-  J -- Có --> X2[Hỏi: Khoa recorded $95 today. Same payment?] --> K
+  subgraph L0["Hệ thống"]
+    F2B["Gộp nợ, tính khoản phải trả"]
+    F2C{"Nợ cả ngoài nhóm?"}
+    F2X1["Bù trừ: $200 trong nhóm − $20 ngoài nhóm = $180"]
+    F2D{"Nợ mấy người?"}
+    F2P{"Đã có người ghi khoản này?"}
+    F2X2["Hỏi: “Khoa recorded $95 today”"]
+    F2Q{"Cùng một lần trả?"}
+    F2R["Giữ dòng đã có, không ghi thêm"]
+    F2T["Ghi một dòng Payment Cập nhật số dư"]
+  end
+  subgraph L1["Người nợ (bạn)"]
+    F2S(("Màn hình nhóm"))
+    F2A["Bấm Settle $95.00"]
+    F2G["Chọn một khoản"]
+    F2H["Thấy trả ai, bao nhiêu Sửa số để trả một phần"]
+    F2I{"Muốn biết vì sao?"}
+    F2J["Mở “How we got $95”"]
+    F2K["So sánh gộp nợ và nợ gốc"]
+    F2M["Đọc “This records a payment. Send the money first.”"]
+    F2N["Chuyển tiền bằng app ngân hàng"]
+    F2O["Bấm Record payment"]
+    F2U["Thấy “You're settled up” Có nút Undo 6 giây"]
+    F2E(("Đã ghi"))
+  end
+  subgraph L2["Người nhận (Khoa)"]
+    F2V["Nhận thông báo “You recorded $95”"]
+    F2W{"Đã nhận tiền?"}
+    F2Y(("Khớp sổ"))
+    F2Z["Mở Payment để bình luận hoặc xóa"]
+  end
+  F2S --> F2A
+  F2A --> F2B
+  F2B --> F2C
+  F2C -->|Không| F2D
+  F2C -->|Có| F2X1
+  F2X1 --> F2D
+  F2D -->|Một| F2H
+  F2D -->|Nhiều| F2G
+  F2G --> F2H
+  F2H --> F2I
+  F2I -->|Không| F2M
+  F2I -->|Có| F2J
+  F2J --> F2K
+  F2K --> F2M
+  F2M --> F2N
+  F2N --> F2O
+  F2O --> F2P
+  F2P -->|Không| F2T
+  F2P -->|Có| F2X2
+  F2X2 --> F2Q
+  F2Q -->|Có| F2R
+  F2Q -->|Không| F2T
+  F2T --> F2U
+  F2U --> F2E
+  F2T --> F2V
+  F2V --> F2W
+  F2W -->|Có| F2Y
+  F2W -->|Không| F2Z
 ```
 
 | **Edge case** | **App xử lý** | **Căn cứ** |
@@ -412,14 +505,59 @@ Mã chức năng: GR-04, GR-05, GR-06, EX-10, EX-11, EX-12. Người dùng: mọ
 
 ```mermaid
 flowchart LR
-  S([Mở nhóm]) --> A[Đọc số dư và phép tính] --> B{Đúng như nghĩ?}
-  B -- Có --> Z([Yên tâm, đóng app])
-  B -- Không --> C[Dò cột số dư sau mỗi khoản] --> D{Thấy khoản lạ?}
-  D -- Không --> X1[Mở Earlier để xem các tháng trước] --> C
-  D -- Có --> E[Mở tại chỗ: ai trả, chia thế nào] --> F{Nhập sai?}
-  F -- Không --> Z
-  F -- Có --> G[Bấm Edit và sửa] --> H[Xem số dư trước và sau] --> I[Lưu] --> K([Số dư mới, cả nhóm được báo])
-  G --> X2[Khoản do người khác tạo: báo họ sẽ nhận thông báo] --> H
+  subgraph L0["Hệ thống"]
+    F3B["Tính số dư và số dư sau mỗi khoản"]
+    F3J{"Do người khác tạo?"}
+    F3X2["Báo trước: “Khoa will be notified”"]
+    F3K["Tính số dư trước và sau"]
+    F3M["Lưu và ghi lịch sử thay đổi"]
+    F3N["Cập nhật số dư của cả nhóm"]
+  end
+  subgraph L1["Thành viên (bạn)"]
+    F3S(("Danh sách nhóm"))
+    F3A["Mở nhóm, đọc số dư và phép tính"]
+    F3C{"Đúng như nghĩ?"}
+    F3E1(("Yên tâm"))
+    F3D["Dò cột Balance từng khoản"]
+    F3F{"Thấy khoản lạ?"}
+    F3X1["Mở Earlier để xem các tháng trước"]
+    F3G["Mở tại chỗ: ai trả, chia thế nào"]
+    F3H{"Nhập sai?"}
+    F3E2(("Đã hiểu số dư"))
+    F3I["Bấm Edit và sửa"]
+    F3L["Xem lại và bấm Save"]
+    F3E3(("Số dư đúng"))
+  end
+  subgraph L2["Người tạo khoản chi"]
+    F3O["Nhận thông báo khoản chi đã đổi"]
+    F3P{"Đồng ý?"}
+    F3E4(("Xong"))
+    F3Q["Bình luận hoặc sửa lại"]
+  end
+  F3S --> F3B
+  F3B --> F3A
+  F3A --> F3C
+  F3C -->|Có| F3E1
+  F3C -->|Không| F3D
+  F3D --> F3F
+  F3F -->|Không| F3X1
+  F3X1 -.-> F3D
+  F3F -->|Có| F3G
+  F3G --> F3H
+  F3H -->|Không| F3E2
+  F3H -->|Có| F3I
+  F3I --> F3J
+  F3J -->|Không| F3K
+  F3J -->|Có| F3X2
+  F3X2 --> F3K
+  F3K --> F3L
+  F3L --> F3M
+  F3M --> F3N
+  F3N --> F3E3
+  F3N --> F3O
+  F3O --> F3P
+  F3P -->|Có| F3E4
+  F3P -->|Không| F3Q
 ```
 
 | **Edge case** | **App xử lý** | **Căn cứ** |

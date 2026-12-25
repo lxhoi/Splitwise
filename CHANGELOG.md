@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Làm lại card sorting, IA và user flow của Tuần 2 theo format mẫu của Hoi: 68 thẻ có mã (CS-02), nhóm dự kiến (CS-04), IA mỗi module một tông màu (CS-05) và 3 flow dạng swimlane. Dữ liệu sơ đồ nằm trong `docs/tuan-2-so-do.json`.
 - Audit lại Splitwise trên đủ 65 flow, 170 màn của trang Mobbin (bản đầu mới xem 53 flow). Thêm vấn đề UX-08 đến UX-11, sửa thứ tự ưu tiên và 15 dòng trong function list.
 - Thêm frame ảnh bằng chứng cho từng vấn đề trong file Figma SplitWise.
 
