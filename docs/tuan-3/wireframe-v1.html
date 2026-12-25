@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe v1: bản AI tạo, chưa chỉnh</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<h1>Wireframe v1: bản AI tạo, chưa chỉnh</h1>
+<p>Splitwise Redesign, iOS 393 × 852 pt. Bản đầu tiên từ prompt, giữ nguyên để đối chiếu với bản v2.</p>
+<h2>F1. Thêm khoản chi</h2>
+<p>EX-01 đến EX-05, EX-13</p>
+<div class="flow">
+<div class="item"><h3>F1-1 · Màn hình nhóm</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$95.00</b><small>You paid $114.00 − your share $209.00</small></div>
+<div class="chart">Balance chart</div>
+<div class="tabs"><span class="on">Expenses</span><span>Balances</span><span>Totals</span></div>
+<div class="row"><span>Coffee<span class="sub">You paid $18</span></span><span>+$9.00</span></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $180</span></span><span>−$60.00</span></div>
+<div class="push"></div>
+<div class="btn main">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Điểm bắt đầu của flow.</div>
+<div class="why"><b>Component:</b> Header, Tabs, List row, Button</div></div>
+<div class="item"><h3>F1-2 · Nhập khoản chi</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Add expense</span><span></span></div>
+<div class="field"><small>Amount</small><div>$0.00</div></div>
+<div class="field"><small>What was it for?</small><div></div></div>
+<div class="field"><small>Paid by</small><div>You</div></div>
+<div class="field"><small>Split</small><div>Equally</div></div>
+<div class="btn ">Scan receipt</div>
+<div class="push"></div>
+<div class="btn off">Save</div>
+</div>
+<div class="why"><b>Logic:</b> Nút lưu khóa tới khi có số tiền.</div>
+<div class="why"><b>Component:</b> Input, Select, Button</div></div>
+<div class="item"><h3>F1-3 · Chia đều</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Split</span><span></span></div>
+<div class="tabs"><span class="on">Equally</span><span>Exact</span><span>Percent</span></div>
+<div class="row"><span>☑ You</span><span>$12.00</span></div>
+<div class="row"><span>☑ Khoa</span><span>$12.00</span></div>
+<div class="row"><span>☑ Mai</span><span>$12.00</span></div>
+<div class="row"><span>☑ Linh</span><span>$12.00</span></div>
+<div class="push"></div>
+<div class="btn main">Done</div>
+</div>
+<div class="why"><b>Logic:</b> Bỏ chọn một người thì chia lại.</div>
+<div class="why"><b>Component:</b> Tabs, Checkbox row</div></div>
+<div class="item"><h3>F1-4 · Chia theo số tiền, chưa khớp</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Split</span><span></span></div>
+<div class="tabs"><span>Equally</span><span class="on">Exact</span><span>Percent</span></div>
+<div class="row"><span>You</span><span>$10.00</span></div>
+<div class="row"><span>Khoa</span><span>$10.00</span></div>
+<div class="row"><span>Mai</span><span>$12.00</span></div>
+<div class="row"><span>Linh</span><span>$12.00</span></div>
+<div class="sub">Amounts do not match the total</div>
+<div class="push"></div>
+<div class="btn off">Done</div>
+</div>
+<div class="why"><b>Logic:</b> Tổng các phần khác $48.00.</div>
+<div class="why"><b>Component:</b> Tabs, Input row</div></div>
+<div class="item"><h3>F1-5 · Xem lại</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Review</span><span></span></div>
+<div class="big">Taxi to airport<b>$48.00</b><small>You paid, split equally</small></div>
+<div class="row"><span>Balance now</span><span>−$95.00</span></div>
+<div class="row"><span>After saving</span><span>−$59.00</span></div>
+<div class="push"></div>
+<div class="btn main">Save</div>
+</div>
+<div class="why"><b>Logic:</b> Cho xem số dư trước khi lưu.</div>
+<div class="why"><b>Component:</b> List row, Button</div></div>
+<div class="item"><h3>F1-6 · Đã lưu</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$59.00</b><small></small></div>
+<div class="chart">Balance chart</div>
+<div class="row"><span>Taxi to airport<span class="sub">You paid $48</span></span><span>+$36.00</span></div>
+<div class="push"></div>
+<div class="toast"><span>Expense added</span><b>Undo</b></div>
+</div>
+<div class="why"><b>Logic:</b> Hoàn tác trong 6 giây.</div>
+<div class="why"><b>Component:</b> Toast</div></div>
+</div>
+<h2>F2. Thanh toán</h2>
+<p>BL-01 đến BL-07</p>
+<div class="flow">
+<div class="item"><h3>F2-1 · Settle up</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<div class="big">You pay Khoa<b>$95.00</b><small></small></div>
+<div class="row"><span>How we got $95.00</span><span>›</span></div>
+<div class="row"><span>Payment method</span><span>Cash</span></div>
+<div class="push"></div>
+<div class="btn main">Pay $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Nợ một người thì hiện thẳng.</div>
+<div class="why"><b>Component:</b> Header, List row, Button</div></div>
+<div class="item"><h3>F2-2 · Vì sao là $95.00</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>How we got $95.00</span><span></span></div>
+<div class="row"><span>Khoa<span class="sub">Villa, Canyon tour, Motorbikes</span></span><span>$106.00</span></div>
+<div class="row"><span>Linh<span class="sub">Dinner, Motorbikes</span></span><span>$5.00</span></div>
+<div class="row"><span>Mai<span class="sub">Groceries, Motorbikes</span></span><span>−$8.00</span></div>
+<div class="row"><span>Total</span><span>$95.00</span></div>
+</div>
+<div class="why"><b>Logic:</b> Liệt kê nợ gốc.</div>
+<div class="why"><b>Component:</b> List row</div></div>
+<div class="item"><h3>F2-3 · Gộp nợ</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Simplify debts</span><span></span></div>
+<div class="row"><span>Simplify debts</span><span>ON</span></div>
+<div class="chart">Payment map</div>
+<div class="sub">Fewest: 3 payments. Original: 6 payments.</div>
+</div>
+<div class="why"><b>Logic:</b> Bật tắt gộp nợ.</div>
+<div class="why"><b>Component:</b> Switch, Diagram</div></div>
+<div class="item"><h3>F2-4 · Hai người cùng ghi</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<div class="box">Khoa recorded $95.00 today. Is this the same payment?</div>
+<div class="btn main">Yes, same payment</div>
+<div class="btn ">No, add another</div>
+</div>
+<div class="why"><b>Logic:</b> Tránh ghi trùng.</div>
+<div class="why"><b>Component:</b> Modal</div></div>
+<div class="item"><h3>F2-5 · Đã ghi</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span></span></div>
+<div class="big">You’re settled up<b>$0.00</b><small></small></div>
+<div class="push"></div>
+<div class="toast"><span>Payment sent</span><b>Undo</b></div>
+</div>
+<div class="why"><b>Logic:</b> Nhóm về 0.</div>
+<div class="why"><b>Component:</b> Toast</div></div>
+</div>
+<h2>F3. Kiểm tra số dư và sửa khoản sai</h2>
+<p>GR-04 đến GR-06, EX-10 đến EX-14</p>
+<div class="flow">
+<div class="item"><h3>F3-1 · Đọc số dư</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$95.00</b><small>You paid $114.00 − your share $209.00</small></div>
+<div class="chart">Balance chart</div>
+<div class="row"><span>Coffee<span class="sub">You paid $18</span></span><span>+$9.00<span class="sub">−$95.00</span></span></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $180</span></span><span>−$60.00<span class="sub">−$104.00</span></span></div>
+<div class="row"><span>Dinner<span class="sub">Linh paid $120</span></span><span>−$30.00<span class="sub">−$44.00</span></span></div>
+<div class="push"></div>
+<div class="btn main">Settle $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Mỗi dòng có số dư sau khoản đó.</div>
+<div class="why"><b>Component:</b> Header, Chart, List row</div></div>
+<div class="item"><h3>F3-2 · Mở khoản chi</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Canyon tour</span><span>Edit</span></div>
+<div class="big">Khoa paid<b>$180.00</b><small>Nov 3</small></div>
+<div class="row"><span>You</span><span>$60.00</span></div>
+<div class="row"><span>Khoa</span><span>$60.00</span></div>
+<div class="row"><span>Mai</span><span>$60.00</span></div>
+<div class="field"><small>Comment</small><div>Write a comment</div></div>
+</div>
+<div class="why"><b>Logic:</b> Xem ai trả và chia thế nào.</div>
+<div class="why"><b>Component:</b> List row, Input</div></div>
+<div class="item"><h3>F3-3 · Sửa</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Edit expense</span><span></span></div>
+<div class="field"><small>Amount</small><div>$150.00</div></div>
+<div class="field"><small>What was it for?</small><div>Canyon tour</div></div>
+<div class="field"><small>Paid by</small><div>Khoa</div></div>
+<div class="push"></div>
+<div class="btn main">Save</div>
+</div>
+<div class="why"><b>Logic:</b> Sửa số tiền sai.</div>
+<div class="why"><b>Component:</b> Input, Button</div></div>
+<div class="item"><h3>F3-4 · Đã sửa</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span></span></div>
+<div class="big">You owe the group<b>$85.00</b><small></small></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $150</span></span><span>−$50.00<span class="sub">−$94.00</span></span></div>
+<div class="push"></div>
+<div class="toast"><span>Expense updated</span><b>Undo</b></div>
+</div>
+<div class="why"><b>Logic:</b> Số dư mới.</div>
+<div class="why"><b>Component:</b> Toast</div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe v2: đã đánh giá và chỉnh</title>
+<link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+<h1>Wireframe v2: đã đánh giá và chỉnh</h1>
+<p>Splitwise Redesign, iOS 393 × 852 pt. Giao diện tiếng Anh, ngày dạng “Nov 14”. Mọi thành viên có quyền như nhau trong nhóm.</p>
+<h2>F1. Thêm khoản chi</h2>
+<p>EX-01 đến EX-05, EX-13. Mọi thông tin nằm trên một màn hình.</p>
+<div class="flow">
+<div class="item"><h3>F1-1 · Màn hình nhóm</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$95.00</b><small>You paid $114.00 − your share $209.00</small></div>
+<div class="chart">Trip line: số dư sau mỗi khoản</div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<b>Nov 3</b>
+<div class="row"><span>Coffee<span class="sub">You paid $18</span></span><span>+$9.00<span class="sub">Balance −$95.00</span></span></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $180</span></span><span>−$60.00<span class="sub">Balance −$104.00</span></span></div>
+<div class="push"></div>
+<div class="btn ">Add expense</div>
+<div class="btn main">Settle $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Điểm bắt đầu. Tab đúng tên trong IA: Expenses và Everyone.</div>
+<div class="why"><b>Component:</b> Balance header, Trip line, Segmented, Expense row, Dock</div></div>
+<div class="item"><h3>F1-2 · Form trống</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Add expense</span><span></span></div>
+<div class="field"><small>Amount</small><div>$0.00</div></div>
+<div class="field"><small>What was it for?</small><div>Taxi to airport</div></div>
+<div class="tabs"><span class="on">You</span><span>Khoa</span><span>Mai</span><span>Linh</span></div>
+<div class="tabs"><span class="on">Equally</span><span>Exact amounts</span></div>
+<div class="row"><span>☑ You</span><span>$0.00</span></div>
+<div class="row"><span>☑ Khoa</span><span>$0.00</span></div>
+<div class="row"><span>☑ Mai</span><span>$0.00</span></div>
+<div class="row"><span>☑ Linh</span><span>$0.00</span></div>
+<div class="push"></div>
+<div class="sub">Enter an amount to see how it changes your balance.</div>
+<div class="btn off">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Chưa có số tiền thì khóa nút và ghi rõ còn thiếu gì.</div>
+<div class="why"><b>Component:</b> Input, Chip, Segmented, Check row, Button</div></div>
+<div class="item"><h3>F1-3 · Chia đều, xem số dư trước và sau</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Add expense</span><span></span></div>
+<div class="field"><small>Amount</small><div>$48.00</div></div>
+<div class="field"><small>What was it for?</small><div>Taxi to airport</div></div>
+<div class="tabs"><span class="on">You</span><span>Khoa</span><span>Mai</span><span>Linh</span></div>
+<div class="tabs"><span class="on">Equally</span><span>Exact amounts</span></div>
+<div class="row"><span>☑ You</span><span>$12.00</span></div>
+<div class="row"><span>☑ Khoa</span><span>$12.00</span></div>
+<div class="row"><span>☑ Mai</span><span>$12.00</span></div>
+<div class="row"><span>☑ Linh (Invited)</span><span>$12.00</span></div>
+<div class="push"></div>
+<div class="row"><span>Your balance</span><span>−$95.00 → −$59.00</span></div>
+<div class="btn main">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Bấm vào tên để bỏ một người ra. Người chưa có tài khoản có nhãn Invited, vẫn chia được.</div>
+<div class="why"><b>Component:</b> Check row, Balance change, Button</div></div>
+<div class="item"><h3>F1-4 · Chia lẻ xu</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Add expense</span><span></span></div>
+<div class="field"><small>Amount</small><div>$10.00</div></div>
+<div class="field"><small>What was it for?</small><div>Taxi to airport</div></div>
+<div class="tabs"><span class="on">You</span><span>Khoa</span><span>Mai</span><span>Linh</span></div>
+<div class="tabs"><span class="on">Equally</span><span>Exact amounts</span></div>
+<div class="row"><span>☑ You</span><span>$3.34</span></div>
+<div class="row"><span>☑ Khoa</span><span>$3.33</span></div>
+<div class="row"><span>☑ Mai</span><span>$3.33</span></div>
+<div class="row"><span>☐ Linh</span><span>$0.00</span></div>
+<div class="sub">You paid, so you cover the extra cent.</div>
+<div class="push"></div>
+<div class="row"><span>Your balance</span><span>−$95.00 → −$88.34</span></div>
+<div class="btn main">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Phần lẻ do người trả nhận và được nói ra trước khi lưu.</div>
+<div class="why"><b>Component:</b> Check row, Balance change</div></div>
+<div class="item"><h3>F1-5 · Lỗi: các phần chưa khớp</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Add expense</span><span></span></div>
+<div class="field"><small>Amount</small><div>$48.00</div></div>
+<div class="field"><small>What was it for?</small><div>Taxi to airport</div></div>
+<div class="tabs"><span class="on">You</span><span>Khoa</span><span>Mai</span><span>Linh</span></div>
+<div class="tabs"><span>Equally</span><span class="on">Exact amounts</span></div>
+<div class="field"><small>You</small><div>10.00</div></div>
+<div class="field"><small>Khoa</small><div>10.00</div></div>
+<div class="field"><small>Mai</small><div>12.00</div></div>
+<div class="field err"><small>Linh</small><div>12.00</div><em>$4.00 left to split</em></div>
+<div class="push"></div>
+<div class="btn off">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Ghi đúng số còn thiếu hoặc thừa, khóa nút lưu.</div>
+<div class="why"><b>Component:</b> Input lỗi, Button khóa</div></div>
+<div class="item"><h3>F1-6 · Đã lưu</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$59.00</b><small>You paid $162.00 − your share $221.00</small></div>
+<div class="chart">Trip line: số dư sau mỗi khoản</div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<b>Today</b>
+<div class="row"><span>Taxi to airport<span class="sub">You paid $48</span></span><span>+$36.00<span class="sub">Balance −$59.00</span></span></div>
+<div class="push"></div>
+<div class="toast"><span>Expense added</span><b>Undo</b></div>
+</div>
+<div class="why"><b>Logic:</b> Nút Undo có trong 6 giây.</div>
+<div class="why"><b>Component:</b> Toast</div></div>
+<div class="item"><h3>F1-7 · Mất mạng</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$59.00</b><small>Includes 1 change waiting to sync</small></div>
+<div class="box">You’re offline. Expenses are saved on this phone.</div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<div class="row"><span>Taxi to airport<span class="sub">Waiting to sync</span></span><span>+$36.00<span class="sub">Balance −$59.00</span></span></div>
+<div class="push"></div>
+<div class="btn main">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Khoản chi vẫn lưu trên máy và có nhãn tới khi đồng bộ.</div>
+<div class="why"><b>Component:</b> Alert, Expense row</div></div>
+</div>
+<h2>F2. Thanh toán</h2>
+<p>BL-01 đến BL-07. App chỉ ghi nhận, không chuyển tiền.</p>
+<div class="flow">
+<div class="item"><h3>F2-1 · Settle up</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<div class="big">You pay Khoa<b>$95.00</b><small>Tap the amount to pay part of it</small></div>
+<b>How we got $95.00</b>
+<div class="row"><span>You owe Khoa<span class="sub">Villa $70, Canyon tour $60, Motorbikes −$24</span></span><span>$106.00</span></div>
+<div class="row"><span>Mai owes you<span class="sub">Pays Khoa instead</span></span><span>−$8.00</span></div>
+<div class="row"><span>Linh owes you<span class="sub">Pays Khoa instead</span></span><span>−$3.00</span></div>
+<div class="row"><span>You pay Khoa</span><span>$95.00</span></div>
+<div class="push"></div>
+<div class="sub">This records a payment. Send the money first.</div>
+<div class="btn main">I’ve paid Khoa $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Lời giải thích nằm ngay ở đây, không phải vào cài đặt (IA-01).</div>
+<div class="why"><b>Component:</b> Amount, Line list, Dock</div></div>
+<div class="item"><h3>F2-2 · So sánh hai cách trả</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<b>Everyone’s payments</b>
+<div class="tabs"><span class="on">Fewest: 3 payments</span><span>Original: 6 payments</span></div>
+<div class="chart">Sơ đồ Mai, You, Linh → Khoa</div>
+<div class="sub">Everyone ends up paying or getting back the same amount either way.</div>
+<div class="push"></div>
+<div class="btn main">I’ve paid Khoa $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Đổi cách xem không đổi số tiền mỗi người.</div>
+<div class="why"><b>Component:</b> Segmented, Payment map</div></div>
+<div class="item"><h3>F2-3 · Nợ cả trong và ngoài nhóm</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<div class="big">You pay Khoa<b>$180.00</b><small>One payment for everything</small></div>
+<div class="row"><span>Apartment<span class="sub">You owe Khoa</span></span><span>$200.00</span></div>
+<div class="row"><span>Outside groups<span class="sub">Khoa owes you</span></span><span>−$20.00</span></div>
+<div class="row"><span>You pay Khoa</span><span>$180.00</span></div>
+<div class="push"></div>
+<div class="sub">This records a payment. Send the money first.</div>
+<div class="btn main">I’ve paid Khoa $180.00</div>
+</div>
+<div class="why"><b>Logic:</b> Ghi một lần trả $180, không tạo dòng bù trừ (UX-08). Số liệu là ví dụ riêng.</div>
+<div class="why"><b>Component:</b> Line list</div></div>
+<div class="item"><h3>F2-4 · Trả một phần</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<div class="field"><small>Amount</small><div>$50.00</div></div>
+<div class="row"><span>You owe Khoa</span><span>$95.00</span></div>
+<div class="row"><span>Left after this</span><span>$45.00</span></div>
+<div class="push"></div>
+<div class="sub">This records a payment. Send the money first.</div>
+<div class="btn main">I’ve paid Khoa $50.00</div>
+</div>
+<div class="why"><b>Logic:</b> Ghi rõ còn lại bao nhiêu (BL-06).</div>
+<div class="why"><b>Component:</b> Input, Line list</div></div>
+<div class="item"><h3>F2-5 · Hai người cùng ghi</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Settle up</span><span></span></div>
+<div class="box">Khoa already recorded $95.00 from you today. Is this the same payment?</div>
+<div class="btn main">Same payment, don’t add</div>
+<div class="btn ">Different payment, add it</div>
+</div>
+<div class="why"><b>Logic:</b> Hỏi trước khi ghi thêm.</div>
+<div class="why"><b>Component:</b> Alert, Button</div></div>
+<div class="item"><h3>F2-6 · Đã ghi</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You’re settled up<b>$0.00</b><small>You paid $114.00 − your share $209.00 + payments $95.00</small></div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<div class="row"><span>You paid Khoa<span class="sub">Payment</span></span><span>+$95.00<span class="sub">Balance $0.00</span></span></div>
+<div class="push"></div>
+<div class="toast"><span>Payment recorded</span><b>Undo</b></div>
+</div>
+<div class="why"><b>Logic:</b> Chữ dùng là “recorded”, không phải “sent”.</div>
+<div class="why"><b>Component:</b> Balance header, Toast</div></div>
+<div class="item"><h3>F2-7 · Người nhận xem</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Payment</span><span></span></div>
+<div class="big">An recorded paying you<b>$95.00</b><small>Today, in Đà Lạt trip</small></div>
+<div class="sub">No money was moved by the app.</div>
+<div class="push"></div>
+<div class="btn ">Comment</div>
+<div class="btn ">I didn’t get this</div>
+</div>
+<div class="why"><b>Logic:</b> Khoa kiểm tra tiền đã tới chưa. “I didn’t get this” mở phần xóa và bình luận (BL-07).</div>
+<div class="why"><b>Component:</b> Amount, Button</div></div>
+</div>
+<h2>F3. Kiểm tra số dư và sửa khoản sai</h2>
+<p>GR-04 đến GR-06, EX-10 đến EX-14</p>
+<div class="flow">
+<div class="item"><h3>F3-1 · Đọc số dư</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$95.00</b><small>You paid $114.00 − your share $209.00</small></div>
+<div class="chart">Trip line: số dư sau mỗi khoản</div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<b>Nov 3</b>
+<div class="row"><span>Coffee<span class="sub">You paid $18</span></span><span>+$9.00<span class="sub">Balance −$95.00</span></span></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $180</span></span><span>−$60.00<span class="sub">Balance −$104.00</span></span></div>
+<b>Nov 2</b>
+<div class="row"><span>Dinner<span class="sub">Linh paid $120</span></span><span>−$30.00<span class="sub">Balance −$44.00</span></span></div>
+<div class="push"></div>
+<div class="btn ">Add expense</div>
+<div class="btn main">Settle $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Mỗi dòng có số dư sau khoản đó.</div>
+<div class="why"><b>Component:</b> Balance header, Trip line, Expense row</div></div>
+<div class="item"><h3>F3-2 · Mở cách chia tại chỗ</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$95.00</b><small>You paid $114.00 − your share $209.00</small></div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $180</span></span><span>−$60.00<span class="sub">Balance −$104.00</span></span></div>
+<div class="row"><span>Your share</span><span>$60.00</span></div>
+<div class="row"><span>Khoa</span><span>$60.00</span></div>
+<div class="row"><span>Mai</span><span>$60.00</span></div>
+<div class="btn ">Edit expense</div>
+<div class="push"></div>
+<div class="btn main">Settle $95.00</div>
+</div>
+<div class="why"><b>Logic:</b> Không rời màn hình nhóm để tìm khoản sai (GR-06).</div>
+<div class="why"><b>Component:</b> Expense row mở, Split detail</div></div>
+<div class="item"><h3>F3-3 · Sửa khoản do người khác tạo</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Edit expense</span><span></span></div>
+<div class="box">Khoa added this expense. Khoa will be notified.</div>
+<div class="field"><small>Amount</small><div>$150.00</div></div>
+<div class="field"><small>What was it for?</small><div>Canyon tour</div></div>
+<div class="row"><span>☑ You</span><span>$50.00</span></div>
+<div class="row"><span>☑ Khoa</span><span>$50.00</span></div>
+<div class="row"><span>☑ Mai</span><span>$50.00</span></div>
+<div class="row"><span>☐ Linh</span><span>$0.00</span></div>
+<div class="push"></div>
+<div class="row"><span>Your balance</span><span>−$95.00 → −$85.00</span></div>
+<div class="btn main">Save changes</div>
+</div>
+<div class="why"><b>Logic:</b> Báo trước ai sẽ nhận thông báo, cho xem số dư trước và sau.</div>
+<div class="why"><b>Component:</b> Alert, Input, Check row, Balance change</div></div>
+<div class="item"><h3>F3-4 · Lỗi khi sửa</h3>
+<div class="phone">
+<div class="nav"><span>✕</span><span>Edit expense</span><span></span></div>
+<div class="field err"><small>Amount</small><div>$0.00</div><em>Enter an amount above $0</em></div>
+<div class="field"><small>What was it for?</small><div>Canyon tour</div></div>
+<div class="push"></div>
+<div class="btn off">Save changes</div>
+</div>
+<div class="why"><b>Logic:</b> Khóa nút, nói rõ cần sửa gì.</div>
+<div class="why"><b>Component:</b> Input lỗi</div></div>
+<div class="item"><h3>F3-5 · Đã sửa</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$85.00</b><small>You paid $114.00 − your share $199.00</small></div>
+<div class="chart">Trip line: số dư sau mỗi khoản</div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<div class="row"><span>Coffee<span class="sub">You paid $18</span></span><span>+$9.00<span class="sub">Balance −$85.00</span></span></div>
+<div class="row"><span>Canyon tour<span class="sub">Khoa paid $150 · Edited</span></span><span>−$50.00<span class="sub">Balance −$94.00</span></span></div>
+<div class="push"></div>
+<div class="toast"><span>Changes saved</span><b>Undo</b></div>
+</div>
+<div class="why"><b>Logic:</b> Khoản vừa sửa có nhãn Edited.</div>
+<div class="why"><b>Component:</b> Expense row, Toast</div></div>
+<div class="item"><h3>F3-6 · Người tạo xem thay đổi</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Canyon tour</span><span></span></div>
+<div class="big">You paid<b>$150.00</b><small>Nov 3</small></div>
+<b>History</b>
+<div class="row"><span>An changed the amount<span class="sub">$180.00 → $150.00</span></span><span>Today</span></div>
+<div class="row"><span>You added this expense</span><span>Nov 3</span></div>
+<div class="push"></div>
+<div class="btn ">Comment</div>
+<div class="btn main">Edit expense</div>
+</div>
+<div class="why"><b>Logic:</b> Góc nhìn của Khoa. Không đồng ý thì bình luận hoặc sửa lại.</div>
+<div class="why"><b>Component:</b> Expense detail, History row</div></div>
+<div class="item"><h3>F3-7 · Khoản của tháng trước</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Apartment</span><span>⋯</span></div>
+<div class="big">You owe the group<b>$148.00</b><small>Earlier $58.00 + November $90.00</small></div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<div class="row"><span>Electricity<span class="sub">Nov 12</span></span><span>−$30.00<span class="sub">Balance −$148.00</span></span></div>
+<div class="row"><span>Groceries<span class="sub">Nov 8</span></span><span>−$45.00<span class="sub">Balance −$118.00</span></span></div>
+<div class="row"><span>Internet<span class="sub">Nov 3</span></span><span>−$15.00<span class="sub">Balance −$73.00</span></span></div>
+<div class="row"><span>Earlier, before Nov 1<span class="sub">Show expenses</span></span><span>−$58.00</span></div>
+</div>
+<div class="why"><b>Logic:</b> Danh sách luôn cộng ra số ở đầu trang (UX-01).</div>
+<div class="why"><b>Component:</b> Expense row, Earlier row</div></div>
+<div class="item"><h3>F3-8 · Trạng thái trống</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="big">No expenses yet<b>$0.00</b><small></small></div>
+<div class="sub">Add the first expense and it shows up here with your balance.</div>
+<div class="push"></div>
+<div class="btn main">Add expense</div>
+</div>
+<div class="why"><b>Logic:</b> Nhóm mới tạo.</div>
+<div class="why"><b>Component:</b> Empty state</div></div>
+<div class="item"><h3>F3-9 · Đang tải</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="skel"></div>
+<div class="skel"></div>
+<div class="tabs"><span class="on">Expenses</span><span>Everyone</span></div>
+<div class="skel"></div>
+<div class="skel"></div>
+<div class="skel"></div>
+</div>
+<div class="why"><b>Logic:</b> Giữ nguyên bố cục, không hiện số 0 giả.</div>
+<div class="why"><b>Component:</b> Skeleton</div></div>
+<div class="item"><h3>F3-10 · Lỗi tải</h3>
+<div class="phone">
+<div class="nav"><span>‹</span><span>Đà Lạt trip</span><span>⋯</span></div>
+<div class="box">Couldn’t load this group. Check your connection and try again.</div>
+<div class="btn main">Try again</div>
+</div>
+<div class="why"><b>Logic:</b> Chưa có dữ liệu lưu trên máy.</div>
+<div class="why"><b>Component:</b> Alert, Button</div></div>
+</div>
+</body>
+</html>
