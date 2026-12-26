@@ -186,12 +186,13 @@ struct ExpenseEditor: View {
             .padding(16).cardShape()
 
             Card {
+                // First in the card, so the shares stay visible above the keyboard.
+                if draft.people(store).count > 1 { faces; Rule() }
                 NavRow(icon: "person.2", title: draft.group == nil ? "With" : "Group", value: placeText) { step = .place }
                 Rule()
                 NavRow(icon: "creditcard", title: "Paid by", value: payerText) { step = .payer }
                 Rule()
                 NavRow(icon: "chart.pie", title: "Split", value: splitText) { step = .split }
-                if draft.people(store).count > 1 { faces }
             }
             if tried && draft.cents != nil, let problem = draft.problem(store) { ErrorLine(problem) }
             result
@@ -237,7 +238,7 @@ struct ExpenseEditor: View {
                     .buttonStyle(.plain).accessibilityLabel("\(store.name(person)), \(share ?? "no amount yet")").accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 8).padding(.bottom, 10)
+            .padding(.horizontal, 8).padding(.vertical, 8)
         }
         .scrollIndicators(.never)
     }
