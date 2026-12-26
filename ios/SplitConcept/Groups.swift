@@ -167,7 +167,7 @@ private struct GroupCard: View {
         if pay.isEmpty && get.isEmpty { return group.members.count == 1 ? "Only you" : "\(group.members.count) people" }
         if get.isEmpty { return pay.count == 1 ? "Pay \(store.name(pay.first ?? ""))" : "Pay \(pay.count) people" }
         if pay.isEmpty { return get.count == 1 ? "\(store.name(get.first ?? "")) pays you" : "\(get.count) people pay you" }
-        return "\(pay.count + get.count) open payments"
+        return "\(pay.count + get.count) payments"
     }
 }
 

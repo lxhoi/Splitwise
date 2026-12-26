@@ -431,7 +431,7 @@ struct AvatarStack: View {
     var size: CGFloat = 22
     var most = 4
     var body: some View {
-        HStack(spacing: -size * 0.3) {
+        HStack(spacing: -size * 0.12) {
             ForEach(ids.prefix(most), id: \.self) { id in Avatar(id: id, size: size).overlay { Circle().stroke(Color.card, lineWidth: 1.5) } }
             if ids.count > most {
                 Text("+\(ids.count - most)").font(.brico(size * 0.42, .semibold)).foregroundStyle(Color.ink)
