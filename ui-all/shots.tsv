@@ -1,0 +1,136 @@
+file	flow	code	screen	state	figma_name	how
+01-01-welcome--default.png	Đăng nhập	AU-03	Welcome	Default	AU-03 / Welcome / Default	Signed out, first screen
+01-02-log-in--empty.png	Đăng nhập	AU-04	Log in	Empty	AU-04 / Log in / Empty	Log in
+01-03-log-in--error.png	Đăng nhập	AU-04	Log in	Error	AU-04 / Log in / Error	Submit wrong or empty password so the error shows
+01-04-reset-password--default.png	Đăng nhập	AU-05	Reset password	Default	AU-05 / Reset password / Default	Forgot your password?
+01-05-reset-password--email-sent.png	Đăng nhập	AU-05	Reset password	Email sent	AU-05 / Reset password / Email sent	After sending
+01-06-create-account--filled.png	Đăng nhập	AU-01	Create account	Filled	AU-01 / Create account / Filled	Create account with sample name and alex@example.com
+01-07-country-and-currency--default.png	Đăng nhập	AU-02	Country and currency	Default	AU-02 / Country and currency / Default	Next step of sign up
+01-08-country-list--default.png	Đăng nhập	AU-02	Country list	Default	AU-02 / Country list / Default	Tap country in sign up
+01-09-currency-list--default.png	Đăng nhập	AU-02	Currency list	Default	AU-02 / Currency list / Default	Tap currency in sign up
+01-10-tour--page-1.png	Đăng nhập	AU-03	Tour	Page 1	AU-03 / Tour / Page 1	After sign up
+01-11-tour--page-2.png	Đăng nhập	AU-03	Tour	Page 2	AU-03 / Tour / Page 2	
+01-12-tour--page-3.png	Đăng nhập	AU-03	Tour	Page 3	AU-03 / Tour / Page 3	
+01-13-groups--empty.png	Đăng nhập	GR-01	Groups	Empty	GR-01 / Groups / Empty	New account just after the tour
+01-14-friends--empty.png	Đăng nhập	FR-01	Friends	Empty	FR-01 / Friends / Empty	New account
+01-15-activity--empty.png	Đăng nhập	AC-01	Activity	Empty	AC-01 / Activity / Empty	New account
+02-01-groups--default.png	Nhóm	GR-01	Groups	Default	GR-01 / Groups / Default	Sample account, top
+02-02-groups--scrolled.png	Nhóm	GR-01	Groups	Scrolled	GR-01 / Groups / Scrolled	Bottom with Outside groups
+02-03-groups--filter-you-owe.png	Nhóm	GR-01	Groups	Filter you owe	GR-01 / Groups / Filter you owe	Chip You owe
+02-04-groups--offline.png	Nhóm	GR-01	Groups	Offline	GR-01 / Groups / Offline	Offline bar visible (only if the app has a way to turn it on)
+02-05-group--default.png	Nhóm	GR-04	Group	Default	GR-04 / Group / Default	Da Lat trip, top
+02-06-group--trip-line-step-selected.png	Nhóm	GR-04	Group	Trip line step selected	GR-04 / Group / Trip line step selected	Tap one dot on the chart
+02-07-group--expense-list.png	Nhóm	GR-05	Group	Expense list	GR-05 / Group / Expense list	Da Lat trip scrolled to the expenses
+02-08-group--everyone.png	Nhóm	GR-07	Group	Everyone	GR-07 / Group / Everyone	Everyone tab
+02-09-group--empty.png	Nhóm	GR-04	Group	Empty	GR-04 / Group / Empty	Japan 2027
+02-10-group--settled-up.png	Nhóm	GR-04	Group	Settled up	GR-04 / Group / Settled up	A group with entries and zero balance (settle one)
+02-11-group--only-you.png	Nhóm	GR-04	Group	Only you	GR-04 / Group / Only you	A new group with only you
+02-12-create-group--trip.png	Nhóm	GR-02	Create group	Trip	GR-02 / Create group / Trip	
+02-13-create-group--home-with-reminder.png	Nhóm	SE-G5	Create group	Home with reminder	SE-G5 / Create group / Home with reminder	Type Home
+02-14-create-group--couple-with-balance-alert.png	Nhóm	SE-G6	Create group	Couple with balance alert	SE-G6 / Create group / Couple with balance alert	Type Couple
+02-15-create-group--error.png	Nhóm	GR-02	Create group	Error	GR-02 / Create group / Error	Create without a name
+02-16-settle-up-reminder--default.png	Nhóm	SE-G5	Settle up reminder	Default	SE-G5 / Settle up reminder / Default	Reminder step
+02-17-group-info--default.png	Nhóm	SE-G1	Group info	Default	SE-G1 / Group info / Default	Da Lat trip, top
+02-18-group-info--scrolled.png	Nhóm	SE-G1	Group info	Scrolled	SE-G1 / Group info / Scrolled	Bottom
+02-19-edit-group--default.png	Nhóm	SE-G1	Edit group	Default	SE-G1 / Edit group / Default	
+02-20-add-people--default.png	Nhóm	GR-03	Add people	Default	GR-03 / Add people / Default	
+02-21-invite-link--default.png	Nhóm	GR-03	Invite link	Default	GR-03 / Invite link / Default	
+02-22-default-split--default.png	Nhóm	SE-G4	Default split	Default	SE-G4 / Default split / Default	Pro on
+02-23-whiteboard--default.png	Nhóm	GR-08	Whiteboard	Default	GR-08 / Whiteboard / Default	Da Lat trip
+02-24-remove-member--not-settled.png	Nhóm	SE-G2	Remove member	Not settled	SE-G2 / Remove member / Not settled	Dialog for a member with a balance
+02-25-leave-group--confirm.png	Nhóm	SE-G7	Leave group	Confirm	SE-G7 / Leave group / Confirm	Dialog, or what the app shows when you owe
+02-26-delete-group--confirm.png	Nhóm	SE-G7	Delete group	Confirm	SE-G7 / Delete group / Confirm	Dialog
+03-01-add-expense--empty.png	Khoản chi	EX-01	Add expense	Empty	EX-01 / Add expense / Empty	From Da Lat trip
+03-02-add-expense--filled.png	Khoản chi	EX-01	Add expense	Filled	EX-01 / Add expense / Filled	Dinner 48
+03-03-add-expense--error.png	Khoản chi	EX-01	Add expense	Error	EX-01 / Add expense / Error	Save with no amount or title
+03-04-choose-group--default.png	Khoản chi	EX-08	Choose group	Default	EX-08 / Choose group / Default	Group step
+03-05-category--default.png	Khoản chi	EX-08	Category	Default	EX-08 / Category / Default	Top
+03-06-category--scrolled.png	Khoản chi	EX-08	Category	Scrolled	EX-08 / Category / Scrolled	Bottom
+03-07-notes--filled.png	Khoản chi	EX-08	Notes	Filled	EX-08 / Notes / Filled	
+03-08-currency--default.png	Khoản chi	EX-09	Currency	Default	EX-09 / Currency / Default	
+03-09-date--default.png	Khoản chi	EX-07	Date	Default	EX-07 / Date / Default	
+03-10-repeat--default.png	Khoản chi	EX-07	Repeat	Default	EX-07 / Repeat / Default	
+03-11-paid-by--one-person.png	Khoản chi	EX-03	Paid by	One person	EX-03 / Paid by / One person	
+03-12-paid-by--several-people.png	Khoản chi	EX-03	Paid by	Several people	EX-03 / Paid by / Several people	
+03-13-split--equally.png	Khoản chi	EX-04	Split	Equally	EX-04 / Split / Equally	
+03-14-split--exact-amounts.png	Khoản chi	EX-05	Split	Exact amounts	EX-05 / Split / Exact amounts	
+03-15-split--does-not-add-up.png	Khoản chi	EX-05	Split	Does not add up	EX-05 / Split / Does not add up	Exact amounts with a wrong sum
+03-16-split--percent.png	Khoản chi	EX-06	Split	Percent	EX-06 / Split / Percent	
+03-17-split--shares.png	Khoản chi	EX-06	Split	Shares	EX-06 / Split / Shares	
+03-18-split--adjustment.png	Khoản chi	EX-06	Split	Adjustment	EX-06 / Split / Adjustment	
+03-19-split--quick-choices-with-one-friend.png	Khoản chi	EX-04	Split	Quick choices with one friend	EX-04 / Split / Quick choices with one friend	Add expense with only Khoa, outside groups
+03-20-group--expense-saved-toast.png	Khoản chi	EX-13	Group	Expense saved toast	EX-13 / Group / Expense saved toast	Right after saving
+03-21-expense--default.png	Khoản chi	EX-10	Expense	Default	EX-10 / Expense / Default	Dinner, top
+03-22-expense--history-and-comments.png	Khoản chi	EX-10	Expense	History and comments	EX-10 / Expense / History and comments	Dinner, scrolled
+03-23-expense--comment-written.png	Khoản chi	EX-14	Expense	Comment written	EX-14 / Expense / Comment written	
+03-24-edit-expense--default.png	Khoản chi	EX-11	Edit expense	Default	EX-11 / Edit expense / Default	Dinner
+03-25-delete-expense--confirm.png	Khoản chi	EX-12	Delete expense	Confirm	EX-12 / Delete expense / Confirm	Dialog
+03-26-expense--deleted.png	Khoản chi	EX-12	Expense	Deleted	EX-12 / Expense / Deleted	Brunch from Activity
+03-27-restore-expense--confirm.png	Khoản chi	EX-12	Restore expense	Confirm	EX-12 / Restore expense / Confirm	Dialog
+04-01-receipt--default.png	Hóa đơn	RC-01	Receipt	Default	RC-01 / Receipt / Default	Add expense, Receipt
+04-02-receipt--reading.png	Hóa đơn	RC-01	Receipt	Reading	RC-01 / Receipt / Reading	Scan and split by item (Pro on)
+04-03-check-the-items--default.png	Hóa đơn	RC-02	Check the items	Default	RC-02 / Check the items / Default	
+04-04-who-had-what--default.png	Hóa đơn	RC-04	Who had what	Default	RC-04 / Who had what / Default	
+04-05-tax-tip-and-discount--default.png	Hóa đơn	RC-03	Tax, tip and discount	Default	RC-03 / Tax, tip and discount / Default	
+04-06-receipt-review--default.png	Hóa đơn	RC-04	Receipt review	Default	RC-04 / Receipt review / Default	Last step
+05-01-settle-up--all.png	Thanh toán	BL-01	Settle up	All	BL-01 / Settle up / All	From Groups home
+05-02-settle-up--group.png	Thanh toán	BL-01	Settle up	Group	BL-01 / Settle up / Group	Da Lat trip
+05-03-settle-up--fewest-payments-off.png	Thanh toán	BL-03	Settle up	Fewest payments off	BL-03 / Settle up / Fewest payments off	Same sheet, switch off, then turn back on
+05-04-how-this-works--default.png	Thanh toán	BL-02	How this works	Default	BL-02 / How this works / Default	
+05-05-balances--default.png	Thanh toán	GR-07	Balances	Default	GR-07 / Balances / Default	Da Lat trip
+05-06-pay--full.png	Thanh toán	BL-04	Pay	Full	BL-04 / Pay / Full	Pay Khoa
+05-07-pay--half.png	Thanh toán	BL-06	Pay	Half	BL-06 / Pay / Half	
+05-08-pay--error.png	Thanh toán	BL-04	Pay	Error	BL-04 / Pay / Error	Zero or too large amount if it gives an error
+05-09-payment-recorded--default.png	Thanh toán	BL-04	Payment recorded	Default	BL-04 / Payment recorded / Default	
+05-10-payment--undone.png	Thanh toán	BL-05	Payment	Undone	BL-05 / Payment / Undone	After Undo, toast or resulting screen
+05-11-payment-detail--default.png	Thanh toán	BL-07	Payment detail	Default	BL-07 / Payment detail / Default	
+05-12-edit-payment--default.png	Thanh toán	BL-07	Edit payment	Default	BL-07 / Edit payment / Default	
+05-13-remove-payment--confirm.png	Thanh toán	BL-07	Remove payment	Confirm	BL-07 / Remove payment / Confirm	Dialog
+05-14-remind--default.png	Thanh toán	FR-06	Remind	Default	FR-06 / Remind / Default	Sam, who owes you
+06-01-summary--default.png	Thống kê và tìm kiếm	ST-01	Summary	Default	ST-01 / Summary / Default	Da Lat trip
+06-02-summary--terms-explained.png	Thống kê và tìm kiếm	ST-02	Summary	Terms explained	ST-02 / Summary / Terms explained	What these words mean open
+06-03-charts--locked.png	Thống kê và tìm kiếm	ST-03	Charts	Locked	ST-03 / Charts / Locked	Pro off
+06-04-charts--by-category.png	Thống kê và tìm kiếm	ST-03	Charts	By category	ST-03 / Charts / By category	Pro on, Flat 12B
+06-05-charts--over-time.png	Thống kê và tìm kiếm	ST-03	Charts	Over time	ST-03 / Charts / Over time	
+06-06-export--default.png	Thống kê và tìm kiếm	ST-05	Export	Default	ST-05 / Export / Default	
+06-07-search--empty.png	Thống kê và tìm kiếm	ST-04	Search	Empty	ST-04 / Search / Empty	
+06-08-search--results.png	Thống kê và tìm kiếm	ST-04	Search	Results	ST-04 / Search / Results	
+06-09-search--no-results.png	Thống kê và tìm kiếm	ST-04	Search	No results	ST-04 / Search / No results	
+07-01-friends--default.png	Bạn bè	FR-01	Friends	Default	FR-01 / Friends / Default	Top
+07-02-friends--scrolled.png	Bạn bè	FR-01	Friends	Scrolled	FR-01 / Friends / Scrolled	Bottom
+07-03-friends--filter-you-get-back.png	Bạn bè	FR-04	Friends	Filter you get back	FR-04 / Friends / Filter you get back	
+07-04-friend--default.png	Bạn bè	FR-05	Friend	Default	FR-05 / Friend / Default	Khoa, top
+07-05-friend--scrolled.png	Bạn bè	FR-05	Friend	Scrolled	FR-05 / Friend / Scrolled	
+07-06-add-friend--default.png	Bạn bè	FR-02	Add friend	Default	FR-02 / Add friend / Default	
+07-07-add-friend--error.png	Bạn bè	FR-02	Add friend	Error	FR-02 / Add friend / Error	Invalid or already added address
+07-08-scan-code--default.png	Bạn bè	FR-03	Scan code	Default	FR-03 / Scan code / Default	
+07-09-my-code--default.png	Bạn bè	FR-03	My code	Default	FR-03 / My code / Default	
+07-10-add-scanned-friend--confirm.png	Bạn bè	FR-03	Add scanned friend	Confirm	FR-03 / Add scanned friend / Confirm	Dialog after simulated scan
+07-11-friend-settings--default.png	Bạn bè	FR-07	Friend settings	Default	FR-07 / Friend settings / Default	
+07-12-remove-friend--confirm.png	Bạn bè	FR-07	Remove friend	Confirm	FR-07 / Remove friend / Confirm	Dialog or not settled dialog
+07-13-block--confirm.png	Bạn bè	FR-07	Block	Confirm	FR-07 / Block / Confirm	Dialog
+07-14-report--reasons.png	Bạn bè	FR-07	Report	Reasons	FR-07 / Report / Reasons	Menu
+08-01-activity--default.png	Hoạt động	AC-01	Activity	Default	AC-01 / Activity / Default	Top
+08-02-activity--scrolled.png	Hoạt động	AC-01	Activity	Scrolled	AC-01 / Activity / Scrolled	
+08-03-connect-an-account--default.png	Hoạt động	RC-05	Connect an account	Default	RC-05 / Connect an account / Default	Bank sheet
+08-04-connect-an-account--connected.png	Hoạt động	RC-05	Connect an account	Connected	RC-05 / Connect an account / Connected	Activity with purchases
+08-05-split-purchase--default.png	Hoạt động	RC-05	Split purchase	Default	RC-05 / Split purchase / Default	
+09-01-account--default.png	Tài khoản	SE-A1	Account	Default	SE-A1 / Account / Default	Top
+09-02-account--scrolled.png	Tài khoản	SE-A1	Account	Scrolled	SE-A1 / Account / Scrolled	
+09-03-profile--default.png	Tài khoản	SE-A1	Profile	Default	SE-A1 / Profile / Default	
+09-04-notifications--default.png	Tài khoản	SE-N1	Notifications	Default	SE-N1 / Notifications / Default	
+09-05-security--default.png	Tài khoản	SE-S1	Security	Default	SE-S1 / Security / Default	
+09-06-face-id--confirm.png	Tài khoản	SE-S1	Face ID	Confirm	SE-S1 / Face ID / Confirm	Dialog
+09-07-locked--default.png	Tài khoản	SE-S1	Locked	Default	SE-S1 / Locked / Default	App lock screen
+09-08-change-password--default.png	Tài khoản	SE-A1	Change password	Default	SE-A1 / Change password / Default	
+09-09-connected-accounts--empty.png	Tài khoản	RC-05	Connected accounts	Empty	RC-05 / Connected accounts / Empty	
+09-10-connected-accounts--connected.png	Tài khoản	RC-05	Connected accounts	Connected	RC-05 / Connected accounts / Connected	
+09-11-blocked-people--empty.png	Tài khoản	SE-A2	Blocked people	Empty	SE-A2 / Blocked people / Empty	
+09-12-blocked-people--one-person.png	Tài khoản	SE-A2	Blocked people	One person	SE-A2 / Blocked people / One person	
+09-13-pro--default.png	Tài khoản	SE-P1	Pro	Default	SE-P1 / Pro / Default	Top
+09-14-pro--scrolled.png	Tài khoản	SE-P1	Pro	Scrolled	SE-P1 / Pro / Scrolled	Only if it scrolls
+09-15-your-plan--default.png	Tài khoản	SE-P1	Your plan	Default	SE-P1 / Your plan / Default	Pro on
+09-16-feedback--default.png	Tài khoản	None	Feedback	Default	Feedback / Default	
+09-17-about--default.png	Tài khoản	None	About	Default	About / Default	
+09-18-log-out--confirm.png	Tài khoản	AU-06	Log out	Confirm	AU-06 / Log out / Confirm	Dialog
+09-19-close-account--default.png	Tài khoản	SE-A3	Close account	Default	SE-A3 / Close account / Default	
