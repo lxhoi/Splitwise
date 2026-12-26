@@ -13,7 +13,7 @@ Chỉ dùng app có điểm App Store trên 4,4. Nguồn điểm nằm trong `do
 | Public, [nạp tiền](https://mobbin.com/screens/150e4735-f681-4e48-9f12-350a3842c551) | 4,68 | Nút chính gần đen, chỗ chạm được màu xanh dương | Nút chính và mục đang chọn màu navy; link và công tắc màu xanh dương |
 | Starling, [Spending](https://mobbin.com/screens/d4ff60a4-3aa0-49a3-b301-b0a57aa80d0f) | 4,87 | Nền xám rất nhạt, thẻ trắng; xanh lá chỉ dùng cho tiền nhận | Nền xám xanh nhạt; xanh lá chỉ dành cho tiền được nhận và trạng thái đã xong |
 
-Màu vàng của nút Settle up là lựa chọn riêng của dự án, không lấy từ app nào ở trên. Lý do: hành động này cần khác với nút navy, và không được trùng với màu của tiền.
+Màu vàng của nút Settle up và nút chính trên màn nền xanh là lựa chọn riêng của dự án, không lấy từ app nào ở trên. Lý do: các hành động này cần khác với nút navy, và không được trùng với màu của tiền.
 
 ## 2. Font: Plus Jakarta Sans
 
@@ -35,7 +35,7 @@ Dùng 4 độ đậm: Regular, Medium, SemiBold, Bold. Cỡ chữ giữ như des
 | Chữ phụ (`muted`) | #4C615A | #565F78 |
 | Đường kẻ (`line`) | #CFDDD6 | #DCE1EC |
 | Đang nhấn (`pressed`) | #EFF5F2 | #EEF2FC |
-| Nút Settle up (`settle`) | #FFB48A | #FFD15C |
+| Nút Settle up và nút chính trên màn nền xanh (`settle`) | #FFB48A | #FFD15C |
 | Được nhận (`owed`) | #0B7A63 | #0A6B41 |
 | Đang nợ (`owe`) | #BF3F0C | #C2341D |
 | Được nhận trên nền xanh (`mint`) | #9FE3CB | #A6F0C6 |

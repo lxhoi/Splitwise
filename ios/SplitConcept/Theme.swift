@@ -16,7 +16,7 @@ extension Color {
     static let muted = Color(hex: 0x565F78)
     static let line = Color(hex: 0xDCE1EC)
     static let pressed = Color(hex: 0xEEF2FC)
-    /// Only for the settle up action.
+    /// Settle up, and the main button on a blue screen.
     static let settle = Color(hex: 0xFFD15C)
     static let danger = Color(hex: 0xB3261E)
 
