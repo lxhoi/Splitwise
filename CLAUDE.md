@@ -8,6 +8,10 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 - Tự commit và push lên `main` với mọi thay đổi, không cần hỏi lại.
 - Khi thấy một yêu cầu là quy định dùng lâu dài, cập nhật vào file này hoặc vào skill.
 
+## Chạy app
+
+- Chỉ mở app trên iOS Simulator, không mở bản khung iPhone trên Mac (`ios/MacPreview`). (Hoi yêu cầu ngày 2026-12-26)
+
 ## Tham khảo
 
 - Dùng Mobbin để tìm mẫu tham khảo.

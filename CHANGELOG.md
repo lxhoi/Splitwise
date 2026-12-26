@@ -10,6 +10,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
+- Quy định mới trong `CLAUDE.md`: chỉ mở app trên iOS Simulator.
 - App SwiftUI trong `ios/` dựng lại theo Look B, Trip line, với các flow của Splitwise iOS trên Mobbin. Đăng nhập, thanh toán, kết nối ngân hàng và gói Pro là mô phỏng với dữ liệu mẫu.
 - Tài liệu `docs/tuan-3-prototype-flow.md` đối chiếu 62 flow trên Mobbin với chỗ mở trong prototype. 3 flow trong số 65 chưa tìm được tên.
 - Phần tính tiền hỗ trợ 5 cách chia, nhiều người cùng trả, nhiều loại tiền và một lần thanh toán cho nhiều nhóm.
