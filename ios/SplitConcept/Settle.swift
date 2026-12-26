@@ -43,7 +43,7 @@ struct SettleView: View {
                     var changed = group; changed.simplify = on; withAnimation { store.save(changed) }
                 })
                 .padding(.horizontal, -16)
-                Button("How this works") { router.show(.explain) }.buttonStyle(.link)
+                Button("How this works") { router.show(.explain) }.buttonStyle(.textLink)
             }
             .padding(16).cardShape()
         }
@@ -208,7 +208,7 @@ struct PayView: View {
                     Avatar(id: to, size: 56)
                 }
                 Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
-                Button("Switch direction") { swap(&from, &to) }.buttonStyle(.link)
+                Button("Switch direction") { swap(&from, &to) }.buttonStyle(.textLink)
                 HStack(spacing: 6) {
                     Text(Currency.named(currency).symbol).font(.brico(32, .bold)).foregroundStyle(Color.muted)
                     TextField("", text: $amount, prompt: Text("0.00").foregroundStyle(Color.muted.opacity(0.6))).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()

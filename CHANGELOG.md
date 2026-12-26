@@ -2,6 +2,17 @@
 
 Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên, trong cùng commit với thay đổi đó.
 
+## 2026-12-26
+
+### Sửa
+
+- Sửa lỗi build và lỗi giao diện sau khi xem 36 màn hình: thanh trạng thái đọc được trên cả nền sáng và nền tối, tiêu đề mục không còn nằm đè lên khối xanh ở màn bạn bè, bỏ thẻ trống ở màn nhắc nợ, bỏ dấu trừ trước $0.00 ở màn tổng kết, danh sách cuộn hết tới cạnh dưới.
+
+### Thêm
+
+- App SwiftUI trong `ios/` dựng lại theo Look B, Trip line, với các flow của Splitwise iOS trên Mobbin. Đăng nhập, thanh toán, kết nối ngân hàng và gói Pro là mô phỏng với dữ liệu mẫu.
+- Lệnh `ios/MacPreview/build.sh --snapshots <thư mục>` lưu ảnh 36 màn hình để kiểm tra giao diện.
+
 ## 2026-12-25
 
 ### Sửa

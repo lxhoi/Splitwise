@@ -2,6 +2,7 @@ import SwiftUI
 
 @main struct SplitConceptApp: App {
     @State private var store = Store()
+    @State private var dark = false
 
     init() { Fonts.register() }
 
@@ -10,10 +11,13 @@ import SwiftUI
             GeometryReader { box in
                 // The keyboard also counts as bottom inset; only the home indicator matters here.
                 RootView(store: store)
+                    .environment(\.colorScheme, .light)
                     .environment(\.phone, PhoneInsets(top: box.safeAreaInsets.top, bottom: min(box.safeAreaInsets.bottom, 34)))
                     .ignoresSafeArea(.container)
             }
-            .preferredColorScheme(.light)
+            // The app is always light. This only turns the status bar white on dark headers.
+            .onPreferenceChange(DarkAreaKey.self) { area in MainActor.assumeIsolated { dark = (area ?? DarkArea.none) != .none } }
+            .preferredColorScheme(dark ? .dark : .light)
         }
     }
 }

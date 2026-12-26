@@ -13,7 +13,7 @@ struct ActivityView: View {
                 HStack {
                     SectionTitle("Recent activity")
                     Spacer()
-                    if store.unread > 0 { Button("Mark all read") { withAnimation { store.markRead() } }.buttonStyle(.link).padding(.top, 8) }
+                    if store.unread > 0 { Button("Mark all read") { withAnimation { store.markRead() } }.buttonStyle(.textLink).padding(.top, 8) }
                 }
                 if events.isEmpty {
                     EmptyState(icon: "clock", title: "Nothing yet", text: "Expenses, payments and comments show up here.") { EmptyView() }
@@ -77,9 +77,9 @@ struct ActivityView: View {
                 }
                 if event.unread { Circle().fill(Color.owe).frame(width: 8, height: 8).padding(.top, 8).accessibilityLabel("New") }
             }
-            .padding(.horizontal, 16).padding(.vertical, 12).background(event.unread ? Color.pressed : .clear)
+            .padding(.horizontal, 16).padding(.vertical, 12)
         }
-        .buttonStyle(.row)
+        .buttonStyle(.row).background(event.unread ? Color.pressed : .clear)
     }
 
     private func open(_ event: Event) {

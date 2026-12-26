@@ -51,7 +51,7 @@ struct WelcomeView: View {
             }
         }
         .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top + 16).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.deep)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.deep).darkArea(.full)
     }
 
     private func page(_ title: String, back: Step, @ViewBuilder _ content: @escaping () -> some View, action: String, run: @escaping () -> Void) -> some View {
@@ -69,7 +69,7 @@ struct WelcomeView: View {
         page("Log in", back: .start, {
             Field(label: "Email", text: $email, hint: "name@example.com", error: tried && email.lowercased() != store.data.profile.email.lowercased() ? "No account uses this email. The sample is \(store.data.profile.email)." : nil).emailKeyboard()
             Field(label: "Password", text: $password, error: tried && password != store.data.profile.password ? "Wrong password. The sample one is “\(store.data.profile.password)”." : nil, secret: true)
-            Button("Forgot your password?") { go(.forgot) }.buttonStyle(.link)
+            Button("Forgot your password?") { go(.forgot) }.buttonStyle(.textLink)
             Button("Use the sample account") { email = store.data.profile.email; password = store.data.profile.password; enter() }.buttonStyle(.quiet)
         }, action: "Log in") {
             tried = true
@@ -128,7 +128,7 @@ struct WelcomeView: View {
                      ("Follow the line", "Each step shows how one expense changed your balance.", "chart.line.uptrend.xyaxis"),
                      ("Settle in fewer payments", "One payment can cover several groups. You always see why.", "arrow.left.arrow.right")]
         return VStack(alignment: .leading, spacing: 16) {
-            HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.link(.white)) }
+            HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.textLink(.white)) }
             Spacer()
             Image(systemName: pages[page].2).font(.system(size: 64, weight: .semibold)).foregroundStyle(Color.settle).frame(height: 90)
             Text(pages[page].0).font(.brico(36, .bold)).fixedSize(horizontal: false, vertical: true)
@@ -138,7 +138,7 @@ struct WelcomeView: View {
             Button(page < 2 ? "Next" : "Start") { if page < 2 { withAnimation(.snappy) { page += 1 } } else { store.start(profile) } }.buttonStyle(.settle)
         }
         .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.deep)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.deep).darkArea(.full)
     }
 }
 
@@ -174,6 +174,6 @@ struct LockView: View {
             Spacer()
             Button("Unlock with Face ID") { store.locked = false }.buttonStyle(.settle)
         }
-        .foregroundStyle(.white).padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.deep)
+        .foregroundStyle(.white).padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.deep).darkArea(.full)
     }
 }

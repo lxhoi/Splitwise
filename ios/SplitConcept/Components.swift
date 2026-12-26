@@ -37,11 +37,11 @@ struct Screen<Content: View, Trailing: View, Bottom: View>: View {
                     .padding(.bottom, 32)
             }
             .scrollIndicators(.never)
-            .background(alignment: .top) { if dark { Color.deep.frame(height: 260) } }
             bottom
         }
         .background(Color.ground)
         .foregroundStyle(Color.ink)
+        .darkArea(dark ? .top : .none)
     }
 }
 
@@ -84,11 +84,10 @@ struct Panel<Content: View, Bottom: View>: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) { content }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 32)
+                    .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, Bottom.self == EmptyView.self ? phone.bottom + 16 : 32)
             }
             .scrollIndicators(.never)
             bottom
-            if Bottom.self == EmptyView.self { Color.clear.frame(height: phone.bottom) }
         }
         .background(Color.ground)
         .foregroundStyle(Color.ink)
@@ -159,8 +158,8 @@ struct LinkStyle: ButtonStyle {
     }
 }
 extension ButtonStyle where Self == LinkStyle {
-    static var link: LinkStyle { LinkStyle() }
-    static func link(_ color: Color) -> LinkStyle { LinkStyle(color: color) }
+    static var textLink: LinkStyle { LinkStyle() }
+    static func textLink(_ color: Color) -> LinkStyle { LinkStyle(color: color) }
 }
 
 struct IconButton: View {
@@ -190,7 +189,7 @@ struct Chip: View {
             .padding(.horizontal, 14).frame(height: 36)
             .foregroundStyle(selected ? Color.white : .ink)
             .background(selected ? Color.deep : .card, in: .capsule)
-            .overlay { if !selected { Capsule().stroke(Color.line) } }
+            .overlay { if !selected { Capsule().strokeBorder(Color.line) } }
             .frame(minHeight: 44).contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -581,7 +580,8 @@ struct BalanceHeader<Below: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 24)
-        .background(Color.deep)
+        // Reaches above the content, so pulling down shows no gap under the dark bar.
+        .background { Color.deep.padding(.top, -900) }
     }
 }
 

@@ -128,7 +128,7 @@ struct ReceiptFlow: View {
                 Button(mine == items.count ? "Clear all" : "Select all") {
                     for i in items.indices { if mine == items.count { items[i].who.remove(person) } else { items[i].who.insert(person) } }
                 }
-                .buttonStyle(.link)
+                .buttonStyle(.textLink)
             }
             Card {
                 ForEach($items) { $item in

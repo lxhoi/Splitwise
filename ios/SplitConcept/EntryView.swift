@@ -136,7 +136,7 @@ struct EntryView: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
-                if let group = entry.group { Button("View more charts") { router.show(.charts(group)) }.buttonStyle(.link) }
+                if let group = entry.group { Button("View more charts") { router.show(.charts(group)) }.buttonStyle(.textLink) }
             }
             .padding(16)
         }

@@ -305,9 +305,12 @@ struct RemindView: View {
 
     var body: some View {
         Panel(title: "Remind \(store.name(id))") {
-            Card(padded: true) {
-                ForEach(store.places(with: id).filter { $0.amount > 0 }) { place in
-                    AmountLine(label: place.group == nil ? "Outside groups" : store.place(place.group), value: Money.signed(place.amount, place.currency), color: .owed)
+            let owed = store.places(with: id).filter { $0.amount > 0 }
+            if !owed.isEmpty {
+                Card(padded: true) {
+                    ForEach(owed) { place in
+                        AmountLine(label: place.group == nil ? "Outside groups" : store.place(place.group), value: Money.signed(place.amount, place.currency), color: .owed)
+                    }
                 }
             }
             TextEditor(text: $text).font(.text).scrollContentBackground(.hidden).frame(height: 180).padding(12).cardShape().accessibilityLabel("Message")

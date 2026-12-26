@@ -76,7 +76,18 @@ extension EnvironmentValues {
     }
 }
 
+/// How much of the screen is dark, so the system status bar stays readable on it.
+enum DarkArea: Equatable { case none, top, full }
+
+struct DarkAreaKey: PreferenceKey {
+    static var defaultValue: DarkArea? { nil }
+    /// The front view is the last one in its stack, so the last answer counts.
+    static func reduce(value: inout DarkArea?, nextValue: () -> DarkArea?) { value = nextValue() ?? value }
+}
+
 extension View {
+    func darkArea(_ area: DarkArea) -> some View { preference(key: DarkAreaKey.self, value: area) }
+
     @ViewBuilder func amountKeyboard() -> some View {
         #if os(iOS)
         keyboardType(.decimalPad)

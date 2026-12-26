@@ -234,7 +234,7 @@ struct GroupView: View {
                     .padding(.horizontal, 16).padding(.vertical, 10)
                 }
             }
-            Button("See who pays whom") { router.show(.balances(id)) }.buttonStyle(.link).padding(.top, 8)
+            Button("See who pays whom") { router.show(.balances(id)) }.buttonStyle(.textLink).padding(.top, 8)
         }
         .padding(.horizontal, 20)
     }
@@ -275,7 +275,7 @@ struct GroupInfoView: View {
                             Text(details(group)).font(.small).foregroundStyle(Color.muted)
                         }
                         Spacer()
-                        Button("Edit") { router.show(.editGroup(id)) }.buttonStyle(.link)
+                        Button("Edit") { router.show(.editGroup(id)) }.buttonStyle(.textLink)
                     }
                     .padding(16).cardShape()
 
@@ -415,7 +415,7 @@ struct GroupEditor: View {
                 ForEach(Group.Kind.allCases, id: \.self) { kind in
                     let on = group.kind == kind
                     Button { withAnimation(.snappy(duration: 0.2)) { group.kind = kind } } label: {
-                        VStack(spacing: 6) { Image(systemName: kind.icon).font(.system(size: 20, weight: .semibold)); Text(kind.rawValue).font(.brico(14, .medium)) }
+                        VStack(spacing: 6) { Image(systemName: kind.icon).font(.system(size: 20, weight: .semibold)).frame(height: 24); Text(kind.rawValue).font(.brico(14, .medium)) }
                             .frame(maxWidth: .infinity, minHeight: 76).foregroundStyle(on ? Color.white : .ink)
                             .background(on ? Color.deep : .card, in: .rect(cornerRadius: 12)).overlay { if !on { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }.contentShape(.rect)
                     }

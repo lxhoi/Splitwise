@@ -14,6 +14,7 @@ enum Phone {
 
 struct PhoneFrame<Content: View>: View {
     @ViewBuilder let content: Content
+    @State private var dark = DarkArea.none
 
     var body: some View {
         ZStack {
@@ -24,6 +25,7 @@ struct PhoneFrame<Content: View>: View {
                 .environment(\.phone, PhoneInsets(top: Phone.top, bottom: Phone.bottom))
                 .environment(\.colorScheme, .light)
                 .background(Color.ground)
+                .onPreferenceChange(DarkAreaKey.self) { area in MainActor.assumeIsolated { dark = area ?? .none } }
                 .overlay { system.allowsHitTesting(false).accessibilityHidden(true) }
                 .clipShape(.rect(cornerRadius: Phone.radius, style: .continuous))
         }
@@ -36,7 +38,7 @@ struct PhoneFrame<Content: View>: View {
                                    startPoint: .topLeading, endPoint: .bottomTrailing)
         let body = RoundedRectangle(cornerRadius: Phone.radius + Phone.bezel, style: .continuous)
         return ZStack {
-            Group {
+            SwiftUI.Group {
                 key(32, y: 160, left: true)
                 key(62, y: 222, left: true)
                 key(62, y: 298, left: true)
@@ -70,9 +72,10 @@ struct PhoneFrame<Content: View>: View {
                 .font(.system(size: 15, weight: .semibold)).frame(width: 110)
             }
             .padding(.horizontal, 12)
+            .foregroundStyle(dark == .none ? Color.black : .white)
             .frame(height: 37).padding(.top, 13).frame(maxHeight: .infinity, alignment: .top)
             Capsule().fill(.black).strokeBorder(.white.opacity(0.1), lineWidth: 0.75).frame(width: 126, height: 37).padding(.top, 11).frame(maxHeight: .infinity, alignment: .top)
-            Capsule().fill(Color.primary).frame(width: 139, height: 5).padding(.bottom, 8).frame(maxHeight: .infinity, alignment: .bottom)
+            Capsule().fill(dark == .full ? Color.white : .black).frame(width: 139, height: 5).padding(.bottom, 8).frame(maxHeight: .infinity, alignment: .bottom)
         }
     }
 }
@@ -108,7 +111,6 @@ final class PhoneWindow: NSWindow {
     private let store = Store()
 
     func applicationDidFinishLaunching(_ note: Notification) {
-        Fonts.register()
         let window = PhoneWindow(contentRect: CGRect(origin: .zero, size: Phone.window), styleMask: [.borderless, .miniaturizable],
                                  backing: .buffered, defer: false)
         window.title = "Split Concept"
@@ -140,6 +142,7 @@ final class PhoneWindow: NSWindow {
     static let delegate = AppDelegate()
 
     static func main() {
+        Fonts.register()
         let app = NSApplication.shared
         app.setActivationPolicy(.regular)
         app.delegate = delegate

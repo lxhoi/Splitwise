@@ -31,7 +31,7 @@ import TripLedger
 
     // MARK: Reading
 
-    static let me = "you"
+    nonisolated static let me = "you"
     var isPro: Bool { data.plan != nil }
     var home: String { data.profile.currency }
 

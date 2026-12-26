@@ -44,7 +44,7 @@ import TripLedger
         ("28-create-group", show(.createGroup)),
         ("29-bank", show(.bank)),
         ("30-export", show(.export("dalat"))),
-        ("31-remind", show(.remind("an"))),
+        ("31-remind", show(.remind("sam"))),
         ("32-block", { store, router in router.open(.friendSettings("khoa"), in: .friends); router.dialog = Dialog(title: "Block Khoa?", message: "They can’t add expenses with you.", confirm: "Block", destructive: true) }),
         ("33-toast", { _, router in router.open(.group("dalat"), in: .groups); router.say("Expense saved") {} }),
         ("34-offline", { store, _ in store.data.offline = true }),

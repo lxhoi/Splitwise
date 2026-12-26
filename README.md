@@ -28,7 +28,7 @@ Open `index.html` for the case study (Vietnamese and English) or `prototype/inde
 
 ## iOS app
 
-`ios/` holds a SwiftUI version of the three screens. It has no backend: the sample trip is built in and changes are saved on the device.
+`ios/` holds a SwiftUI prototype of the Splitwise flows in the Trip line look. It has no backend: the sample data is built in and changes are saved on the device.
 
 - Open `ios/SplitConcept.xcodeproj` in Xcode 16 or later and run it on an iPhone simulator (iOS 17+).
 - `ios/TripLedger` is a Swift package with the balance calculations. Test it with `swift test --package-path ios/TripLedger` (needs Xcode).

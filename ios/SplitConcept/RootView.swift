@@ -38,11 +38,13 @@ struct RootView: View {
                 if store.data.offline { OfflineBar() }
                 ZStack {
                     ForEach(Tab.allCases) { tab in
-                        root(tab).opacity(router.tab == tab ? 1 : 0).allowsHitTesting(router.tab == tab).accessibilityHidden(router.tab != tab)
+                        root(tab).transformPreference(DarkAreaKey.self) { if router.tab != tab { $0 = nil } }
+                            .opacity(router.tab == tab ? 1 : 0).allowsHitTesting(router.tab == tab).accessibilityHidden(router.tab != tab)
                     }
                 }
                 TabBar()
             }
+            .transformPreference(DarkAreaKey.self) { if store.data.offline { $0 = .top } }
             .accessibilityHidden(!router.stack(router.tab).isEmpty)
             ForEach(router.stack(router.tab)) { page in
                 destination(page.route)
@@ -197,7 +199,7 @@ private struct ToastView: View {
             Text(toast.text).font(.brico(15, .medium)).lineLimit(2)
             if let undo = toast.undo {
                 Spacer(minLength: 4)
-                Button("Undo") { undo(); router.hideToast() }.buttonStyle(.link(.mint))
+                Button("Undo") { undo(); router.hideToast() }.buttonStyle(.textLink(.mint))
             }
         }
         .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 48)

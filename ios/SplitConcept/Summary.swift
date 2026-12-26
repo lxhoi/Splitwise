@@ -38,9 +38,9 @@ struct SummaryView: View {
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             AmountLine(label: "You paid", value: Money.plain(totals.paid, code))
-                            AmountLine(label: "Your share", value: "−" + Money.plain(totals.share, code))
+                            AmountLine(label: "Your share", value: Money.signed(-totals.share, code))
                             AmountLine(label: "Payments you made", value: Money.plain(totals.sent, code))
-                            AmountLine(label: "Payments you got", value: "−" + Money.plain(totals.received, code))
+                            AmountLine(label: "Payments you got", value: Money.signed(-totals.received, code))
                             Color.line.frame(height: 1)
                             AmountLine(label: month == nil ? "Your balance" : "Change this month", value: Money.signed(totals.net, code), color: .balance(totals.net), strong: true)
                         }
@@ -89,7 +89,7 @@ struct DisclosureButton: View {
     let title: String
     @Binding var open: Bool
     var body: some View {
-        Button { withAnimation(.snappy) { open.toggle() } } label: { HStack { Text(title); Image(systemName: open ? "chevron.up" : "chevron.down").font(.system(size: 12, weight: .bold)) } }.buttonStyle(.link)
+        Button { withAnimation(.snappy) { open.toggle() } } label: { HStack { Text(title); Image(systemName: open ? "chevron.up" : "chevron.down").font(.system(size: 12, weight: .bold)) } }.buttonStyle(.textLink)
     }
 }
 

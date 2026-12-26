@@ -142,7 +142,7 @@ struct ProfileView: View {
 struct TopInset<Content: View>: View {
     @ViewBuilder var content: Content
     @Environment(\.phone) private var phone
-    var body: some View { content.padding(.top, phone.top).background(Color.ground) }
+    var body: some View { content.padding(.top, phone.top).background(Color.ground).darkArea(.none) }
 }
 
 struct CountryList: View {
@@ -304,7 +304,7 @@ struct BlocklistView: View {
                                 Button("Unblock") {
                                     router.dialog = Dialog(title: "Unblock \(friend.first)?", message: "Shared groups come back, and they can add expenses with you again.", confirm: "Unblock") { store.change(friend: friend.id) { $0.blocked = false }; router.say("\(friend.first) unblocked") }
                                 }
-                                .buttonStyle(.link)
+                                .buttonStyle(.textLink)
                             }
                             .padding(.horizontal, 16).padding(.vertical, 8)
                         }
@@ -330,7 +330,7 @@ struct DeactivateView: View {
                 Text("You will lose access to \(store.groups.count) groups. Past expenses stay for the other people in them.").foregroundStyle(Color.muted)
                 if open { Button("Settle up first") { router.show(.settle(group: nil, friend: nil)) }.buttonStyle(.settle) }
                 Field(label: "Password", text: $password, error: tried && password != store.data.profile.password ? "This is not your password. The sample one is “\(store.data.profile.password)”." : nil, secret: true)
-                Button("Email me a link instead") { router.say("Link sent to \(store.data.profile.email)", icon: "envelope") }.buttonStyle(.link)
+                Button("Email me a link instead") { router.say("Link sent to \(store.data.profile.email)", icon: "envelope") }.buttonStyle(.textLink)
             }
             .padding(.horizontal, 20).padding(.top, 8)
         } bottom: {
@@ -393,7 +393,7 @@ struct ProView: View {
         } bottom: {
             Dock {
                 Button { buy() } label: { if busy { ProgressView().tint(.white) } else { Text("Start Pro, \(yearly ? "$39.99 a year" : "$4.99 a month")") } }.buttonStyle(.main).disabled(busy)
-                Button("Restore purchases") { router.dialog = Dialog(title: "No purchases found", message: "This prototype has no App Store account to check.", confirm: "OK", cancel: nil) }.buttonStyle(.link)
+                Button("Restore purchases") { router.dialog = Dialog(title: "No purchases found", message: "This prototype has no App Store account to check.", confirm: "OK", cancel: nil) }.buttonStyle(.textLink)
             }
         }
     }
@@ -450,7 +450,7 @@ struct PlanView: View {
                     Button(plan.yearly ? "Switch to monthly, $4.99" : "Switch to yearly, $39.99") { store.subscribe(yearly: !plan.yearly); router.say("Plan changed") }.buttonStyle(.quiet)
                     if plan.cancelled {
                         Button("Keep Pro") { store.data.plan?.cancelled = false; router.say("Pro will renew") }.buttonStyle(.main)
-                        Button("End it now (prototype)") { store.data.plan = nil; router.pop() }.buttonStyle(.link)
+                        Button("End it now (prototype)") { store.data.plan = nil; router.pop() }.buttonStyle(.textLink)
                     } else {
                         Button("Cancel plan") {
                             router.dialog = Dialog(title: "Cancel Pro?", message: "You keep it until \(plan.renews.day). Your expenses stay, and scanned receipts stay readable.", confirm: "Cancel plan", destructive: true, cancel: "Keep Pro") { store.data.plan?.cancelled = true; router.say("Pro ends \(plan.renews.day)") }
