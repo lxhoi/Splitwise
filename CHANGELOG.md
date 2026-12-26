@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Sửa sau khi bấm thử 3 flow chính trên iOS Simulator (iPhone 17, iOS 26.5): VoiceOver chỉ đọc màn đang mở, nút hiện mật khẩu có nhãn đúng, số tiền ở màn thanh toán nằm giữa, chữ “Logging in…” không đè lên nút, các hàng chưa đọc trong Activity liền nhau.
 - Sửa lỗi build và lỗi giao diện sau khi xem 36 màn hình: thanh trạng thái đọc được trên cả nền sáng và nền tối, tiêu đề mục không còn nằm đè lên khối xanh ở màn bạn bè, bỏ thẻ trống ở màn nhắc nợ, bỏ dấu trừ trước $0.00 ở màn tổng kết, danh sách cuộn hết tới cạnh dưới.
 
 ### Thêm

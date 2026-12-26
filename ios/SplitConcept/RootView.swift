@@ -32,28 +32,30 @@ struct RootView: View {
         .animation(.easeOut(duration: 0.25), value: store.locked)
     }
 
+    /// Covered screens stay drawn but are hidden from VoiceOver. An outer `accessibilityHidden(false)` would undo an inner `true`, so each part decides for itself.
+    private var covered: Bool { !router.covers.isEmpty }
+    private var rootCovered: Bool { covered || !router.stack(router.tab).isEmpty }
+
     private var tabs: some View {
         ZStack {
             VStack(spacing: 0) {
-                if store.data.offline { OfflineBar() }
+                if store.data.offline { OfflineBar().accessibilityHidden(rootCovered) }
                 ZStack {
                     ForEach(Tab.allCases) { tab in
                         root(tab).transformPreference(DarkAreaKey.self) { if router.tab != tab { $0 = nil } }
-                            .opacity(router.tab == tab ? 1 : 0).allowsHitTesting(router.tab == tab).accessibilityHidden(router.tab != tab)
+                            .opacity(router.tab == tab ? 1 : 0).allowsHitTesting(router.tab == tab).accessibilityHidden(rootCovered || router.tab != tab)
                     }
                 }
-                TabBar()
+                TabBar().accessibilityHidden(rootCovered)
             }
             .transformPreference(DarkAreaKey.self) { if store.data.offline { $0 = .top } }
-            .accessibilityHidden(!router.stack(router.tab).isEmpty)
             ForEach(router.stack(router.tab)) { page in
                 destination(page.route)
                     .background(Color.ground)
-                    .accessibilityHidden(page.id != router.stack(router.tab).last?.id)
+                    .accessibilityHidden(covered || page.id != router.stack(router.tab).last?.id)
                     .transition(.move(edge: .trailing))
             }
         }
-        .accessibilityHidden(!router.covers.isEmpty)
     }
 
     @ViewBuilder private func root(_ tab: Tab) -> some View {
@@ -89,7 +91,7 @@ struct RootView: View {
         ZStack(alignment: .bottom) {
             if !router.covers.isEmpty { Color.black.opacity(0.4).ignoresSafeArea().transition(.opacity) }
             ForEach(router.covers) { cover in
-                SheetHost { sheet(cover.sheet) }.transition(.move(edge: .bottom))
+                SheetHost { sheet(cover.sheet) }.accessibilityHidden(cover.id != router.covers.last?.id).transition(.move(edge: .bottom))
             }
         }
     }

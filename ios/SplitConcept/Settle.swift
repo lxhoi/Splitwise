@@ -211,8 +211,8 @@ struct PayView: View {
                 Button("Switch direction") { swap(&from, &to) }.buttonStyle(.textLink)
                 HStack(spacing: 6) {
                     Text(Currency.named(currency).symbol).font(.brico(32, .bold)).foregroundStyle(Color.muted)
-                    TextField("", text: $amount, prompt: Text("0.00").foregroundStyle(Color.muted.opacity(0.6))).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()
-                        .fixedSize(horizontal: true, vertical: false).frame(minWidth: 90).accessibilityLabel("Amount")
+                    TextField("", text: $amount, prompt: amount.isEmpty ? Text("0.00").foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()
+                        .fixedSize(horizontal: true, vertical: false).frame(minWidth: 44).accessibilityLabel("Amount")
                 }
                 if tried && cents == nil { ErrorLine("Enter a number above zero, like 48.50.") }
                 let codes = Set(store.places(with: friend).filter { group == nil || $0.group == group }.map(\.currency)).union([currency]).sorted()

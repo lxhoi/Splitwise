@@ -27,7 +27,7 @@ struct WelcomeView: View {
             case .tour: tour
             }
             if busy {
-                Color.ground.opacity(0.85).ignoresSafeArea()
+                Color.ground.ignoresSafeArea()
                 VStack(spacing: 14) { ProgressView(); Text("Logging in…").font(.strong) }
             }
         }

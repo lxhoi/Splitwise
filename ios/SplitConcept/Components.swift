@@ -246,9 +246,9 @@ struct Field: View {
             Text(label).font(.brico(14, .medium))
             HStack {
                 if secret && !shown {
-                    SecureField("", text: $text, prompt: Text(hint).foregroundStyle(Color.muted)).focused($focused)
+                    SecureField("", text: $text, prompt: Text(hint).foregroundStyle(Color.muted)).focused($focused).accessibilityLabel(label)
                 } else {
-                    TextField("", text: $text, prompt: Text(hint).foregroundStyle(Color.muted)).focused($focused)
+                    TextField("", text: $text, prompt: Text(hint).foregroundStyle(Color.muted)).focused($focused).accessibilityLabel(label)
                 }
                 if secret { IconButton(shown ? "eye.slash" : "eye", shown ? "Hide password" : "Show password") { shown.toggle() } }
             }
@@ -257,7 +257,6 @@ struct Field: View {
             .background(Color.card, in: .rect(cornerRadius: 12))
             .overlay { RoundedRectangle(cornerRadius: 12).stroke(error != nil ? Color.danger : focused ? .deep : .line, lineWidth: focused || error != nil ? 2 : 1) }
             .contentShape(.rect).onTapGesture { focused = true }
-            .accessibilityLabel(label)
             if let error { ErrorLine(error) }
         }
     }

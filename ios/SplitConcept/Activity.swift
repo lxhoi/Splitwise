@@ -79,7 +79,7 @@ struct ActivityView: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
         }
-        .buttonStyle(.row).background(event.unread ? Color.pressed : .clear)
+        .buttonStyle(.row).background(event.unread ? Color.pressed : .clear, in: .rect)
     }
 
     private func open(_ event: Event) {
