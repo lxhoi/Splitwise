@@ -173,7 +173,7 @@ private struct GroupCard: View {
         }
         .buttonStyle(.row)
         .overlay(alignment: .bottomTrailing) {
-            if let step = next(empty: empty) { Button(step.title, action: step.action).buttonStyle(.pill).padding(.trailing, 12).frame(height: 52) }
+            if let step = next(empty: empty) { Button(step.title, action: step.action).buttonStyle(.pill).padding(.trailing, 16).frame(height: 52) }
         }
         .cardShape()
     }
