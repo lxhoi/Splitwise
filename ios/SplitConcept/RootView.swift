@@ -165,7 +165,7 @@ struct TabBar: View {
             item(.groups); item(.friends)
             Button { router.show(.addExpense(group: nil, friend: nil)) } label: {
                 Image(systemName: "plus").font(.system(size: 21, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 52, height: 48).background(Color.ink, in: .rect(cornerRadius: 14))
+                    .frame(width: 52, height: 48).background(Color.action, in: .rect(cornerRadius: 14))
                     .frame(maxWidth: .infinity).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityLabel("Add expense")

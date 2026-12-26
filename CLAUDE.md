@@ -30,8 +30,8 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 ## Hướng thị giác đã chốt
 
 - Look B, Trip line (chốt ngày 2026-12-25): khối đậm có số dư lớn và biểu đồ bậc thang, thẻ khoản chi theo ngày.
-- Font và màu (đổi theo yêu cầu của Hoi ngày 2026-12-26): Plus Jakarta Sans; khối xanh dương #2146D0, chữ và nút chính navy #121A33, nút Settle up và nút chính trên nền xanh màu vàng #FFD15C; xanh lá và đỏ chỉ dùng cho tiền. Token trong `docs/tuan-3-font-va-mau.md`.
-- Icon: không để mỗi icon một màu. Mọi ô icon (nhóm, danh mục, thanh toán) dùng chung icon đặc màu xanh dương #2146D0 trên ô xanh nhạt #E6ECFC. (Hoi yêu cầu ngày 2026-12-26)
+- Font: Plus Jakarta Sans. Màu: đúng màu thương hiệu của app Splitwise gốc (Hoi yêu cầu ngày 2026-12-26): khối số dư, link và icon #147965; nút chính và mục đang chọn #1D856B; Settle up màu cam #EC5600, chữ trắng 19 pt Bold; chữ màu than #373B3E; tím #7B46B8 chỉ dùng cho Pro. Token trong `docs/tuan-3-font-va-mau.md`.
+- Icon: không để mỗi icon một màu. Mọi ô icon (nhóm, danh mục, thanh toán) dùng chung icon đặc màu #147965 trên ô #CCF0E8. (Hoi yêu cầu ngày 2026-12-26)
 
 ## Design system
 

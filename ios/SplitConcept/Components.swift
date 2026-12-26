@@ -121,11 +121,11 @@ struct BigButton: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.strong).multilineTextAlignment(.center)
+            .font(enabled && look == .settle ? .face(19, .bold) : .strong).multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, 12)
-            .foregroundStyle(!enabled ? Color.muted : look == .main ? .white : look == .danger ? .danger : .ink)
-            .background(!enabled ? Color.line.opacity(0.6) : look == .main ? .ink : look == .settle ? .settle : .card, in: .rect(cornerRadius: 12))
+            .foregroundStyle(!enabled ? Color.muted : look == .main || look == .settle ? .white : look == .danger ? .danger : .ink)
+            .background(!enabled ? Color.line.opacity(0.6) : look == .main ? .action : look == .settle ? .settle : .card, in: .rect(cornerRadius: 12))
             .overlay { if enabled && (look == .quiet || look == .danger) { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }
             .contentShape(.rect)
             .opacity(configuration.isPressed ? 0.75 : 1)
@@ -189,7 +189,7 @@ struct Chip: View {
             }
             .padding(.horizontal, 14).frame(height: 36)
             .foregroundStyle(selected ? Color.white : .ink)
-            .background(selected ? Color.ink : .card, in: .capsule)
+            .background(selected ? Color.action : .card, in: .capsule)
             .overlay { if !selected { Capsule().strokeBorder(Color.line) } }
             .frame(minHeight: 44).contentShape(.rect)
         }
@@ -208,7 +208,7 @@ struct Segments<Value: Hashable>: View {
                     Text(title).font(.face(14, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .foregroundStyle(selection == value ? Color.white : .ink)
-                        .background(selection == value ? Color.ink : .clear, in: .rect(cornerRadius: 9))
+                        .background(selection == value ? Color.action : .clear, in: .rect(cornerRadius: 9))
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain).accessibilityAddTraits(selection == value ? .isSelected : [])
@@ -223,7 +223,7 @@ struct Switch: View {
     let label: String
     var body: some View {
         Button { withAnimation(.snappy(duration: 0.2)) { on.toggle() } } label: {
-            Capsule().fill(on ? Color.brand : Color(hex: 0x8A93AB)).frame(width: 50, height: 30)
+            Capsule().fill(on ? Color.action : Color(hex: 0x8A9095)).frame(width: 50, height: 30)
                 .overlay(alignment: on ? .trailing : .leading) { Circle().fill(.white).padding(3) }
                 .frame(height: 44).contentShape(.rect)
         }
@@ -372,7 +372,7 @@ struct CheckRow<Lead: View>: View {
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 8)
-                Image(systemName: checked ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(checked ? Color.brand : .muted)
+                Image(systemName: checked ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(checked ? Color.action : .muted)
             }
             .padding(.horizontal, 16).padding(.vertical, 8).frame(minHeight: 56)
         }
@@ -415,7 +415,7 @@ struct Avatar: View {
     private var initials: some View {
         let name = store.fullName(id)
         let letters = name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined()
-        return Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(Color.brand)
+        return Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(Color.ink)
             .frame(width: size, height: size).background(Color.tile, in: .circle).accessibilityHidden(true)
     }
 }
@@ -447,7 +447,7 @@ struct CategoryIcon: View {
 struct PillStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.face(14, .semibold)).lineLimit(1).foregroundStyle(Color.brand)
-            .padding(.horizontal, 14).frame(height: 34).background(Color.tile, in: .capsule)
+            .padding(.horizontal, 14).frame(height: 34).background(Color.pressed, in: .capsule)
             .frame(minHeight: 44).contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
@@ -458,7 +458,7 @@ struct Tag: View {
     var color = Color.muted
     var body: some View {
         Text(text).font(.face(12, .semibold)).foregroundStyle(color)
-            .padding(.horizontal, 8).padding(.vertical, 3).background(color.opacity(0.12), in: .capsule)
+            .padding(.horizontal, 8).padding(.vertical, 3).background(color == .white ? Color.black.opacity(0.16) : color.opacity(0.12), in: .capsule)
     }
 }
 
@@ -617,7 +617,7 @@ struct TripLine: View {
                     ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
                         let on = selected == step.id
                         Button { withAnimation(.snappy(duration: 0.2)) { selected = on ? nil : step.id } } label: {
-                            Circle().fill(Color.balanceOnDark(step.change)).frame(width: on ? 14 : 9, height: on ? 14 : 9)
+                            Circle().fill(Color.balanceOnDark(step.change, large: true)).frame(width: on ? 14 : 9, height: on ? 14 : 9)
                                 .position(x: width / 2, y: y(CGFloat(step.balance)))
                                 .frame(width: width, height: box.size.height).contentShape(.rect)
                         }
@@ -639,7 +639,7 @@ struct TripLine: View {
                     Text(steps.count > 1 ? steps.last?.label ?? "" : "").lineLimit(1)
                 }
             }
-            .font(.caption13).monospacedDigit().foregroundStyle(.white.opacity(0.85))
+            .font(.caption13).monospacedDigit().foregroundStyle(.white.opacity(0.92))
         }
     }
 }
@@ -653,13 +653,13 @@ struct BalanceHeader<Below: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(label).font(.text).foregroundStyle(.white.opacity(0.85))
+                Text(label).font(.text).foregroundStyle(.white.opacity(0.92))
                 if purse.isEmpty {
                     Text(empty).font(.face(40, .bold)).foregroundStyle(.white)
                 } else {
                     let sorted = purse.bySize
                     ForEach(Array(sorted.enumerated()), id: \.element.key) { index, item in
-                        BigAmount(Money.signed(item.value, item.key), size: index == 0 ? 60 : 28).foregroundStyle(Color.balanceOnDark(item.value))
+                        BigAmount(Money.signed(item.value, item.key), size: index == 0 ? 60 : 28).foregroundStyle(Color.balanceOnDark(item.value, large: true))
                             .contentTransition(.numericText())
                     }
                 }

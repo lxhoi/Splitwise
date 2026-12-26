@@ -335,7 +335,7 @@ struct ScanView: View {
                     Avatar(id: Store.me, size: 56)
                     Text(store.data.profile.name).font(.heading).foregroundStyle(.white)
                     QRCode(text: link).frame(width: 200, height: 200).padding(16).background(.white, in: .rect(cornerRadius: 16))
-                    Text(link).font(.caption13).foregroundStyle(.white.opacity(0.85))
+                    Text(link).font(.caption13).foregroundStyle(.white.opacity(0.92))
                 }
                 .padding(24).frame(maxWidth: .infinity).background(Color.brand, in: .rect(cornerRadius: 16))
                 ShareLink(item: link) { Text("Share code") }.buttonStyle(.main)

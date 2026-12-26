@@ -298,7 +298,7 @@ struct PaidView: View {
                         Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
                         BigAmount(Money.plain(sum, first.currency), size: 52)
                     }
-                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.small).foregroundStyle(.white.opacity(0.85))
+                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.small).foregroundStyle(.white.opacity(0.92))
                 }
                 .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
                 if from == Store.me || to == Store.me { left(with: from == Store.me ? to : from) }

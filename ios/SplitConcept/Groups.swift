@@ -94,12 +94,12 @@ struct OverallCard: View {
         let purse = store.overall
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 0) {
-                Text(purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "Overall, you get back" : purse.values.allSatisfy { $0 < 0 } ? "Overall, you owe" : "Overall").font(.text).foregroundStyle(.white.opacity(0.85))
+                Text(purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "Overall, you get back" : purse.values.allSatisfy { $0 < 0 } ? "Overall, you owe" : "Overall").font(.text).foregroundStyle(.white.opacity(0.92))
                 if purse.isEmpty { Text("Settled up").font(.face(34, .bold)) }
                 let main = purse.main(home: store.home)
-                if let amount = purse[main] { BigAmount(Money.signed(amount, main), size: 48).foregroundStyle(Color.balanceOnDark(amount)) }
+                if let amount = purse[main] { BigAmount(Money.signed(amount, main), size: 48).foregroundStyle(Color.balanceOnDark(amount, large: true)) }
                 ForEach(purse.filter { $0.key != main }.sorted { $0.key < $1.key }, id: \.key) { code, amount in
-                    Text(Money.signed(amount, code)).font(.face(22, .bold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
+                    Text(Money.signed(amount, code)).font(.face(22, .bold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount, large: true))
                 }
             }
             .accessibilityElement(children: .combine)
@@ -126,7 +126,7 @@ struct OverallCard: View {
 
     private func side(_ label: String, _ amount: Int, _ code: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(label).font(.caption13).foregroundStyle(.white.opacity(0.85))
+            Text(label).font(.caption13).foregroundStyle(.white.opacity(0.92))
             Text(Money.plain(amount, code)).font(.face(18, .semibold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
         }
         .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
@@ -476,7 +476,7 @@ struct GroupEditor: View {
                     Button { withAnimation(.snappy(duration: 0.2)) { group.kind = kind } } label: {
                         VStack(spacing: 6) { Image(systemName: kind.icon).font(.system(size: 20, weight: .semibold)).frame(height: 24); Text(kind.rawValue).font(.face(14, .medium)) }
                             .frame(maxWidth: .infinity, minHeight: 76).foregroundStyle(on ? Color.white : .ink)
-                            .background(on ? Color.ink : .card, in: .rect(cornerRadius: 12)).overlay { if !on { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }.contentShape(.rect)
+                            .background(on ? Color.action : .card, in: .rect(cornerRadius: 12)).overlay { if !on { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }.contentShape(.rect)
                     }
                     .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
                 }
@@ -539,7 +539,7 @@ private struct ReminderStep: View {
                     ForEach(1..<29, id: \.self) { day in
                         let on = reminder == .monthly(day)
                         Button { reminder = .monthly(day) } label: {
-                            Text("\(day)").font(.face(16, .medium)).frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(on ? Color.white : .ink).background(on ? Color.ink : .card, in: .rect(cornerRadius: 10)).contentShape(.rect)
+                            Text("\(day)").font(.face(16, .medium)).frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(on ? Color.white : .ink).background(on ? Color.action : .card, in: .rect(cornerRadius: 10)).contentShape(.rect)
                         }
                         .buttonStyle(.plain).accessibilityLabel("Day \(day)").accessibilityAddTraits(on ? .isSelected : [])
                     }

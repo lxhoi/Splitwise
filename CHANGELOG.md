@@ -8,6 +8,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 - Figma: chuyển nội dung tuần 2 và tuần 3 vào trang của tuần 1, mỗi tuần một section, theo yêu cầu của Hoi. Quy định đã ghi vào `CLAUDE.md`.
 - Figma: đổi design system, màn hình và tài liệu tuần 3 sang font Plus Jakarta Sans, icon một màu và bảng màu lấy từ app Splitwise gốc. Chữ trên nút cam tăng lên 19 pt Bold để đủ tương phản. `docs/tuan-3-design-system.md` cập nhật theo.
+- Đổi toàn bộ màu của prototype sang màu thương hiệu của app Splitwise gốc, theo yêu cầu của Hoi: xanh lá, cam cho Settle up, chữ màu than, tím cho gói Pro. Màu lấy từ các màn Splitwise trên Mobbin. Font, bố cục và quy định icon một màu giữ nguyên. Bảng màu nằm trong `docs/tuan-3-font-va-mau.md`, mục 3.
 - Tên khoản chi trong danh sách không còn bị cắt khi vẫn đủ chỗ, ví dụ “November rent”.
 - Thiết kế lại thẻ nhóm ở màn Groups và đưa mọi icon về một màu, theo yêu cầu của Hoi: icon đặc xanh dương trên ô xanh nhạt cho nhóm, 14 danh mục và thanh toán; biểu đồ danh mục cũng một màu. Thẻ nhóm có thêm nút đi thẳng tới việc cần làm. Reference nằm trong `docs/tuan-3-the-nhom-va-icon.md`. Quy định về màu icon đã ghi vào `CLAUDE.md`.
 - Đổi font của prototype sang Plus Jakarta Sans và bảng màu sang xanh dương, navy và vàng, theo yêu cầu của Hoi. Bố cục và Trip line giữ nguyên. Reference, token và lý do nằm trong `docs/tuan-3-font-va-mau.md`.
