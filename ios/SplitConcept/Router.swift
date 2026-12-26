@@ -28,6 +28,7 @@ enum Sheet {
     case editExpense(UUID)
     case settle(group: String?, friend: String?)
     case pay(from: String, to: String, group: String?)
+    case paid([UUID])
     case editPayment(UUID)
     case createGroup, editGroup(String), addMembers(String), invite(String), whiteboard(String), defaultSplit(String), export(String)
     case balances(String), charts(String)
@@ -106,6 +107,10 @@ struct Toast: Equatable {
     }
     func show(_ sheet: Sheet) {
         withAnimation(.snappy(duration: 0.35)) { covers.append(Cover(sheet: sheet)) }
+    }
+    /// Leaves only this sheet open.
+    func replace(with sheet: Sheet) {
+        withAnimation(.snappy(duration: 0.35)) { covers = [Cover(sheet: sheet)] }
     }
     func close() {
         withAnimation(.snappy(duration: 0.3)) { _ = covers.popLast() }

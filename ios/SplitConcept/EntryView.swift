@@ -63,13 +63,19 @@ struct EntryView: View {
                     Text("\(entry.date.day), \(store.place(entry.group))").font(.small).foregroundStyle(.white.opacity(0.85))
                 }
             }
-            Text(Money.plain(entry.amount, entry.currency)).font(.brico(48, .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).strikethrough(entry.isDeleted)
-            if !entry.isDeleted && change != 0 {
-                HStack(spacing: 6) {
-                    Text("Your balance changed by")
-                    Text(Money.signed(change, entry.currency)).font(.strong).foregroundStyle(Color.balanceOnDark(change))
+            BigAmount(Money.plain(entry.amount, entry.currency), size: 48).strikethrough(entry.isDeleted)
+            if !entry.isDeleted && change != 0, let line = store.ledger(entry.group, entry.currency).lines(for: Store.me).first(where: { $0.id == id }) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Your balance \(entry.group == nil ? "outside groups" : "in \(store.place(entry.group))")").font(.small).foregroundStyle(.white.opacity(0.85))
+                    HStack(spacing: 8) {
+                        Text(Money.signed(line.balance - change, entry.currency)).foregroundStyle(Color.balanceOnDark(line.balance - change))
+                        Image(systemName: "arrow.right").font(.system(size: 13, weight: .bold)).accessibilityLabel("to")
+                        Text(Money.signed(line.balance, entry.currency)).foregroundStyle(Color.balanceOnDark(line.balance))
+                    }
+                    .font(.heading).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 }
-                .font(.small)
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.white.opacity(0.1), in: .rect(cornerRadius: 12))
+                .accessibilityElement(children: .combine)
             }
             HStack(spacing: 8) {
                 Text("Added by \(store.object(entry.addedBy)), \(entry.addedAt.day)").font(.caption13).foregroundStyle(.white.opacity(0.85))

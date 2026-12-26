@@ -102,6 +102,7 @@ struct RootView: View {
         case let .editExpense(id): if let entry = store.entry(id) { ExpenseEditor(draft: Draft(entry: entry, store: store)) }
         case let .settle(group, friend): SettleView(group: group, friend: friend)
         case let .pay(from, to, group): PayView(from: from, to: to, group: group, store: store)
+        case let .paid(ids): PaidView(ids: ids)
         case let .editPayment(id): if let entry = store.entry(id) { EditPaymentView(entry: entry) }
         case .createGroup: GroupEditor(group: nil)
         case let .editGroup(id): GroupEditor(group: store.group(id))

@@ -50,6 +50,9 @@ import TripLedger
         ("34-offline", { store, _ in store.data.offline = true }),
         ("35-empty-account", { store, _ in store.start(Profile(name: "Alex Tran", email: "alex@example.com")) }),
         ("36-lock", { store, _ in store.locked = true }),
+        ("37-payment-recorded", { store, router in
+            router.show(.paid(store.pay(from: Store.me, to: "khoa", amount: 7500, currency: "USD", places: store.places(with: "khoa"), date: .now, notes: "")))
+        }),
     ]
 
     static func save(to folder: URL) async {

@@ -191,6 +191,7 @@ struct ExpenseEditor: View {
                 NavRow(icon: "creditcard", title: "Paid by", value: payerText) { step = .payer }
                 Rule()
                 NavRow(icon: "chart.pie", title: "Split", value: splitText) { step = .split }
+                if draft.people(store).count > 1 { faces }
             }
             if tried && draft.cents != nil, let problem = draft.problem(store) { ErrorLine(problem) }
             result
@@ -209,6 +210,36 @@ struct ExpenseEditor: View {
             }
         }
         .onAppear { if draft.amount.isEmpty { amountFocused = true } }
+    }
+
+    /// Everyone in the expense with their share. In an equal split a tap leaves someone out.
+    private var faces: some View {
+        let shares = draft.cents == nil ? nil : try? draft.shares(store).get()
+        return ScrollView(.horizontal) {
+            HStack(alignment: .top, spacing: 4) {
+                ForEach(draft.people(store), id: \.self) { person in
+                    let on = draft.included.contains(person)
+                    let share = on ? shares.map { Money.plain($0[person] ?? 0, draft.currency) } : "Not in"
+                    Button {
+                        guard draft.mode == .equal else { step = .split; return }
+                        withAnimation(.snappy(duration: 0.2)) { if draft.included.remove(person) == nil { draft.included.insert(person) } }
+                    } label: {
+                        VStack(spacing: 4) {
+                            Avatar(id: person, size: 44).opacity(on ? 1 : 0.35)
+                                .overlay(alignment: .bottomTrailing) {
+                                    if on && draft.mode == .equal { Image(systemName: "checkmark.circle.fill").font(.system(size: 17)).foregroundStyle(.white, Color.owed).background(Color.card, in: .circle).offset(x: 4, y: 3) }
+                                }
+                            Text(store.name(person)).font(.brico(13, .medium)).lineLimit(1)
+                            Text(share ?? " ").font(.caption13).monospacedDigit().foregroundStyle(Color.muted).lineLimit(1).contentTransition(.numericText())
+                        }
+                        .frame(minWidth: 72).padding(.vertical, 4).contentShape(.rect)
+                    }
+                    .buttonStyle(.plain).accessibilityLabel("\(store.name(person)), \(share ?? "no amount yet")").accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, 8).padding(.bottom, 10)
+        }
+        .scrollIndicators(.never)
     }
 
     private var placeText: String {

@@ -17,7 +17,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 - Tài liệu `docs/tuan-3-prototype-flow.md` đối chiếu 62 flow trên Mobbin với chỗ mở trong prototype. 3 flow trong số 65 chưa tìm được tên.
 - Phần tính tiền hỗ trợ 5 cách chia, nhiều người cùng trả, nhiều loại tiền và một lần thanh toán cho nhiều nhóm.
 - Font Bricolage Grotesque đi kèm app, theo giấy phép SIL OFL.
-- Lệnh `ios/MacPreview/build.sh --snapshots <thư mục>` lưu ảnh 36 màn hình để kiểm tra giao diện.
+- Lệnh `ios/MacPreview/build.sh --snapshots <thư mục>` lưu ảnh các màn hình để kiểm tra giao diện.
 
 ## 2026-12-25
 

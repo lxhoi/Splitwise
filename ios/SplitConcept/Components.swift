@@ -425,6 +425,56 @@ struct Tag: View {
     }
 }
 
+/// Overlapping faces, for showing who is in a group in little space.
+struct AvatarStack: View {
+    let ids: [String]
+    var size: CGFloat = 22
+    var most = 4
+    var body: some View {
+        HStack(spacing: -size * 0.3) {
+            ForEach(ids.prefix(most), id: \.self) { id in Avatar(id: id, size: size).overlay { Circle().stroke(Color.card, lineWidth: 1.5) } }
+            if ids.count > most {
+                Text("+\(ids.count - most)").font(.brico(size * 0.42, .semibold)).foregroundStyle(Color.ink)
+                    .frame(width: size, height: size).background(Color.line, in: .circle).overlay { Circle().stroke(Color.card, lineWidth: 1.5) }
+            }
+        }
+        .accessibilityElement(children: .ignore).accessibilityLabel("\(ids.count) people")
+    }
+}
+
+/// A large amount with smaller cents, so the whole number reads first.
+struct BigAmount: View {
+    let text: String
+    let size: CGFloat
+    init(_ text: String, size: CGFloat) { self.text = text; self.size = size }
+    var body: some View {
+        let dot = text.lastIndex(of: ".") ?? text.endIndex
+        (Text(text[..<dot]).font(.brico(size, .bold)) + Text(text[dot...]).font(.brico(size * 0.58, .bold)))
+            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).accessibilityLabel(text)
+    }
+}
+
+/// Up to four shortcuts of equal width, so none is cut off at the edge.
+struct QuickActions: View {
+    struct Item: Identifiable { let title: String; let icon: String; let action: () -> Void; var id: String { title } }
+    let items: [Item]
+    var body: some View {
+        HStack(alignment: .top, spacing: 4) {
+            ForEach(items) { item in
+                Button(action: item.action) {
+                    VStack(spacing: 6) {
+                        Image(systemName: item.icon).font(.system(size: 19, weight: .semibold)).foregroundStyle(Color.deep)
+                            .frame(width: 52, height: 52).background(Color.card, in: .circle)
+                        Text(item.title).font(.brico(13, .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                    .frame(maxWidth: .infinity).contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
 /// Direction in words and a signed, coloured amount.
 struct BalanceLabel: View {
     let purse: Purse
@@ -568,8 +618,7 @@ struct BalanceHeader<Below: View>: View {
                 } else {
                     let sorted = purse.bySize
                     ForEach(Array(sorted.enumerated()), id: \.element.key) { index, item in
-                        Text(Money.signed(item.value, item.key)).font(index == 0 ? .display : .brico(28, .bold))
-                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(Color.balanceOnDark(item.value))
+                        BigAmount(Money.signed(item.value, item.key), size: index == 0 ? 60 : 28).foregroundStyle(Color.balanceOnDark(item.value))
                             .contentTransition(.numericText())
                     }
                 }
@@ -588,6 +637,8 @@ struct BalanceHeader<Below: View>: View {
 struct EntryRow: View {
     let entry: Entry
     var showDate = false
+    /// Your balance in this group right after the entry.
+    var after: Int?
     @Environment(Store.self) private var store
     var body: some View {
         let change = entry.change(for: Store.me)
@@ -607,8 +658,12 @@ struct EntryRow: View {
                 Text((showDate ? entry.date.day + ", " : "") + detail).font(.small).foregroundStyle(Color.muted).lineLimit(1)
             }
             Spacer(minLength: 8)
-            Text(change == 0 && !entry.people.contains(Store.me) ? "Not you" : Money.signed(change, entry.currency))
-                .font(change == 0 ? .small : .strong).monospacedDigit().foregroundStyle(Color.balance(change)).strikethrough(entry.isDeleted)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(change == 0 && !entry.people.contains(Store.me) ? "Not you" : Money.signed(change, entry.currency))
+                    .font(change == 0 ? .small : .strong).monospacedDigit().foregroundStyle(Color.balance(change)).strikethrough(entry.isDeleted)
+                if let after, change != 0 { Text("Balance \(Money.signed(after, entry.currency))").font(.caption13).monospacedDigit().foregroundStyle(Color.muted).lineLimit(1) }
+            }
+            .layoutPriority(1)
         }
         .padding(.horizontal, 16).padding(.vertical, 10).frame(minHeight: 64)
         .accessibilityElement(children: .combine)

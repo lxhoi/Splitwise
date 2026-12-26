@@ -207,14 +207,23 @@ struct PayView: View {
                     Image(systemName: "arrow.right").font(.system(size: 20, weight: .bold))
                     Avatar(id: to, size: 56)
                 }
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.foregroundStyle(Color.owed).background(Color.pressed, in: .circle)
+                }
                 Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
-                Button("Switch direction") { swap(&from, &to) }.buttonStyle(.textLink)
                 HStack(spacing: 6) {
                     Text(Currency.named(currency).symbol).font(.brico(32, .bold)).foregroundStyle(Color.muted)
                     TextField("", text: $amount, prompt: amount.isEmpty ? Text(Currency.named(currency).zero).foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()
                         .fixedSize(horizontal: true, vertical: false).frame(minWidth: 44).accessibilityLabel("Amount")
                 }
                 if tried && cents == nil { ErrorLine("Enter a number above zero, like 48.50.") }
+                if owed > 1 {
+                    HStack(spacing: 8) {
+                        Chip(title: "Full \(Money.short(owed, currency))", selected: cents == owed) { amount = Money.editable(owed, currency) }
+                        Chip(title: "Half \(Money.short(owed / 2, currency))", selected: cents == owed / 2) { amount = Money.editable(owed / 2, currency) }
+                    }
+                }
                 let codes = Set(store.places(with: friend).filter { group == nil || $0.group == group }.map(\.currency)).union([currency]).sorted()
                 if mine && codes.count > 1 {
                     HStack(spacing: 8) { ForEach(codes, id: \.self) { code in Chip(title: code, selected: code == currency) { currency = code; amount = Money.editable(abs(owed), code) } } }
@@ -265,8 +274,67 @@ struct PayView: View {
 
     private func save(_ cents: Int) {
         let ids = store.pay(from: from, to: to, amount: cents, currency: currency, places: places, date: date, notes: notes)
-        while !router.covers.isEmpty { router.close() }
-        router.say(store.data.offline ? "Saved. Waiting to sync." : "Payment recorded", icon: store.data.offline ? "clock" : "checkmark") { store.forget(ids) }
+        router.replace(with: .paid(ids))
+    }
+}
+
+/// Says what was recorded and what is still open between the two.
+struct PaidView: View {
+    let ids: [UUID]
+    @Environment(Store.self) private var store
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        let entries = ids.compactMap(store.entry)
+        Panel(title: "Payment recorded") {
+            // A payment can cover a place where the debt ran the other way, so the direction comes from the sum.
+            if let first = entries.first, case let .payment(a, b) = first.kind {
+                let sum = entries.reduce(0) { $0 + ($1.kind == .payment(from: a, to: b) ? $1.amount : -$1.amount) }
+                let from = sum < 0 ? b : a, to = sum < 0 ? a : b
+                VStack(alignment: .leading, spacing: 16) {
+                    Image(systemName: "checkmark").font(.system(size: 26, weight: .bold)).foregroundStyle(Color.deep)
+                        .frame(width: 60, height: 60).background(Color.mint, in: .circle).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
+                        BigAmount(Money.plain(sum, first.currency), size: 52)
+                    }
+                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.small).foregroundStyle(.white.opacity(0.85))
+                }
+                .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.deep, in: .rect(cornerRadius: 16))
+                if from == Store.me || to == Store.me { left(with: from == Store.me ? to : from) }
+                if entries.count > 1 {
+                    Text("Where it counts").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                    Card(padded: true) {
+                        VStack(spacing: 12) {
+                            ForEach(entries) { entry in
+                                let change = entry.change(for: Store.me)
+                                AmountLine(label: store.group(entry.group)?.name ?? "Outside groups", value: Money.signed(change, entry.currency), color: .balance(change))
+                            }
+                        }
+                    }
+                }
+            }
+        } bottom: {
+            Dock {
+                Button("Done") { router.close() }.buttonStyle(.main)
+                Button("Undo") { store.forget(ids); router.close(); router.say("Payment removed", icon: "arrow.uturn.backward") }.buttonStyle(.quiet)
+            }
+        }
+    }
+
+    @ViewBuilder private func left(with friend: String) -> some View {
+        let purse = store.balance(with: friend)
+        if purse.isEmpty {
+            Callout(icon: "checkmark.circle", text: "You and \(store.name(friend)) are settled up everywhere.", color: .owed)
+        } else {
+            Card(padded: true) {
+                VStack(spacing: 12) {
+                    ForEach(purse.bySize, id: \.key) { code, amount in
+                        AmountLine(label: amount < 0 ? "You still owe \(store.name(friend))" : "\(store.name(friend)) still owes you", value: Money.plain(amount, code), color: .balance(amount), strong: true)
+                    }
+                }
+            }
+        }
     }
 }
 

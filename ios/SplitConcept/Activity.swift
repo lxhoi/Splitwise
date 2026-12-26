@@ -10,15 +10,20 @@ struct ActivityView: View {
         Screen(title: "Activity", root: true) {
             VStack(alignment: .leading, spacing: 0) {
                 purchases
-                HStack {
-                    SectionTitle("Recent activity")
-                    Spacer()
-                    if store.unread > 0 { Button("Mark all read") { withAnimation { store.markRead() } }.buttonStyle(.textLink).padding(.top, 8) }
-                }
                 if events.isEmpty {
+                    SectionTitle("Recent activity")
                     EmptyState(icon: "clock", title: "Nothing yet", text: "Expenses, payments and comments show up here.") { EmptyView() }
                 } else {
-                    Card { ForEach(events.prefix(all ? events.count : 10)) { row($0) } }
+                    let shown = events.prefix(all ? events.count : 10)
+                    let periods = shown.map { period($0.date) }.reduce(into: [String]()) { if $0.last != $1 { $0.append($1) } }
+                    ForEach(periods, id: \.self) { name in
+                        HStack {
+                            SectionTitle(name)
+                            Spacer()
+                            if name == periods.first && store.unread > 0 { Button("Mark all read") { withAnimation { store.markRead() } }.buttonStyle(.textLink).padding(.top, 8) }
+                        }
+                        Card { ForEach(shown.filter { period($0.date) == name }) { row($0) } }
+                    }
                     if events.count > 10 && !all { Button("Show all \(events.count)") { withAnimation { all = true } }.buttonStyle(.quiet).padding(.top, 12) }
                 }
             }
@@ -26,6 +31,13 @@ struct ActivityView: View {
         } trailing: {
             IconButton("magnifyingglass", "Search") { router.show(.search) }
         }
+    }
+
+    private func period(_ date: Date) -> String {
+        let calendar = Calendar.current
+        if calendar.isDateInToday(date) { return "Today" }
+        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: .now)).day ?? 0
+        return days < 7 ? "Last 7 days" : date.month
     }
 
     @ViewBuilder private var purchases: some View {

@@ -24,7 +24,7 @@ struct SummaryView: View {
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
                         Text("Group spent").foregroundStyle(.white.opacity(0.85))
-                        Text(Money.plain(spent, code)).font(.brico(44, .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
+                        BigAmount(Money.plain(spent, code), size: 44)
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(.white.opacity(0.22))
@@ -157,31 +157,46 @@ struct ChartsView: View {
         }
     }
 
+    /// One bar per category. Bars stay readable when one category is most of the total.
     private func slices(_ entries: [Entry]) -> some View {
         let sums = Dictionary(grouping: entries, by: \.category).mapValues { $0.reduce(0) { $0 + value($1) } }.filter { $0.value > 0 }.sorted { ($0.value, $1.key) > ($1.value, $0.key) }
         let total = max(sums.reduce(0) { $0 + $1.value }, 1)
-        return VStack(spacing: 16) {
-            ZStack {
-                ForEach(Array(sums.enumerated()), id: \.element.key) { index, item in
-                    let before = sums.prefix(index).reduce(0) { $0 + $1.value }
-                    Circle().trim(from: Double(before) / Double(total), to: Double(before + item.value) / Double(total))
-                        .stroke(Category.named(item.key).color, style: StrokeStyle(lineWidth: 30)).rotationEffect(.degrees(-90))
-                }
-                VStack(spacing: 0) { Text("Total").font(.small).foregroundStyle(Color.muted); Text(Money.short(total, code)).font(.heading).monospacedDigit() }
+        let counts = Dictionary(grouping: entries.filter { value($0) > 0 }, by: \.category).mapValues(\.count)
+        return VStack(alignment: .leading, spacing: 20) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Total").font(.small).foregroundStyle(Color.muted)
+                BigAmount(Money.plain(total, code), size: 40)
             }
-            .frame(width: 180, height: 180).padding(20).accessibilityHidden(true)
+            .accessibilityElement(children: .combine)
             ForEach(sums, id: \.key) { key, amount in
+                let part = Double(amount) / Double(total), count = counts[key] ?? 0
                 HStack(spacing: 12) {
-                    CategoryIcon(id: key, size: 36)
-                    Text(Category.named(key).name)
-                    Spacer()
-                    Text("\(Int((Double(amount) / Double(total) * 100).rounded()))%").font(.small).foregroundStyle(Color.muted)
-                    Text(Money.plain(amount, code)).font(.strong).monospacedDigit().frame(minWidth: 90, alignment: .trailing)
+                    CategoryIcon(id: key)
+                    VStack(spacing: 6) {
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(Category.named(key).name).font(.brico(16, .medium)).lineLimit(1)
+                            Spacer(minLength: 8)
+                            Text(Money.plain(amount, code)).font(.strong).monospacedDigit()
+                        }
+                        GeometryReader { box in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Color.pressed)
+                                Capsule().fill(Category.named(key).color).frame(width: max(box.size.width * part, 6))
+                            }
+                        }
+                        .frame(height: 8)
+                        HStack {
+                            Text("\(count) \(count == 1 ? "expense" : "expenses")")
+                            Spacer()
+                            Text("\(Int((part * 100).rounded()))%").monospacedDigit()
+                        }
+                        .font(.caption13).foregroundStyle(Color.muted)
+                    }
                 }
                 .accessibilityElement(children: .combine)
             }
         }
-        .frame(maxWidth: .infinity).padding(16).cardShape()
+        .frame(maxWidth: .infinity, alignment: .leading).padding(16).cardShape()
     }
 
     private func bars(_ entries: [Entry]) -> some View {
