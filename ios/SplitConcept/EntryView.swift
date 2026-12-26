@@ -111,7 +111,7 @@ struct EntryView: View {
                     Avatar(id: person)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(store.name(person)).font(.strong)
-                        Text((paid > 0 ? "Paid \(Money.plain(paid, entry.currency)). " : "") + "Share \(Money.plain(entry.share(of: person), entry.currency))").font(.small).foregroundStyle(Color.muted)
+                        Text(paid > 0 ? "Paid \(Money.short(paid, entry.currency)), share \(Money.short(entry.share(of: person), entry.currency))" : "Share \(Money.short(entry.share(of: person), entry.currency))").font(.small).foregroundStyle(Color.muted).lineLimit(1).minimumScaleFactor(0.85)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Text(Money.signed(change, entry.currency)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(change)).layoutPriority(1)

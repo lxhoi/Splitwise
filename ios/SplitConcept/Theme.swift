@@ -171,7 +171,7 @@ struct Category: Identifiable, Hashable {
         .init(id: "lodging", name: "Hotel and rent", icon: "bed.double.fill", section: "Home"),
         .init(id: "utilities", name: "Utilities", icon: "bolt.fill", section: "Home"),
         .init(id: "internet", name: "Internet and phone", icon: "wifi", section: "Home"),
-        .init(id: "transport", name: "Car and bike", icon: "bicycle", section: "Transport"),
+        .init(id: "transport", name: "Car and bike", icon: "steeringwheel", section: "Transport"),
         .init(id: "taxi", name: "Taxi", icon: "car.fill", section: "Transport"),
         .init(id: "flight", name: "Flight", icon: "airplane", section: "Transport"),
         .init(id: "fun", name: "Activities", icon: "mountain.2.fill", section: "Entertainment"),
