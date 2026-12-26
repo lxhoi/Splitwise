@@ -315,6 +315,7 @@ struct NavRow: View {
     var icon: String?
     let title: String
     var detail: String?
+    var detailLines: Int?
     var value: String?
     var tint = Color.ink
     var chevron = true
@@ -325,7 +326,7 @@ struct NavRow: View {
                 if let icon { Image(systemName: icon).font(.system(size: 17, weight: .medium)).frame(width: 28) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.face(16, .medium))
-                    if let detail { Text(detail).font(.small).foregroundStyle(Color.muted) }
+                    if let detail { Text(detail).font(.small).foregroundStyle(Color.muted).lineLimit(detailLines) }
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 8)

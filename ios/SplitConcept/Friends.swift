@@ -187,7 +187,7 @@ struct FriendSettingsView: View {
                     }
                     SectionTitle("Manage")
                     Card {
-                        NavRow(icon: "person.badge.minus", title: "Remove from friends", detail: "Shared groups and balances stay.", chevron: false) { remove(friend, shared) }
+                        NavRow(icon: "person.badge.minus", title: "Remove from friends", detail: open == nil ? "Shared groups stay." : "Settle up first. You still have a balance.", chevron: false) { remove(friend, shared) }
                         Rule()
                         NavRow(icon: "hand.raised", title: "Block \(friend.first)", detail: "Hides \(shared.count) shared \(shared.count == 1 ? "group" : "groups") and stops new expenses from them.", tint: .danger, chevron: false) { block(friend, shared) }
                         Rule()

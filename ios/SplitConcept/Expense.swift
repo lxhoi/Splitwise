@@ -412,7 +412,7 @@ private struct SplitStep: View {
                 Label("The full \(Money.plain(draft.cents ?? 0, draft.currency)) is split.", systemImage: "checkmark.circle.fill").font(.face(14, .medium)).foregroundStyle(Color.owed)
             }
         } bottom: {
-            Dock { Button("Done", action: back).buttonStyle(.main) }
+            Dock { Button("Done", action: back).buttonStyle(.main).disabled(draft.cents != nil && shares == nil) }
         }
     }
 

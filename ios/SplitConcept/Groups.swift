@@ -354,7 +354,7 @@ struct GroupInfoView: View {
                     }
                     SectionTitle("More")
                     Card {
-                        NavRow(icon: "note.text", title: "Whiteboard", detail: group.whiteboard.isEmpty ? "Empty" : group.whiteboard.count > 40 ? group.whiteboard.prefix(40) + "…" : group.whiteboard) { router.show(.whiteboard(id)) }
+                        NavRow(icon: "note.text", title: "Whiteboard", detail: group.whiteboard.isEmpty ? "Empty" : group.whiteboard.split(separator: "\n").joined(separator: " "), detailLines: 1) { router.show(.whiteboard(id)) }
                         NavRow(icon: "square.and.arrow.up", title: "Export") { router.show(.export(id)) }
                     }
                     let open = !store.balance(in: id).isEmpty

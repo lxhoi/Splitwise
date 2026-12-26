@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Sửa 6 lỗi nhỏ thấy khi chụp toàn bộ màn hình: nút Done ở màn Split chỉ bấm được khi đã chia đủ tiền, bàn phím luôn sáng, danh mục Car and bike dùng icon vô lăng thay cho xe đạp, dòng “Paid…, share…” nằm trên một hàng, phần xem trước Whiteboard không bị cắt giữa chừng, dòng mô tả khi xoá bạn khớp với cách app hoạt động.
 - Figma: chuyển nội dung tuần 2 và tuần 3 vào trang của tuần 1, mỗi tuần một section, theo yêu cầu của Hoi. Quy định đã ghi vào `CLAUDE.md`.
 - Figma: đổi design system, màn hình và tài liệu tuần 3 sang font Plus Jakarta Sans, icon một màu và bảng màu lấy từ app Splitwise gốc. Chữ trên nút cam tăng lên 19 pt Bold để đủ tương phản. `docs/tuan-3-design-system.md` cập nhật theo.
 - Đổi toàn bộ màu của prototype sang màu thương hiệu của app Splitwise gốc, theo yêu cầu của Hoi: xanh lá, cam cho Settle up, chữ màu than, tím cho gói Pro. Màu lấy từ các màn Splitwise trên Mobbin. Font, bố cục và quy định icon một màu giữ nguyên. Bảng màu nằm trong `docs/tuan-3-font-va-mau.md`, mục 3.
