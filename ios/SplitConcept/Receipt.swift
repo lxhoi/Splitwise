@@ -157,7 +157,7 @@ struct ReceiptFlow: View {
                                 .init(title: name, checked: name == line.name) { line.name = name }
                             })
                         } label: {
-                            HStack { Text(line.name).font(.brico(16, .medium)); Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold)) }.frame(minHeight: 44).contentShape(.rect)
+                            HStack { Text(line.name).font(.face(16, .medium)); Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold)) }.frame(minHeight: 44).contentShape(.rect)
                         }
                         .buttonStyle(.plain)
                         Spacer()

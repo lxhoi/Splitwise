@@ -30,7 +30,7 @@ struct Screen<Content: View, Trailing: View, Bottom: View>: View {
             .padding(.leading, root ? 20 : 8).padding(.trailing, 8)
             .frame(height: 52)
             .padding(.top, phone.top)
-            .background(dark ? Color.deep : .ground)
+            .background(dark ? Color.brand : .ground)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) { content }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -124,7 +124,7 @@ struct BigButton: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: 52)
             .padding(.horizontal, 12)
             .foregroundStyle(!enabled ? Color.muted : look == .main ? .white : look == .danger ? .danger : .ink)
-            .background(!enabled ? Color.line.opacity(0.6) : look == .main ? .deep : look == .settle ? .settle : .card, in: .rect(cornerRadius: 12))
+            .background(!enabled ? Color.line.opacity(0.6) : look == .main ? .ink : look == .settle ? .settle : .card, in: .rect(cornerRadius: 12))
             .overlay { if enabled && (look == .quiet || look == .danger) { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }
             .contentShape(.rect)
             .opacity(configuration.isPressed ? 0.75 : 1)
@@ -151,9 +151,9 @@ extension ButtonStyle where Self == RowStyle { static var row: RowStyle { RowSty
 
 /// Text-only button with a full touch target.
 struct LinkStyle: ButtonStyle {
-    var color = Color.owed
+    var color = Color.brand
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(.brico(15, .semibold)).foregroundStyle(color)
+        configuration.label.font(.face(15, .semibold)).foregroundStyle(color)
             .frame(minHeight: 44).contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
@@ -184,11 +184,11 @@ struct Chip: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 if let icon { Image(systemName: icon).font(.system(size: 13, weight: .semibold)) }
-                Text(title).font(.brico(14, .medium)).lineLimit(1)
+                Text(title).font(.face(14, .medium)).lineLimit(1)
             }
             .padding(.horizontal, 14).frame(height: 36)
             .foregroundStyle(selected ? Color.white : .ink)
-            .background(selected ? Color.deep : .card, in: .capsule)
+            .background(selected ? Color.ink : .card, in: .capsule)
             .overlay { if !selected { Capsule().strokeBorder(Color.line) } }
             .frame(minHeight: 44).contentShape(.rect)
         }
@@ -204,10 +204,10 @@ struct Segments<Value: Hashable>: View {
         HStack(spacing: 4) {
             ForEach(options, id: \.0) { value, title in
                 Button { withAnimation(.snappy(duration: 0.2)) { selection = value } } label: {
-                    Text(title).font(.brico(14, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(title).font(.face(14, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .foregroundStyle(selection == value ? Color.white : .ink)
-                        .background(selection == value ? Color.deep : .clear, in: .rect(cornerRadius: 9))
+                        .background(selection == value ? Color.ink : .clear, in: .rect(cornerRadius: 9))
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain).accessibilityAddTraits(selection == value ? .isSelected : [])
@@ -222,7 +222,7 @@ struct Switch: View {
     let label: String
     var body: some View {
         Button { withAnimation(.snappy(duration: 0.2)) { on.toggle() } } label: {
-            Capsule().fill(on ? Color.owed : Color(hex: 0x8FA39B)).frame(width: 50, height: 30)
+            Capsule().fill(on ? Color.brand : Color(hex: 0x8A93AB)).frame(width: 50, height: 30)
                 .overlay(alignment: on ? .trailing : .leading) { Circle().fill(.white).padding(3) }
                 .frame(height: 44).contentShape(.rect)
         }
@@ -243,7 +243,7 @@ struct Field: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(.brico(14, .medium))
+            Text(label).font(.face(14, .medium))
             HStack {
                 if secret && !shown {
                     SecureField("", text: $text, prompt: Text(hint).foregroundStyle(Color.muted)).focused($focused).accessibilityLabel(label)
@@ -255,7 +255,7 @@ struct Field: View {
             .textFieldStyle(.plain).font(.text)
             .padding(.leading, 14).padding(.trailing, secret ? 2 : 14).frame(height: 52)
             .background(Color.card, in: .rect(cornerRadius: 12))
-            .overlay { RoundedRectangle(cornerRadius: 12).stroke(error != nil ? Color.danger : focused ? .deep : .line, lineWidth: focused || error != nil ? 2 : 1) }
+            .overlay { RoundedRectangle(cornerRadius: 12).stroke(error != nil ? Color.danger : focused ? .brand : .line, lineWidth: focused || error != nil ? 2 : 1) }
             .contentShape(.rect).onTapGesture { focused = true }
             if let error { ErrorLine(error) }
         }
@@ -280,7 +280,7 @@ struct ErrorLine: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Label(text, systemImage: "exclamationmark.circle.fill").font(.brico(14, .medium)).foregroundStyle(Color.danger)
+        Label(text, systemImage: "exclamationmark.circle.fill").font(.face(14, .medium)).foregroundStyle(Color.danger)
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -302,7 +302,7 @@ struct SectionTitle: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(.brico(14, .semibold)).foregroundStyle(Color.muted).accessibilityAddTraits(.isHeader)
+        Text(text).font(.face(14, .semibold)).foregroundStyle(Color.muted).accessibilityAddTraits(.isHeader)
             .padding(.top, 20).padding(.bottom, 8)
     }
 }
@@ -323,7 +323,7 @@ struct NavRow: View {
             HStack(spacing: 12) {
                 if let icon { Image(systemName: icon).font(.system(size: 17, weight: .medium)).frame(width: 28) }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.brico(16, .medium))
+                    Text(title).font(.face(16, .medium))
                     if let detail { Text(detail).font(.small).foregroundStyle(Color.muted) }
                 }
                 .multilineTextAlignment(.leading)
@@ -345,7 +345,7 @@ struct ToggleRow: View {
     var body: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.brico(16, .medium))
+                Text(title).font(.face(16, .medium))
                 if let detail { Text(detail).font(.small).foregroundStyle(Color.muted) }
             }
             Spacer(minLength: 8)
@@ -366,12 +366,12 @@ struct CheckRow<Lead: View>: View {
             HStack(spacing: 12) {
                 lead
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.brico(16, .medium))
+                    Text(title).font(.face(16, .medium))
                     if let detail { Text(detail).font(.small).foregroundStyle(Color.muted) }
                 }
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 8)
-                Image(systemName: checked ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(checked ? Color.owed : .muted)
+                Image(systemName: checked ? "checkmark.circle.fill" : "circle").font(.system(size: 22)).foregroundStyle(checked ? Color.brand : .muted)
             }
             .padding(.horizontal, 16).padding(.vertical, 8).frame(minHeight: 56)
         }
@@ -391,7 +391,7 @@ struct Avatar: View {
     var body: some View {
         let name = store.fullName(id)
         let letters = name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined()
-        Text(letters).font(.brico(size * 0.38, .semibold)).foregroundStyle(.white)
+        Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(.white)
             .frame(width: size, height: size).background(Color.avatar(id), in: .circle).accessibilityHidden(true)
     }
 }
@@ -420,7 +420,7 @@ struct Tag: View {
     let text: String
     var color = Color.muted
     var body: some View {
-        Text(text).font(.brico(12, .semibold)).foregroundStyle(color)
+        Text(text).font(.face(12, .semibold)).foregroundStyle(color)
             .padding(.horizontal, 8).padding(.vertical, 3).background(color.opacity(0.12), in: .capsule)
     }
 }
@@ -434,7 +434,7 @@ struct AvatarStack: View {
         HStack(spacing: -size * 0.12) {
             ForEach(ids.prefix(most), id: \.self) { id in Avatar(id: id, size: size).overlay { Circle().stroke(Color.card, lineWidth: 1.5) } }
             if ids.count > most {
-                Text("+\(ids.count - most)").font(.brico(size * 0.42, .semibold)).foregroundStyle(Color.ink)
+                Text("+\(ids.count - most)").font(.face(size * 0.42, .semibold)).foregroundStyle(Color.ink)
                     .frame(width: size, height: size).background(Color.line, in: .circle).overlay { Circle().stroke(Color.card, lineWidth: 1.5) }
             }
         }
@@ -449,8 +449,8 @@ struct BigAmount: View {
     init(_ text: String, size: CGFloat) { self.text = text; self.size = size }
     var body: some View {
         let dot = text.lastIndex(of: ".") ?? text.endIndex
-        (Text(text[..<dot]).font(.brico(size, .bold)) + Text(text[dot...]).font(.brico(size * 0.58, .bold)))
-            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).accessibilityLabel(text)
+        (Text(text[..<dot]).font(.face(size, .bold)) + Text(text[dot...]).font(.face(size * 0.58, .bold)))
+            .monospacedDigit().tracking(-size * 0.03).lineLimit(1).minimumScaleFactor(0.5).accessibilityLabel(text)
     }
 }
 
@@ -463,9 +463,9 @@ struct QuickActions: View {
             ForEach(items) { item in
                 Button(action: item.action) {
                     VStack(spacing: 6) {
-                        Image(systemName: item.icon).font(.system(size: 19, weight: .semibold)).foregroundStyle(Color.deep)
+                        Image(systemName: item.icon).font(.system(size: 19, weight: .semibold)).foregroundStyle(Color.brand)
                             .frame(width: 52, height: 52).background(Color.card, in: .circle)
-                        Text(item.title).font(.brico(13, .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                        Text(item.title).font(.face(13, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity).contentShape(.rect)
                 }
@@ -504,7 +504,7 @@ struct AmountLine: View {
         HStack(alignment: .firstTextBaseline) {
             Text(label).font(strong ? .strong : .text)
             Spacer(minLength: 12)
-            Text(value).font(strong ? .strong : .brico(16, .medium)).monospacedDigit().foregroundStyle(color)
+            Text(value).font(strong ? .strong : .face(16, .medium)).monospacedDigit().foregroundStyle(color)
         }
         .accessibilityElement(children: .combine)
     }
@@ -532,7 +532,7 @@ struct EmptyState<Actions: View>: View {
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 34, weight: .medium)).foregroundStyle(Color.owed)
+            Image(systemName: icon).font(.system(size: 34, weight: .medium)).foregroundStyle(Color.brand)
             Text(title).font(.heading)
             Text(text).font(.text).foregroundStyle(Color.muted)
             VStack(spacing: 10) { actions }.padding(.top, 8)
@@ -614,7 +614,7 @@ struct BalanceHeader<Below: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(label).font(.text).foregroundStyle(.white.opacity(0.85))
                 if purse.isEmpty {
-                    Text(empty).font(.brico(40, .bold)).foregroundStyle(.white)
+                    Text(empty).font(.face(40, .bold)).foregroundStyle(.white)
                 } else {
                     let sorted = purse.bySize
                     ForEach(Array(sorted.enumerated()), id: \.element.key) { index, item in
@@ -629,7 +629,7 @@ struct BalanceHeader<Below: View>: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 20).padding(.top, 4).padding(.bottom, 24)
         // Reaches above the content, so pulling down shows no gap under the dark bar.
-        .background { Color.deep.padding(.top, -900) }
+        .background { Color.brand.padding(.top, -900) }
     }
 }
 

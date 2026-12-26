@@ -25,7 +25,7 @@ struct RootView: View {
         }
         .font(.text)
         .foregroundStyle(Color.ink)
-        .tint(.owed)
+        .tint(.brand)
         .environment(store)
         .environment(router)
         .animation(.easeOut(duration: 0.25), value: store.data.signedIn)
@@ -150,7 +150,7 @@ private struct SheetHost<Content: View>: View {
 struct OfflineBar: View {
     @Environment(\.phone) private var phone
     var body: some View {
-        Label("Offline. Changes wait on this phone.", systemImage: "wifi.slash").font(.brico(13, .semibold)).foregroundStyle(.white)
+        Label("Offline. Changes wait on this phone.", systemImage: "wifi.slash").font(.face(13, .semibold)).foregroundStyle(.white)
             .frame(maxWidth: .infinity).padding(.top, phone.top + 4).padding(.bottom, 8).background(Color.ink)
             .padding(.bottom, -phone.top).zIndex(1)
     }
@@ -165,7 +165,7 @@ struct TabBar: View {
             item(.groups); item(.friends)
             Button { router.show(.addExpense(group: nil, friend: nil)) } label: {
                 Image(systemName: "plus").font(.system(size: 21, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 52, height: 48).background(Color.deep, in: .rect(cornerRadius: 14))
+                    .frame(width: 52, height: 48).background(Color.ink, in: .rect(cornerRadius: 14))
                     .frame(maxWidth: .infinity).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityLabel("Add expense")
@@ -183,9 +183,9 @@ struct TabBar: View {
                     .overlay(alignment: .topTrailing) {
                         if tab == .activity && store.unread > 0 { Circle().fill(Color.owe).frame(width: 9, height: 9).offset(x: 4) }
                     }
-                Text(tab.rawValue).font(.brico(12, on ? .bold : .medium))
+                Text(tab.rawValue).font(.face(12, on ? .bold : .medium))
             }
-            .foregroundStyle(on ? Color.owed : .muted).frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect)
+            .foregroundStyle(on ? Color.brand : .muted).frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect)
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityValue(tab == .activity && store.unread > 0 ? "\(store.unread) new" : "")
@@ -199,7 +199,7 @@ private struct ToastView: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: toast.icon).font(.system(size: 14, weight: .bold))
-            Text(toast.text).font(.brico(15, .medium)).lineLimit(2)
+            Text(toast.text).font(.face(15, .medium)).lineLimit(2)
             if let undo = toast.undo {
                 Spacer(minLength: 4)
                 Button("Undo") { undo(); router.hideToast() }.buttonStyle(.textLink(.mint))
@@ -251,9 +251,9 @@ private struct MenuView: View {
                             Button { router.menu = nil; item.action() } label: {
                                 HStack(spacing: 12) {
                                     if let icon = item.icon { Image(systemName: icon).frame(width: 26) }
-                                    Text(item.title).font(.brico(16, .medium))
+                                    Text(item.title).font(.face(16, .medium))
                                     Spacer()
-                                    if item.checked { Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.owed) }
+                                    if item.checked { Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.brand) }
                                 }
                                 .foregroundStyle(item.destructive ? Color.danger : .ink).padding(.horizontal, 16).frame(minHeight: 52)
                             }

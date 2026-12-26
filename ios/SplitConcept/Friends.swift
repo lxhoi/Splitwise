@@ -79,7 +79,7 @@ struct FriendView: View {
                                 HStack { Text(place.group == nil ? "Outside groups" : store.place(place.group)); Spacer(); Text(Money.signed(place.amount, place.currency)).monospacedDigit().foregroundStyle(Color.balanceOnDark(place.amount)) }
                             }
                         }
-                        .font(.brico(15, .medium)).foregroundStyle(.white)
+                        .font(.face(15, .medium)).foregroundStyle(.white)
                     }
                 }
                 ScrollView(.horizontal) {
@@ -107,7 +107,7 @@ struct FriendView: View {
                                 Button { router.push(.group(group.id)) } label: {
                                     HStack(spacing: 12) {
                                         GroupIcon(group: group, size: 40)
-                                        Text(group.name).font(.brico(16, .medium))
+                                        Text(group.name).font(.face(16, .medium))
                                         Spacer(minLength: 8)
                                         BalanceLabel(purse: Dictionary(places.filter { $0.group == group.id }.map { ($0.currency, $0.amount) }, uniquingKeysWith: +))
                                     }
@@ -267,7 +267,7 @@ struct AddFriendView: View {
     private var confirm: some View {
         Panel(title: "Send invite", back: { review = false }) {
             VStack(alignment: .leading, spacing: 4) { Text(name).font(.heading); Text(email).foregroundStyle(Color.muted) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
-            Text("They get this message").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+            Text("They get this message").font(.face(14, .semibold)).foregroundStyle(Color.muted)
             Text("\(store.data.profile.name) wants to split expenses with you. Join to see your shared balance.").padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
             Callout(icon: "info.circle", text: "The prototype adds them as invited. No message is sent.")
         } bottom: {
@@ -337,7 +337,7 @@ struct ScanView: View {
                     QRCode(text: link).frame(width: 200, height: 200).padding(16).background(.white, in: .rect(cornerRadius: 16))
                     Text(link).font(.caption13).foregroundStyle(.white.opacity(0.85))
                 }
-                .padding(24).frame(maxWidth: .infinity).background(Color.deep, in: .rect(cornerRadius: 16))
+                .padding(24).frame(maxWidth: .infinity).background(Color.brand, in: .rect(cornerRadius: 16))
                 ShareLink(item: link) { Text("Share code") }.buttonStyle(.main)
                 Button("Copy link") { Clipboard.copy(link); router.say("Link copied") }.buttonStyle(.quiet)
                 Button("Change code") {

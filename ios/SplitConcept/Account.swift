@@ -28,7 +28,7 @@ struct AccountView: View {
                         Button("See Pro") { router.show(.pro("")) }.buttonStyle(.quiet)
                     }
                 }
-                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.deep, in: .rect(cornerRadius: 16)).padding(.top, 12)
+                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16)).padding(.top, 12)
 
                 SectionTitle("Settings")
                 Card {
@@ -169,12 +169,12 @@ struct NotificationsView: View {
                 ForEach(["Groups and friends", "Expenses", "News"], id: \.self) { section in
                     HStack(alignment: .bottom) {
                         SectionTitle(section); Spacer()
-                        HStack(spacing: 0) { Text("Push").frame(width: 64); Text("Email").frame(width: 64) }.font(.brico(13, .semibold)).foregroundStyle(Color.muted).padding(.bottom, 8).padding(.trailing, 8)
+                        HStack(spacing: 0) { Text("Push").frame(width: 64); Text("Email").frame(width: 64) }.font(.face(13, .semibold)).foregroundStyle(Color.muted).padding(.bottom, 8).padding(.trailing, 8)
                     }
                     Card {
                         ForEach(Notice.all.filter { $0.section == section }) { notice in
                             HStack(spacing: 0) {
-                                Text(notice.title).font(.brico(16, .medium)).fixedSize(horizontal: false, vertical: true)
+                                Text(notice.title).font(.face(16, .medium)).fixedSize(horizontal: false, vertical: true)
                                 Spacer(minLength: 8)
                                 Switch(on: binding(\.push, notice.id), label: "\(notice.title), push").frame(width: 64)
                                 Switch(on: binding(\.email, notice.id), label: "\(notice.title), email").frame(width: 64)
@@ -353,7 +353,7 @@ struct AboutView: View {
                 Text("A redesign study").font(.heading)
                 Text("Split Concept is an independent study of how an expense splitting app could work. It is not made by, or connected to, Splitwise, Inc.")
                 Text("People, banks, prices and exchange rates are invented. There is no server: sign-in, invites, reminders, payments and Pro are simulated, and data stays on this device.").foregroundStyle(Color.muted)
-                Text("Typeface: Bricolage Grotesque, SIL Open Font License.").font(.small).foregroundStyle(Color.muted)
+                Text("Typeface: Plus Jakarta Sans, SIL Open Font License.").font(.small).foregroundStyle(Color.muted)
             }
             .padding(.horizontal, 20).padding(.top, 8)
         }
@@ -411,11 +411,11 @@ struct ProView: View {
         let on = yearly == value
         return Button { withAnimation(.snappy(duration: 0.2)) { yearly = value } } label: {
             VStack(alignment: .leading, spacing: 4) {
-                HStack { Text(title).font(.strong); Spacer(); Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.owed : .muted) }
+                HStack { Text(title).font(.strong); Spacer(); Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.brand : .muted) }
                 Text(price).font(.heading).monospacedDigit()
                 Text(note).font(.caption13).foregroundStyle(Color.muted)
             }
-            .padding(14).background(Color.card, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).stroke(on ? Color.deep : .line, lineWidth: on ? 2 : 1) }.contentShape(.rect)
+            .padding(14).background(Color.card, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).stroke(on ? Color.brand : .line, lineWidth: on ? 2 : 1) }.contentShape(.rect)
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
@@ -426,7 +426,7 @@ struct Benefits: View {
         Card(padded: true) {
             VStack(alignment: .leading, spacing: 14) {
                 ForEach([("doc.text.viewfinder", "Scan receipts and split by item"), ("creditcard", "Bring in card purchases"), ("chart.pie", "Charts by category and month"), ("arrow.left.arrow.right", "Convert currencies"), ("percent", "Default split for each group"), ("bell", "Settle up reminders and balance alerts")], id: \.1) { icon, text in
-                    HStack(spacing: 14) { Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.owed).frame(width: 26); Text(text).font(.brico(16, .medium)) }
+                    HStack(spacing: 14) { Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.brand).frame(width: 26); Text(text).font(.face(16, .medium)) }
                 }
             }
         }
@@ -444,8 +444,8 @@ struct PlanView: View {
                         Text("Pro").font(.h1); Text(plan.price).font(.strong)
                         Text(plan.cancelled ? "Cancelled. You keep Pro until \(plan.renews.day)." : "Renews \(plan.renews.day)").font(.small)
                     }
-                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.deep, in: .rect(cornerRadius: 16))
-                    Text("Included").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
+                    Text("Included").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                     Benefits()
                     Button(plan.yearly ? "Switch to monthly, $4.99" : "Switch to yearly, $39.99") { store.subscribe(yearly: !plan.yearly); router.say("Plan changed") }.buttonStyle(.quiet)
                     if plan.cancelled {

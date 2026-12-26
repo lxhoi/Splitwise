@@ -59,8 +59,8 @@ struct ActivityView: View {
                             CategoryIcon(id: purchase.category)
                             VStack(alignment: .leading, spacing: 2) { Text(purchase.title).font(.strong); Text(purchase.date.day).font(.small).foregroundStyle(Color.muted) }
                             Spacer()
-                            Text(Money.plain(purchase.amount)).font(.brico(16, .medium)).monospacedDigit()
-                            Image(systemName: "plus.circle").font(.system(size: 18, weight: .medium)).foregroundStyle(Color.owed)
+                            Text(Money.plain(purchase.amount)).font(.face(16, .medium)).monospacedDigit()
+                            Image(systemName: "plus.circle").font(.system(size: 18, weight: .medium)).foregroundStyle(Color.brand)
                         }
                         .padding(.horizontal, 16).padding(.vertical, 10)
                     }
@@ -75,7 +75,7 @@ struct ActivityView: View {
         return Button { open(event) } label: {
             HStack(alignment: .top, spacing: 12) {
                 Avatar(id: event.actor, size: 36).overlay(alignment: .bottomTrailing) {
-                    Image(systemName: icon(event.kind)).font(.system(size: 9, weight: .bold)).foregroundStyle(.white).frame(width: 18, height: 18).background(event.kind == .deleted ? Color.owe : .deep, in: .circle).offset(x: 5, y: 4)
+                    Image(systemName: icon(event.kind)).font(.system(size: 9, weight: .bold)).foregroundStyle(.white).frame(width: 18, height: 18).background(event.kind == .deleted ? Color.owe : .ink, in: .circle).offset(x: 5, y: 4)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     (Text(store.name(event.actor)).font(.strong) + Text(" " + event.text).font(.text)).fixedSize(horizontal: false, vertical: true)
@@ -85,7 +85,7 @@ struct ActivityView: View {
                 Spacer(minLength: 4)
                 if let entry, [.added, .edited, .deleted, .restored, .paid].contains(event.kind) {
                     let change = entry.change(for: Store.me)
-                    Text(change == 0 ? "" : Money.signed(change, entry.currency)).font(.brico(15, .semibold)).monospacedDigit().foregroundStyle(entry.isDeleted ? Color.muted : .balance(change)).strikethrough(entry.isDeleted)
+                    Text(change == 0 ? "" : Money.signed(change, entry.currency)).font(.face(15, .semibold)).monospacedDigit().foregroundStyle(entry.isDeleted ? Color.muted : .balance(change)).strikethrough(entry.isDeleted)
                 }
                 if event.unread { Circle().fill(Color.owe).frame(width: 8, height: 8).padding(.top, 8).accessibilityLabel("New") }
             }
@@ -155,7 +155,7 @@ struct BankView: View {
     }
     private func point(_ icon: String, _ title: String, _ text: String) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.owed).frame(width: 28)
+            Image(systemName: icon).font(.system(size: 20, weight: .semibold)).foregroundStyle(Color.brand).frame(width: 28)
             VStack(alignment: .leading, spacing: 2) { Text(title).font(.strong); Text(text).font(.small).foregroundStyle(Color.muted) }
         }
     }
@@ -176,13 +176,13 @@ struct PurchaseView: View {
                     Text(Money.plain(purchase.amount)).font(.heading).monospacedDigit()
                 }
                 .padding(16).cardShape()
-                Text("Split equally with").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                Text("Split equally with").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                 Card {
                     ForEach(store.groups.filter { $0.members.count > 1 }) { group in
-                        Button { add(purchase, group.id, group.members) } label: { HStack(spacing: 12) { GroupIcon(group: group, size: 40); Text(group.name).font(.brico(16, .medium)); Spacer() }.padding(.horizontal, 16).padding(.vertical, 8) }.buttonStyle(.row)
+                        Button { add(purchase, group.id, group.members) } label: { HStack(spacing: 12) { GroupIcon(group: group, size: 40); Text(group.name).font(.face(16, .medium)); Spacer() }.padding(.horizontal, 16).padding(.vertical, 8) }.buttonStyle(.row)
                     }
                     ForEach(store.friends) { friend in
-                        Button { add(purchase, nil, [Store.me, friend.id]) } label: { HStack(spacing: 12) { Avatar(id: friend.id); Text(friend.name).font(.brico(16, .medium)); Spacer() }.padding(.horizontal, 16).padding(.vertical, 8) }.buttonStyle(.row)
+                        Button { add(purchase, nil, [Store.me, friend.id]) } label: { HStack(spacing: 12) { Avatar(id: friend.id); Text(friend.name).font(.face(16, .medium)); Spacer() }.padding(.horizontal, 16).padding(.vertical, 8) }.buttonStyle(.row)
                     }
                 }
             }

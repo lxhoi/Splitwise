@@ -162,14 +162,14 @@ struct ExpenseEditor: View {
                 HStack(alignment: .center, spacing: 10) {
                     Button { step = .currency } label: {
                         HStack(spacing: 4) {
-                            Text(Currency.named(draft.currency).symbol).font(.brico(28, .bold))
+                            Text(Currency.named(draft.currency).symbol).font(.face(28, .bold))
                             Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold))
                         }
                         .padding(.horizontal, 12).frame(height: 56).background(Color.pressed, in: .rect(cornerRadius: 12))
                     }
                     .buttonStyle(.plain).accessibilityLabel("Currency, \(draft.currency)")
                     TextField("", text: $draft.amount, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.muted.opacity(0.6)))
-                        .textFieldStyle(.plain).font(.brico(48, .bold)).amountKeyboard().focused($amountFocused).accessibilityLabel("Amount")
+                        .textFieldStyle(.plain).font(.face(48, .bold)).amountKeyboard().focused($amountFocused).accessibilityLabel("Amount")
                 }
                 if tried && draft.cents == nil { ErrorLine(draft.problem(store) ?? "") }
                 Rule().padding(.leading, -16)
@@ -177,7 +177,7 @@ struct ExpenseEditor: View {
                     Button { step = .category } label: { CategoryIcon(id: draft.category, size: 44) }
                         .buttonStyle(.plain).accessibilityLabel("Category, \(Category.named(draft.category).name)")
                     TextField("", text: $draft.title, prompt: Text("What was it for?").foregroundStyle(Color.muted))
-                        .textFieldStyle(.plain).font(.brico(18, .medium)).frame(minHeight: 44)
+                        .textFieldStyle(.plain).font(.face(18, .medium)).frame(minHeight: 44)
                         .onChange(of: draft.title) { _, text in
                             if !draft.pickedCategory { draft.category = Category.guess(text) ?? "general" }
                         }
@@ -228,9 +228,9 @@ struct ExpenseEditor: View {
                         VStack(spacing: 4) {
                             Avatar(id: person, size: 44).opacity(on ? 1 : 0.35)
                                 .overlay(alignment: .bottomTrailing) {
-                                    if on && draft.mode == .equal { Image(systemName: "checkmark.circle.fill").font(.system(size: 17)).foregroundStyle(.white, Color.owed).background(Color.card, in: .circle).offset(x: 4, y: 3) }
+                                    if on && draft.mode == .equal { Image(systemName: "checkmark.circle.fill").font(.system(size: 17)).foregroundStyle(.white, Color.brand).background(Color.card, in: .circle).offset(x: 4, y: 3) }
                                 }
-                            Text(store.name(person)).font(.brico(13, .medium)).lineLimit(1)
+                            Text(store.name(person)).font(.face(13, .medium)).lineLimit(1)
                             Text(share ?? " ").font(.caption13).monospacedDigit().foregroundStyle(Color.muted).lineLimit(1).contentTransition(.numericText())
                         }
                         .frame(minWidth: 72).padding(.vertical, 4).contentShape(.rect)
@@ -276,7 +276,7 @@ struct ExpenseEditor: View {
                 if let odd = oddCent(entry) { Text(odd).font(.caption13).foregroundStyle(.white.opacity(0.85)) }
             }
             .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.deep, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine) }
+            .background(Color.brand, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine) }
         }
     }
 
@@ -349,7 +349,7 @@ struct PersonAmount: View {
         HStack(spacing: 12) {
             Avatar(id: person)
             VStack(alignment: .leading, spacing: 2) {
-                Text(store.name(person)).font(.brico(16, .medium))
+                Text(store.name(person)).font(.face(16, .medium))
                 if let note { Text(note).font(.small).monospacedDigit().foregroundStyle(Color.muted) }
             }
             Spacer(minLength: 8)
@@ -359,7 +359,7 @@ struct PersonAmount: View {
                     .monospacedDigit().amountKeyboard().accessibilityLabel("\(store.name(person)), \(symbol)")
                 if suffix { Text(symbol).foregroundStyle(Color.muted) }
             }
-            .font(.brico(16, .medium)).padding(.horizontal, 10).frame(width: 118, height: 44)
+            .font(.face(16, .medium)).padding(.horizontal, 10).frame(width: 118, height: 44)
             .background(Color.pressed, in: .rect(cornerRadius: 10))
         }
         .padding(.horizontal, 16).padding(.vertical, 8)
@@ -409,7 +409,7 @@ private struct SplitStep: View {
             } else if case let .failure(problem) = draft.shares(store) {
                 ErrorLine(Draft.text(problem, draft.currency))
             } else {
-                Label("The full \(Money.plain(draft.cents ?? 0, draft.currency)) is split.", systemImage: "checkmark.circle.fill").font(.brico(14, .medium)).foregroundStyle(Color.owed)
+                Label("The full \(Money.plain(draft.cents ?? 0, draft.currency)) is split.", systemImage: "checkmark.circle.fill").font(.face(14, .medium)).foregroundStyle(Color.owed)
             }
         } bottom: {
             Dock { Button("Done", action: back).buttonStyle(.main) }
@@ -471,7 +471,7 @@ struct CategoryStep: View {
             if found.isEmpty { Callout(icon: "magnifyingglass", text: "No category matches “\(search)”.") }
             ForEach(found.map(\.section).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { section in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(section).font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                    Text(section).font(.face(14, .semibold)).foregroundStyle(Color.muted)
                     Card {
                         ForEach(found.filter { $0.section == section }) { category in
                             CheckRow(title: category.name, checked: category.id == selected) { CategoryIcon(id: category.id) } action: { pick(category.id) }
@@ -495,7 +495,7 @@ private struct PlaceStep: View {
             let groups = store.groups.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
             let friends = store.friends.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
             if !groups.isEmpty {
-                Text("Groups").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                Text("Groups").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                 Card {
                     ForEach(groups) { group in
                         CheckRow(title: group.name, detail: "\(group.members.count) people", checked: draft.group == group.id) { GroupIcon(group: group, size: 40) } action: {
@@ -506,7 +506,7 @@ private struct PlaceStep: View {
                 }
             }
             if !friends.isEmpty {
-                Text("People, outside any group").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                Text("People, outside any group").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                 Card {
                     ForEach(friends) { friend in
                         CheckRow(title: friend.name, detail: friend.joined ? nil : "Invited", checked: draft.group == nil && draft.others.contains(friend.id)) { Avatar(id: friend.id) } action: {

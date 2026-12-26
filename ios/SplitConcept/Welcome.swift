@@ -41,7 +41,7 @@ struct WelcomeView: View {
         VStack(alignment: .leading, spacing: 20) {
             Spacer()
             Mark().frame(height: 150)
-            Text("See what you owe, and why").font(.brico(40, .bold)).fixedSize(horizontal: false, vertical: true)
+            Text("See what you owe, and why").font(.face(40, .bold)).fixedSize(horizontal: false, vertical: true)
             Text("Split a trip, a home or a dinner. Every balance shows the expenses behind it.").foregroundStyle(.white.opacity(0.85))
             Spacer()
             VStack(spacing: 12) {
@@ -51,7 +51,7 @@ struct WelcomeView: View {
             }
         }
         .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top + 16).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.deep).darkArea(.full)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.brand).darkArea(.full)
     }
 
     private func page(_ title: String, back: Step, @ViewBuilder _ content: @escaping () -> some View, action: String, run: @escaping () -> Void) -> some View {
@@ -131,14 +131,14 @@ struct WelcomeView: View {
             HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.textLink(.white)) }
             Spacer()
             Image(systemName: pages[page].2).font(.system(size: 64, weight: .semibold)).foregroundStyle(Color.settle).frame(height: 90)
-            Text(pages[page].0).font(.brico(36, .bold)).fixedSize(horizontal: false, vertical: true)
+            Text(pages[page].0).font(.face(36, .bold)).fixedSize(horizontal: false, vertical: true)
             Text(pages[page].1).foregroundStyle(.white.opacity(0.85))
             Spacer()
             HStack(spacing: 8) { ForEach(0..<3, id: \.self) { index in Capsule().fill(.white.opacity(index == page ? 1 : 0.35)).frame(width: index == page ? 24 : 8, height: 8) } }.accessibilityLabel("Page \(page + 1) of 3")
             Button(page < 2 ? "Next" : "Start") { if page < 2 { withAnimation(.snappy) { page += 1 } } else { store.start(profile) } }.buttonStyle(.settle)
         }
         .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.deep).darkArea(.full)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.brand).darkArea(.full)
     }
 }
 
@@ -174,6 +174,6 @@ struct LockView: View {
             Spacer()
             Button("Unlock with Face ID") { store.locked = false }.buttonStyle(.settle)
         }
-        .foregroundStyle(.white).padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.deep).darkArea(.full)
+        .foregroundStyle(.white).padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.brand).darkArea(.full)
     }
 }

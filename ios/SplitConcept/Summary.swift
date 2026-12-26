@@ -34,7 +34,7 @@ struct SummaryView: View {
                         .frame(height: 12)
                         Text("Your share is \(Money.plain(totals.share, code)), \(Int((Double(totals.share) / Double(max(spent, 1)) * 100).rounded()))% of it").font(.small)
                     }
-                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.deep, in: .rect(cornerRadius: 16))
+                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             AmountLine(label: "You paid", value: Money.plain(totals.paid, code))
@@ -174,7 +174,7 @@ struct ChartsView: View {
                     CategoryIcon(id: key)
                     VStack(spacing: 6) {
                         HStack(alignment: .firstTextBaseline) {
-                            Text(Category.named(key).name).font(.brico(16, .medium)).lineLimit(1)
+                            Text(Category.named(key).name).font(.face(16, .medium)).lineLimit(1)
                             Spacer(minLength: 8)
                             Text(Money.plain(amount, code)).font(.strong).monospacedDigit()
                         }
@@ -208,7 +208,7 @@ struct ChartsView: View {
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(months.indices, id: \.self) { index in
                     VStack(spacing: 6) {
-                        Color.owed.frame(height: max(CGFloat(sums[index]) / CGFloat(most) * 150, 2)).clipShape(.rect(topLeadingRadius: 6, topTrailingRadius: 6))
+                        Color.brand.frame(height: max(CGFloat(sums[index]) / CGFloat(most) * 150, 2)).clipShape(.rect(topLeadingRadius: 6, topTrailingRadius: 6))
                         Text(months[index].month.prefix(3)).font(.caption13).foregroundStyle(Color.muted)
                     }
                 }

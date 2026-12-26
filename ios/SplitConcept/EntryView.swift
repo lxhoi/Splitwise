@@ -83,7 +83,7 @@ struct EntryView: View {
                 if !entry.history.isEmpty { Tag(text: "Edited", color: .mint) }
             }
         }
-        .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.deep, in: .rect(cornerRadius: 16))
+        .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
     }
 
     private func paymentTitle(_ entry: Entry) -> String {
@@ -135,10 +135,10 @@ struct EntryView: View {
                     HStack(spacing: 10) {
                         Text(months[index].month.prefix(3)).font(.small).foregroundStyle(Color.muted).frame(width: 34, alignment: .leading)
                         GeometryReader { box in
-                            Color.owed.frame(width: max(CGFloat(sums[index]) / CGFloat(most) * box.size.width, 2)).clipShape(.rect(cornerRadius: 4))
+                            Color.brand.frame(width: max(CGFloat(sums[index]) / CGFloat(most) * box.size.width, 2)).clipShape(.rect(cornerRadius: 4))
                         }
                         .frame(height: 14)
-                        Text(Money.short(sums[index], entry.currency)).font(.brico(14, .medium)).monospacedDigit().frame(width: 84, alignment: .trailing)
+                        Text(Money.short(sums[index], entry.currency)).font(.face(14, .medium)).monospacedDigit().frame(width: 84, alignment: .trailing)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -183,7 +183,7 @@ struct EntryView: View {
         return HStack(spacing: 4) {
             TextField("", text: $comment, prompt: Text("Add a comment").foregroundStyle(Color.muted)).textFieldStyle(.plain).onSubmit(send)
                 .padding(.horizontal, 16).frame(height: 44).background(Color.pressed, in: .capsule).accessibilityLabel("Comment")
-            IconButton("paperplane.fill", "Send", action: send).foregroundStyle(text.isEmpty ? Color.muted : .owed).disabled(text.isEmpty)
+            IconButton("paperplane.fill", "Send", action: send).foregroundStyle(text.isEmpty ? Color.muted : .brand).disabled(text.isEmpty)
         }
         .padding(.leading, 20).padding(.trailing, 10).padding(.top, 10).padding(.bottom, max(phone.bottom, 10))
         .background(Color.card).overlay(alignment: .top) { Color.line.frame(height: 1) }
@@ -209,7 +209,7 @@ struct EntryView: View {
 
     private func block(_ title: String, @ViewBuilder _ content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.brico(14, .semibold)).foregroundStyle(Color.muted).accessibilityAddTraits(.isHeader)
+            Text(title).font(.face(14, .semibold)).foregroundStyle(Color.muted).accessibilityAddTraits(.isHeader)
             Card { content() }
         }
     }

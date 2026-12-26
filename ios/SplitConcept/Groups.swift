@@ -80,7 +80,7 @@ struct GroupsView: View {
                     Rule()
                     Button { router.push(.friend(friend.id)) } label: {
                         HStack { Text(friend.name); Spacer(); Text(places.map { Money.signed($0.amount, $0.currency) }.joined(separator: ", ")).monospacedDigit().foregroundStyle(Color.balance(places[0].amount)) }
-                            .font(.brico(15, .medium)).padding(.horizontal, 16).frame(minHeight: 44)
+                            .font(.face(15, .medium)).padding(.horizontal, 16).frame(minHeight: 44)
                     }
                     .buttonStyle(.row)
                 }
@@ -98,11 +98,11 @@ struct OverallCard: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 0) {
                 Text(purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "Overall, you get back" : purse.values.allSatisfy { $0 < 0 } ? "Overall, you owe" : "Overall").font(.text).foregroundStyle(.white.opacity(0.85))
-                if purse.isEmpty { Text("Settled up").font(.brico(34, .bold)) }
+                if purse.isEmpty { Text("Settled up").font(.face(34, .bold)) }
                 let main = purse.main(home: store.home)
                 if let amount = purse[main] { BigAmount(Money.signed(amount, main), size: 48).foregroundStyle(Color.balanceOnDark(amount)) }
                 ForEach(purse.filter { $0.key != main }.sorted { $0.key < $1.key }, id: \.key) { code, amount in
-                    Text(Money.signed(amount, code)).font(.brico(22, .bold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
+                    Text(Money.signed(amount, code)).font(.face(22, .bold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
                 }
             }
             .accessibilityElement(children: .combine)
@@ -116,7 +116,7 @@ struct OverallCard: View {
             if !purse.isEmpty { Button("Settle up") { router.show(.settle(group: nil, friend: nil)) }.buttonStyle(.settle) }
         }
         .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.deep, in: .rect(cornerRadius: 16)).padding(.horizontal, 20)
+        .background(Color.brand, in: .rect(cornerRadius: 16)).padding(.horizontal, 20)
     }
 
     /// Both directions behind the total. Nil when there is only one, or when they would not add up to it.
@@ -130,7 +130,7 @@ struct OverallCard: View {
     private func side(_ label: String, _ amount: Int, _ code: String) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(label).font(.caption13).foregroundStyle(.white.opacity(0.85))
-            Text(Money.plain(amount, code)).font(.brico(18, .semibold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
+            Text(Money.plain(amount, code)).font(.face(18, .semibold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
         }
         .frame(maxWidth: .infinity, alignment: .leading).accessibilityElement(children: .combine)
     }
@@ -265,7 +265,7 @@ struct GroupView: View {
                 ForEach(group.members, id: \.self) { person in
                     HStack(spacing: 12) {
                         Avatar(id: person)
-                        Text(store.name(person)).font(.brico(16, .medium))
+                        Text(store.name(person)).font(.face(16, .medium))
                         Spacer(minLength: 8)
                         BalanceLabel(purse: store.balance(of: person, in: id), other: person != Store.me)
                     }
@@ -393,7 +393,7 @@ struct GroupInfoView: View {
             HStack(spacing: 12) {
                 Avatar(id: person)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(person == Store.me ? "\(store.data.profile.name) (you)" : store.fullName(person)).font(.brico(16, .medium))
+                    Text(person == Store.me ? "\(store.data.profile.name) (you)" : store.fullName(person)).font(.face(16, .medium))
                     Text(store.friend(person)?.joined == false ? "Invited" : person == Store.me ? store.data.profile.email : store.friend(person)?.email ?? "").font(.small).foregroundStyle(Color.muted).lineLimit(1)
                 }
                 Spacer(minLength: 8)
@@ -450,14 +450,14 @@ struct GroupEditor: View {
         Panel(title: original == nil ? "Create group" : "Edit group") {
             Field(label: "Group name", text: $group.name, hint: group.kind == .home ? "Flat 12B" : group.kind == .couple ? "You and me" : "Summer trip",
                   error: tried && name.isEmpty ? "Give the group a name." : nil)
-            Text("Type").font(.brico(14, .medium))
+            Text("Type").font(.face(14, .medium))
             HStack(spacing: 8) {
                 ForEach(Group.Kind.allCases, id: \.self) { kind in
                     let on = group.kind == kind
                     Button { withAnimation(.snappy(duration: 0.2)) { group.kind = kind } } label: {
-                        VStack(spacing: 6) { Image(systemName: kind.icon).font(.system(size: 20, weight: .semibold)).frame(height: 24); Text(kind.rawValue).font(.brico(14, .medium)) }
+                        VStack(spacing: 6) { Image(systemName: kind.icon).font(.system(size: 20, weight: .semibold)).frame(height: 24); Text(kind.rawValue).font(.face(14, .medium)) }
                             .frame(maxWidth: .infinity, minHeight: 76).foregroundStyle(on ? Color.white : .ink)
-                            .background(on ? Color.deep : .card, in: .rect(cornerRadius: 12)).overlay { if !on { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }.contentShape(.rect)
+                            .background(on ? Color.ink : .card, in: .rect(cornerRadius: 12)).overlay { if !on { RoundedRectangle(cornerRadius: 12).stroke(Color.line) } }.contentShape(.rect)
                     }
                     .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
                 }
@@ -520,7 +520,7 @@ private struct ReminderStep: View {
                     ForEach(1..<29, id: \.self) { day in
                         let on = reminder == .monthly(day)
                         Button { reminder = .monthly(day) } label: {
-                            Text("\(day)").font(.brico(16, .medium)).frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(on ? Color.white : .ink).background(on ? Color.deep : .card, in: .rect(cornerRadius: 10)).contentShape(.rect)
+                            Text("\(day)").font(.face(16, .medium)).frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(on ? Color.white : .ink).background(on ? Color.ink : .card, in: .rect(cornerRadius: 10)).contentShape(.rect)
                         }
                         .buttonStyle(.plain).accessibilityLabel("Day \(day)").accessibilityAddTraits(on ? .isSelected : [])
                     }
@@ -568,7 +568,7 @@ struct AddMembersView: View {
             if open.isEmpty {
                 Callout(icon: "person.2", text: search.isEmpty ? "All your friends are already here." : "No friend matches “\(search)”.")
             } else {
-                Text("Friends").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                Text("Friends").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                 Card {
                     ForEach(open) { friend in
                         CheckRow(title: friend.name, detail: friend.joined ? friend.email : "Invited", checked: picked.contains(friend.id)) { Avatar(id: friend.id) } action: {
@@ -596,7 +596,7 @@ struct InviteView: View {
         let link = "https://split.example/join/\(store.group(id)?.code ?? "")"
         Panel(title: "Invite link") {
             Text("Anyone with this link can join \(store.place(id)) and see its expenses.").foregroundStyle(Color.muted)
-            Text(link).font(.brico(16, .medium)).textSelection(.enabled).padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
+            Text(link).font(.face(16, .medium)).textSelection(.enabled).padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
             Button("Copy link") { Clipboard.copy(link); router.say("Link copied") }.buttonStyle(.main)
             ShareLink(item: link) { Text("Share link") }.buttonStyle(.quiet)
             Button("Change link") {
@@ -716,7 +716,7 @@ struct BalancesView: View {
             if all.isEmpty { Text("Nothing to pay or receive.").font(.small).foregroundStyle(Color.muted) }
             ForEach(all, id: \.1) { code, route in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("\(store.name(route.from)) \(route.from == Store.me ? "owe" : "owes") \(store.object(route.to)) \(Money.plain(route.amount, code))").font(.brico(15, .medium))
+                    Text("\(store.name(route.from)) \(route.from == Store.me ? "owe" : "owes") \(store.object(route.to)) \(Money.plain(route.amount, code))").font(.face(15, .medium))
                     HStack(spacing: 8) {
                         Chip(title: "Settle up", icon: "arrow.right") { router.show(.pay(from: route.from, to: route.to, group: id)) }
                         if route.to == Store.me { Chip(title: "Remind", icon: "bell") { router.show(.remind(route.from)) } }

@@ -2,32 +2,37 @@ import CoreText
 import SwiftUI
 import TripLedger
 
-/// Tokens from docs/tuan-3-design-system.md (Look B, Trip line).
+/// Tokens from docs/tuan-3-font-va-mau.md. Blue is for the app, green and red are only for money.
 extension Color {
     init(hex: UInt32) {
         self.init(.sRGB, red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
-    static let deep = Color(hex: 0x0B3B33)
-    static let ground = Color(hex: 0xE3EFE9)
+    /// Balance blocks, links, switches and anything selected in a list.
+    static let brand = Color(hex: 0x2146D0)
+    static let ground = Color(hex: 0xF2F4F9)
     static let card = Color.white
-    static let ink = Color(hex: 0x10201C)
-    static let muted = Color(hex: 0x4C615A)
-    static let line = Color(hex: 0xCFDDD6)
-    static let owed = Color(hex: 0x0B7A63)
-    static let owe = Color(hex: 0xBF3F0C)
-    static let settle = Color(hex: 0xFFB48A)
-    static let mint = Color(hex: 0x9FE3CB)
+    /// Text, main buttons and selected tabs.
+    static let ink = Color(hex: 0x121A33)
+    static let muted = Color(hex: 0x565F78)
+    static let line = Color(hex: 0xDCE1EC)
+    static let pressed = Color(hex: 0xEEF2FC)
+    /// Only for the settle up action.
+    static let settle = Color(hex: 0xFFD15C)
     static let danger = Color(hex: 0xB3261E)
-    static let pressed = Color(hex: 0xEFF5F2)
+
+    static let owed = Color(hex: 0x0B7A4B)
+    static let owe = Color(hex: 0xC2341D)
+    static let mint = Color(hex: 0xA6F0C6)
+    static let peach = Color(hex: 0xFFD0C2)
 
     static func balance(_ cents: Int) -> Color { cents < 0 ? .owe : cents > 0 ? .owed : .muted }
-    static func balanceOnDark(_ cents: Int) -> Color { cents < 0 ? .settle : cents > 0 ? .mint : .white }
+    static func balanceOnDark(_ cents: Int) -> Color { cents < 0 ? .peach : cents > 0 ? .mint : .white }
 
     /// A stable colour for a person or a group.
     static func avatar(_ id: String) -> Color {
         let tones: [UInt32] = [0x6B4FA8, 0xA63D6D, 0x2E63A8, 0x8A5A12, 0x0B6B78, 0x7A3E2A, 0x3F6B1F]
         switch id {
-        case "you": return Color(hex: 0x0B5A4A)
+        case "you": return .ink
         case "khoa": return Color(hex: tones[0])
         case "mai": return Color(hex: tones[1])
         case "linh": return Color(hex: tones[2])
@@ -38,23 +43,23 @@ extension Color {
 
 extension Font {
     enum Face: String { case regular = "Regular", medium = "Medium", semibold = "SemiBold", bold = "Bold" }
-    static func brico(_ size: CGFloat, _ face: Face = .regular) -> Font {
-        .custom("BricolageGrotesque-" + face.rawValue, size: size, relativeTo: size >= 28 ? .largeTitle : size >= 20 ? .title3 : size >= 16 ? .body : .footnote)
+    static func face(_ size: CGFloat, _ face: Face = .regular) -> Font {
+        .custom("PlusJakartaSans-" + face.rawValue, size: size, relativeTo: size >= 28 ? .largeTitle : size >= 20 ? .title3 : size >= 16 ? .body : .footnote)
     }
-    static let display = brico(60, .bold)
-    static let h1 = brico(28, .bold)
-    static let heading = brico(20, .semibold)
-    static let strong = brico(16, .semibold)
-    static let text = brico(16)
-    static let small = brico(14)
-    static let caption13 = brico(13)
+    static let display = face(60, .bold)
+    static let h1 = face(28, .bold)
+    static let heading = face(20, .semibold)
+    static let strong = face(16, .semibold)
+    static let text = face(16)
+    static let small = face(14)
+    static let caption13 = face(13)
 }
 
 enum Fonts {
     /// The font files ship inside the app, so nothing has to be installed.
     static func register() {
         for face in ["Regular", "Medium", "SemiBold", "Bold"] {
-            if let url = Bundle.main.url(forResource: "BricolageGrotesque-" + face, withExtension: "ttf") {
+            if let url = Bundle.main.url(forResource: "PlusJakartaSans-" + face, withExtension: "ttf") {
                 CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
             }
         }

@@ -52,13 +52,13 @@ struct SettleView: View {
     @ViewBuilder private func list(_ title: String, _ routes: [(String, Ledger.Route)], _ group: String) -> some View {
         if !routes.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text(title).font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                Text(title).font(.face(14, .semibold)).foregroundStyle(Color.muted)
                 Card {
                     ForEach(routes, id: \.1) { code, route in
                         Button { router.show(.pay(from: route.from, to: route.to, group: group)) } label: {
                             HStack(spacing: 12) {
                                 Avatar(id: route.from == Store.me ? route.to : route.from)
-                                Text(route.from == Store.me ? "You pay \(store.name(route.to))" : "\(store.name(route.from)) pays \(store.object(route.to))").font(.brico(16, .medium))
+                                Text(route.from == Store.me ? "You pay \(store.name(route.to))" : "\(store.name(route.from)) pays \(store.object(route.to))").font(.face(16, .medium))
                                 Spacer(minLength: 8)
                                 Text(route.from == Store.me ? Money.signed(-route.amount, code) : route.to == Store.me ? Money.signed(route.amount, code) : Money.plain(route.amount, code)).font(.strong).monospacedDigit()
                                     .foregroundStyle(route.from == Store.me ? Color.owe : route.to == Store.me ? .owed : .ink)
@@ -84,7 +84,7 @@ struct SettleView: View {
                     Button { router.show(.settle(group: nil, friend: friend.id)) } label: {
                         HStack(spacing: 12) {
                             Avatar(id: friend.id)
-                            Text(friend.name).font(.brico(16, .medium))
+                            Text(friend.name).font(.face(16, .medium))
                             Spacer()
                             BalanceLabel(purse: store.balance(with: friend.id))
                         }
@@ -117,7 +117,7 @@ struct RouteMap: View {
                     Arrow(from: point(route.from), to: point(route.to)).stroke(Color.muted.opacity(0.4), style: StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
                 }
                 ForEach(after, id: \.self) { route in
-                    Arrow(from: point(route.from), to: point(route.to)).stroke(Color.deep, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                    Arrow(from: point(route.from), to: point(route.to)).stroke(Color.brand, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
                 }
                 ForEach(people, id: \.self) { person in
                     VStack(spacing: 2) { Avatar(id: person, size: 34); Text(store.name(person)).font(.caption13).padding(.horizontal, 3).background(Color.card.opacity(0.85)) }.position(point(person))
@@ -209,12 +209,12 @@ struct PayView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .trailing) {
-                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.foregroundStyle(Color.owed).background(Color.pressed, in: .circle)
+                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.foregroundStyle(Color.brand).background(Color.pressed, in: .circle)
                 }
                 Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
                 HStack(spacing: 6) {
-                    Text(Currency.named(currency).symbol).font(.brico(32, .bold)).foregroundStyle(Color.muted)
-                    TextField("", text: $amount, prompt: amount.isEmpty ? Text(Currency.named(currency).zero).foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()
+                    Text(Currency.named(currency).symbol).font(.face(32, .bold)).foregroundStyle(Color.muted)
+                    TextField("", text: $amount, prompt: amount.isEmpty ? Text(Currency.named(currency).zero).foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.face(44, .bold)).amountKeyboard()
                         .fixedSize(horizontal: true, vertical: false).frame(minWidth: 44).accessibilityLabel("Amount")
                 }
                 if tried && cents == nil { ErrorLine("Enter a number above zero, like 48.50.") }
@@ -292,7 +292,7 @@ struct PaidView: View {
                 let sum = entries.reduce(0) { $0 + ($1.kind == .payment(from: a, to: b) ? $1.amount : -$1.amount) }
                 let from = sum < 0 ? b : a, to = sum < 0 ? a : b
                 VStack(alignment: .leading, spacing: 16) {
-                    Image(systemName: "checkmark").font(.system(size: 26, weight: .bold)).foregroundStyle(Color.deep)
+                    Image(systemName: "checkmark").font(.system(size: 26, weight: .bold)).foregroundStyle(Color.ink)
                         .frame(width: 60, height: 60).background(Color.mint, in: .circle).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 0) {
                         Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
@@ -300,10 +300,10 @@ struct PaidView: View {
                     }
                     Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.small).foregroundStyle(.white.opacity(0.85))
                 }
-                .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.deep, in: .rect(cornerRadius: 16))
+                .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
                 if from == Store.me || to == Store.me { left(with: from == Store.me ? to : from) }
                 if entries.count > 1 {
-                    Text("Where it counts").font(.brico(14, .semibold)).foregroundStyle(Color.muted)
+                    Text("Where it counts").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             ForEach(entries) { entry in
@@ -396,7 +396,7 @@ struct ExplainView: View {
     }
     private func step(_ number: String, _ text: String) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(number).font(.strong).foregroundStyle(.white).frame(width: 26, height: 26).background(Color.deep, in: .circle)
+            Text(number).font(.strong).foregroundStyle(.white).frame(width: 26, height: 26).background(Color.brand, in: .circle)
             Text(text).fixedSize(horizontal: false, vertical: true)
         }
     }
