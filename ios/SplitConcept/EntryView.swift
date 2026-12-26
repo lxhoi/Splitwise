@@ -79,8 +79,8 @@ struct EntryView: View {
             }
             HStack(spacing: 8) {
                 Text("Added by \(store.object(entry.addedBy)), \(entry.addedAt.day)").font(.caption13).foregroundStyle(.white.opacity(0.85))
-                if entry.repeats != .never { Tag(text: "Repeats \(entry.repeats.rawValue)", color: .mint) }
-                if !entry.history.isEmpty { Tag(text: "Edited", color: .mint) }
+                if entry.repeats != .never { Tag(text: "Repeats \(entry.repeats.rawValue)", color: .white) }
+                if !entry.history.isEmpty { Tag(text: "Edited", color: .white) }
             }
         }
         .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
@@ -113,8 +113,8 @@ struct EntryView: View {
                         Text(store.name(person)).font(.strong)
                         Text((paid > 0 ? "Paid \(Money.plain(paid, entry.currency)). " : "") + "Share \(Money.plain(entry.share(of: person), entry.currency))").font(.small).foregroundStyle(Color.muted)
                     }
-                    Spacer(minLength: 8)
-                    Text(Money.signed(change, entry.currency)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(change))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(Money.signed(change, entry.currency)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(change)).layoutPriority(1)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 10).accessibilityElement(children: .combine)
             }

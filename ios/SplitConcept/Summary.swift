@@ -28,7 +28,7 @@ struct SummaryView: View {
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(.white.opacity(0.22))
-                                Capsule().fill(Color.mint).frame(width: max(box.size.width * CGFloat(totals.share) / CGFloat(max(spent, 1)), 6))
+                                Capsule().fill(.white).frame(width: max(box.size.width * CGFloat(totals.share) / CGFloat(max(spent, 1)), 6))
                             }
                         }
                         .frame(height: 12)

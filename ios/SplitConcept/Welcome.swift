@@ -168,7 +168,7 @@ struct LockView: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Image(systemName: "faceid").font(.system(size: 64)).foregroundStyle(Color.mint)
+            Image(systemName: "faceid").font(.system(size: 64)).foregroundStyle(.white)
             Text("Locked").font(.h1)
             Text("Your balances are hidden until you unlock.").foregroundStyle(.white.opacity(0.85))
             Spacer()

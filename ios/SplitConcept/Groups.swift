@@ -153,7 +153,7 @@ private struct GroupCard: View {
                     }
                 }
                 Spacer(minLength: 8)
-                if empty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: store.balance(in: group.id)) }
+                SwiftUI.Group { if empty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: store.balance(in: group.id)) } }.layoutPriority(1)
             }
             .padding(16)
         }
@@ -335,7 +335,7 @@ struct GroupInfoView: View {
                     }
                     SectionTitle("More")
                     Card {
-                        NavRow(icon: "note.text", title: "Whiteboard", detail: group.whiteboard.isEmpty ? "Empty" : String(group.whiteboard.prefix(40))) { router.show(.whiteboard(id)) }
+                        NavRow(icon: "note.text", title: "Whiteboard", detail: group.whiteboard.isEmpty ? "Empty" : group.whiteboard.count > 40 ? group.whiteboard.prefix(40) + "…" : group.whiteboard) { router.show(.whiteboard(id)) }
                         NavRow(icon: "square.and.arrow.up", title: "Export") { router.show(.export(id)) }
                     }
                     let open = !store.balance(in: id).isEmpty

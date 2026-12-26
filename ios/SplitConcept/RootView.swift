@@ -202,7 +202,7 @@ private struct ToastView: View {
             Text(toast.text).font(.face(15, .medium)).lineLimit(2)
             if let undo = toast.undo {
                 Spacer(minLength: 4)
-                Button("Undo") { undo(); router.hideToast() }.buttonStyle(.textLink(.mint))
+                Button("Undo") { undo(); router.hideToast() }.buttonStyle(.textLink(.white))
             }
         }
         .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 48)
