@@ -266,14 +266,14 @@ struct ExpenseEditor: View {
             let old = draft.original.map { $0.group == draft.group && $0.currency == draft.currency ? $0.change(for: Store.me) : 0 } ?? 0
             let next = now - old + entry.change(for: Store.me)
             if draft.original == nil || now != next { VStack(alignment: .leading, spacing: 8) {
-                Text("Your balance \(draft.group == nil ? "outside groups" : "in \(store.place(draft.group))")").font(.small).foregroundStyle(.white.opacity(0.85))
+                Text("Your balance \(draft.group == nil ? "outside groups" : "in \(store.place(draft.group))")").font(.small).foregroundStyle(.white.opacity(0.92))
                 HStack(spacing: 10) {
                     Text(Money.signed(now, draft.currency)).foregroundStyle(Color.balanceOnDark(now))
                     Image(systemName: "arrow.right").font(.system(size: 14, weight: .bold))
                     Text(Money.signed(next, draft.currency)).foregroundStyle(Color.balanceOnDark(next)).contentTransition(.numericText())
                 }
                 .font(.heading).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-                if let odd = oddCent(entry) { Text(odd).font(.caption13).foregroundStyle(.white.opacity(0.85)) }
+                if let odd = oddCent(entry) { Text(odd).font(.caption13).foregroundStyle(.white.opacity(0.92)) }
             }
             .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.brand, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine) }

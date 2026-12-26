@@ -23,7 +23,7 @@ struct SummaryView: View {
                     EmptyState(icon: "chart.bar", title: "Nothing to add up yet", text: "Totals appear after the first expense.") { EmptyView() }
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Group spent").foregroundStyle(.white.opacity(0.85))
+                        Text("Group spent").foregroundStyle(.white.opacity(0.92))
                         BigAmount(Money.plain(spent, code), size: 44)
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
@@ -181,7 +181,7 @@ struct ChartsView: View {
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.pressed)
-                                Capsule().fill(Color.brand).frame(width: max(box.size.width * part, 6))
+                                Capsule().fill(Color.action).frame(width: max(box.size.width * part, 6))
                             }
                         }
                         .frame(height: 8)
@@ -208,7 +208,7 @@ struct ChartsView: View {
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(months.indices, id: \.self) { index in
                     VStack(spacing: 6) {
-                        Color.brand.frame(height: max(CGFloat(sums[index]) / CGFloat(most) * 150, 2)).clipShape(.rect(topLeadingRadius: 6, topTrailingRadius: 6))
+                        Color.action.frame(height: max(CGFloat(sums[index]) / CGFloat(most) * 150, 2)).clipShape(.rect(topLeadingRadius: 6, topTrailingRadius: 6))
                         Text(months[index].month.prefix(3)).font(.caption13).foregroundStyle(Color.muted)
                     }
                 }

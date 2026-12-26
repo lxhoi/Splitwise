@@ -1,6 +1,6 @@
 # Tuần 3: Font và màu mới
 
-Ngày làm: 26/12/2026. Hoi yêu cầu đổi font chữ và màu sắc, học từ các app trên Mobbin. Hướng này thay font và màu của Look B; bố cục và biểu đồ bậc thang Trip line giữ nguyên.
+Ngày làm: 26/12/2026. Hoi yêu cầu đổi font chữ và màu sắc, học từ các app trên Mobbin. Hướng này thay font và màu của Look B; bố cục và biểu đồ bậc thang Trip line giữ nguyên. Cùng ngày, Hoi đổi màu lần nữa về màu của Splitwise gốc: bảng đang dùng ở mục 3.
 
 ## 1. Học từ app nào
 
@@ -25,24 +25,33 @@ Màu vàng của nút Settle up và nút chính trên màn nền xanh là lựa 
 
 Dùng 4 độ đậm: Regular, Medium, SemiBold, Bold. Cỡ chữ giữ như design system Tuần 3.
 
-## 3. Bảng màu
+## 3. Bảng màu: theo app Splitwise gốc
 
-| Vai trò | Cũ | Mới |
-| --- | --- | --- |
-| Khối số dư, link, công tắc (`brand`) | #0B3B33 và #0B7A63 | #2146D0 |
-| Chữ, nút chính, mục đang chọn (`ink`) | #10201C | #121A33 |
-| Nền (`ground`) | #E3EFE9 | #F2F4F9 |
-| Chữ phụ (`muted`) | #4C615A | #565F78 |
-| Đường kẻ (`line`) | #CFDDD6 | #DCE1EC |
-| Đang nhấn (`pressed`) | #EFF5F2 | #EEF2FC |
-| Nút Settle up và nút chính trên màn nền xanh (`settle`) | #FFB48A | #FFD15C |
-| Ô icon và chữ viết tắt (`tile`), icon trên đó dùng `brand` | Mỗi nhóm, danh mục một màu | #E6ECFC |
-| Được nhận (`owed`) | #0B7A63 | #0A6B41 |
-| Đang nợ (`owe`) | #BF3F0C | #C2341D |
-| Được nhận trên nền xanh (`mint`) | #9FE3CB | #A6F0C6 |
-| Đang nợ trên nền xanh (`peach`) | #FFB48A | #FFDDD2 |
+Hoi yêu cầu ngày 26/12/2026: đổi toàn bộ sang đúng màu thương hiệu của app cũ. Bảng này thay cho bảng xanh dương, navy và vàng ở lần đổi trước; mục 1 giữ lại làm lịch sử. Font, bố cục và ảnh không đổi.
 
-Tương phản đã tính theo WCAG 2.2: thấp nhất trong các cặp đã tính là 4,52:1 (số được nhận trên ô sáng trong khối xanh), mức cần đạt là 4,5:1.
+Mã màu đo từ ảnh các màn Splitwise trên Mobbin, chọn màu chiếm nhiều điểm ảnh nhất trong từng mảng. Ảnh được nén nên có thể lệch vài đơn vị so với mã gốc, và chưa đối chiếu với tài liệu thương hiệu của Splitwise: Cần kiểm chứng.
+
+| Vai trò | Token | Mã | Lấy từ đâu |
+| --- | --- | --- | --- |
+| Khối số dư, link, icon | `brand` | #147965 | Xanh lá đậm trong hình núi ở [màn chào](https://mobbin.com/screens/6817a5f7-e222-4568-afc4-1487fb2d1670) |
+| Nút chính, công tắc, mục đang chọn, cột biểu đồ | `action` | #1D856B | Nút [Log in](https://mobbin.com/screens/fd68fdd3-d40d-4746-84f3-82a2db76626b) |
+| Nút Settle up, nút chính trên màn nền xanh và màn Pro | `settle` | #EC5600 | Nút [Settle up](https://mobbin.com/screens/e0d16eba-18ae-4a6f-bd5a-0c7ac71d06c3) và [Get Splitwise Pro](https://mobbin.com/screens/182493bf-cd63-4ba5-bce3-237c6a93f170) |
+| Chữ, thông báo ngắn | `ink` | #373B3E | Nút Log in màu than ở [màn chào](https://mobbin.com/screens/6817a5f7-e222-4568-afc4-1487fb2d1670) |
+| Nền | `ground` | #F3F5F9 | Ô tìm kiếm ở [Add group members](https://mobbin.com/screens/e4787d0f-ddaa-454c-bb29-c8caf30118b8) |
+| Ô icon, chữ viết tắt | `tile` | #CCF0E8 | Ô đang chọn ở [Create a group](https://mobbin.com/screens/e6905c4e-8746-4d89-a542-e3b2464036c6) |
+| Đang nhấn, nút nhỏ trên thẻ | `pressed` | #EBF7F3 | Nút View all activity ở [Activity](https://mobbin.com/screens/fc2ae3b0-231d-4171-9d59-55375d138a5b) |
+| Gói Pro, chỉ dùng cho Pro | `pro` | #7B46B8 | Công tắc ở [Create a group](https://mobbin.com/screens/e6905c4e-8746-4d89-a542-e3b2464036c6) |
+| Được nhận, số lớn trên nền xanh | `mint` | #ABE4D6 | Logo ở màn chào |
+| Được nhận | `owed` | #147965 | Cùng màu `brand` |
+| Đang nợ | `owe` | #C24400 | Cam của Splitwise, làm đậm để đọc được ở cỡ chữ nhỏ |
+| Đang nợ, số lớn trên nền xanh | `peach` | #FFC2A3 | Chọn thêm, cùng tông cam |
+| Số nhỏ trên nền xanh | `paleMint`, `palePeach` | #DDF6EF, #FFE8DE | Chọn thêm, để đủ tương phản |
+| Chữ phụ, đường kẻ | `muted`, `line` | #5F6569, #DDE1E5 | Chọn thêm, cùng tông than |
+| Lỗi và xoá | `danger` | #B3261E | Giữ như cũ |
+
+**Tương phản (WCAG 2.2, đã tính):** chữ trắng trên `action` 4,55:1, trên `brand` 5,31:1; `owe` trên nền 4,67:1; icon trên ô 4,35:1 (cần 3:1). Chữ trắng trên cam #EC5600 chỉ đạt 3,56:1, nên chữ trên nút Settle up tăng lên 19 pt Bold để thuộc nhóm chữ lớn, cần 3:1. Nhờ vậy giữ được đúng màu cam của Splitwise.
+
+**Khác app gốc:** Splitwise dùng nhiều màu cho icon danh mục; dự án vẫn giữ một màu theo quy định của Hoi.
 
 ## 4. Còn lại
 

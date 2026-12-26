@@ -2,33 +2,41 @@ import CoreText
 import SwiftUI
 import TripLedger
 
-/// Tokens from docs/tuan-3-font-va-mau.md. Blue is for the app, green and red are only for money.
+/// Tokens from docs/tuan-3-font-va-mau.md, taken from the Splitwise app. Purple is only for Pro.
 extension Color {
     init(hex: UInt32) {
         self.init(.sRGB, red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
-    /// Balance blocks, links, switches and anything selected in a list.
-    static let brand = Color(hex: 0x2146D0)
-    static let ground = Color(hex: 0xF2F4F9)
+    /// Balance blocks, links and icons.
+    static let brand = Color(hex: 0x147965)
+    /// Main buttons, switches and anything selected.
+    static let action = Color(hex: 0x1D856B)
+    static let ground = Color(hex: 0xF3F5F9)
     static let card = Color.white
-    /// Text, main buttons and selected tabs.
-    static let ink = Color(hex: 0x121A33)
-    static let muted = Color(hex: 0x565F78)
-    static let line = Color(hex: 0xDCE1EC)
-    static let pressed = Color(hex: 0xEEF2FC)
-    /// Settle up, and the main button on a blue screen.
-    static let settle = Color(hex: 0xFFD15C)
+    /// Text, toasts and small badges.
+    static let ink = Color(hex: 0x373B3E)
+    static let muted = Color(hex: 0x5F6569)
+    static let line = Color(hex: 0xDDE1E5)
+    static let pressed = Color(hex: 0xEBF7F3)
+    /// Settle up, and the main button on a green or Pro screen. White on it needs large bold type.
+    static let settle = Color(hex: 0xEC5600)
     static let danger = Color(hex: 0xB3261E)
     /// Behind every icon and initials. The icon on it is always `brand`.
-    static let tile = Color(hex: 0xE6ECFC)
+    static let tile = Color(hex: 0xCCF0E8)
+    static let pro = Color(hex: 0x7B46B8)
 
-    static let owed = Color(hex: 0x0A6B41)
-    static let owe = Color(hex: 0xC2341D)
-    static let mint = Color(hex: 0xA6F0C6)
-    static let peach = Color(hex: 0xFFDDD2)
+    static let owed = Color(hex: 0x147965)
+    static let owe = Color(hex: 0xC24400)
+    /// Money on a green block. The vivid pair is for large amounts and chart dots, the pale pair for smaller text.
+    static let mint = Color(hex: 0xABE4D6)
+    static let peach = Color(hex: 0xFFC2A3)
+    static let paleMint = Color(hex: 0xDDF6EF)
+    static let palePeach = Color(hex: 0xFFE8DE)
 
     static func balance(_ cents: Int) -> Color { cents < 0 ? .owe : cents > 0 ? .owed : .muted }
-    static func balanceOnDark(_ cents: Int) -> Color { cents < 0 ? .peach : cents > 0 ? .mint : .white }
+    static func balanceOnDark(_ cents: Int, large: Bool = false) -> Color {
+        cents < 0 ? (large ? .peach : .palePeach) : cents > 0 ? (large ? .mint : .paleMint) : .white
+    }
 }
 
 extension Font {

@@ -28,7 +28,7 @@ struct AccountView: View {
                         Button("See Pro") { router.show(.pro("")) }.buttonStyle(.quiet)
                     }
                 }
-                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16)).padding(.top, 12)
+                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 16)).padding(.top, 12)
 
                 SectionTitle("Settings")
                 Card {
@@ -392,8 +392,8 @@ struct ProView: View {
             Callout(icon: "info.circle", text: "Prices are examples. Nothing is charged.")
         } bottom: {
             Dock {
-                Button { buy() } label: { if busy { ProgressView().tint(.white) } else { Text("Start Pro, \(yearly ? "$39.99 a year" : "$4.99 a month")") } }.buttonStyle(.main).disabled(busy)
-                Button("Restore purchases") { router.dialog = Dialog(title: "No purchases found", message: "This prototype has no App Store account to check.", confirm: "OK", cancel: nil) }.buttonStyle(.textLink)
+                Button { buy() } label: { if busy { ProgressView().tint(.white) } else { Text("Start Pro, \(yearly ? "$39.99 a year" : "$4.99 a month")") } }.buttonStyle(.settle).disabled(busy)
+                Button("Restore purchases") { router.dialog = Dialog(title: "No purchases found", message: "This prototype has no App Store account to check.", confirm: "OK", cancel: nil) }.buttonStyle(.textLink(.pro))
             }
         }
     }
@@ -411,11 +411,11 @@ struct ProView: View {
         let on = yearly == value
         return Button { withAnimation(.snappy(duration: 0.2)) { yearly = value } } label: {
             VStack(alignment: .leading, spacing: 4) {
-                HStack { Text(title).font(.strong); Spacer(); Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.brand : .muted) }
+                HStack { Text(title).font(.strong); Spacer(); Image(systemName: on ? "checkmark.circle.fill" : "circle").foregroundStyle(on ? Color.pro : .muted) }
                 Text(price).font(.heading).monospacedDigit()
                 Text(note).font(.caption13).foregroundStyle(Color.muted)
             }
-            .padding(14).background(Color.card, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).stroke(on ? Color.brand : .line, lineWidth: on ? 2 : 1) }.contentShape(.rect)
+            .padding(14).background(Color.card, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).stroke(on ? Color.pro : .line, lineWidth: on ? 2 : 1) }.contentShape(.rect)
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
@@ -426,7 +426,7 @@ struct Benefits: View {
         Card(padded: true) {
             VStack(alignment: .leading, spacing: 14) {
                 ForEach([("doc.text.viewfinder", "Scan receipts and split by item"), ("creditcard", "Bring in card purchases"), ("chart.pie", "Charts by category and month"), ("arrow.left.arrow.right", "Convert currencies"), ("percent", "Default split for each group"), ("bell", "Settle up reminders and balance alerts")], id: \.1) { icon, text in
-                    HStack(spacing: 14) { Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.brand).frame(width: 26); Text(text).font(.face(16, .medium)) }
+                    HStack(spacing: 14) { Image(systemName: icon).font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.pro).frame(width: 26); Text(text).font(.face(16, .medium)) }
                 }
             }
         }
@@ -444,7 +444,7 @@ struct PlanView: View {
                         Text("Pro").font(.h1); Text(plan.price).font(.strong)
                         Text(plan.cancelled ? "Cancelled. You keep Pro until \(plan.renews.day)." : "Renews \(plan.renews.day)").font(.small)
                     }
-                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
+                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 16))
                     Text("Included").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                     Benefits()
                     Button(plan.yearly ? "Switch to monthly, $4.99" : "Switch to yearly, $39.99") { store.subscribe(yearly: !plan.yearly); router.say("Plan changed") }.buttonStyle(.quiet)

@@ -2,6 +2,8 @@
 
 Ngày làm: 26/12/2026. Hoi yêu cầu thiết kế lại các thẻ nhóm, đặc biệt là icon và màu icon, và không để mỗi icon một màu.
 
+**Cập nhật cùng ngày:** màu icon đổi theo màu Splitwise gốc, icon #147965 trên ô #CCF0E8. Các mã xanh dương bên dưới là của lần đầu.
+
 ## 1. Học từ app nào
 
 Chỉ dùng app có điểm App Store trên 4,4.
