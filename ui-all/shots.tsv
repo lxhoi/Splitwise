@@ -14,6 +14,8 @@ file	flow	code	screen	state	figma_name	how
 01-13-groups--empty.png	Đăng nhập	GR-01	Groups	Empty	GR-01 / Groups / Empty	New account just after the tour
 01-14-friends--empty.png	Đăng nhập	FR-01	Friends	Empty	FR-01 / Friends / Empty	New account
 01-15-activity--empty.png	Đăng nhập	AC-01	Activity	Empty	AC-01 / Activity / Empty	New account
+01-16-create-account--error.png	Đăng nhập	AU-01	Create account	Error	AU-01 / Create account / Error	Added: Next with empty fields
+01-17-country-and-currency--error.png	Đăng nhập	AU-02	Country and currency	Error	AU-02 / Country and currency / Error	Added: Create account without a name
 02-01-groups--default.png	Nhóm	GR-01	Groups	Default	GR-01 / Groups / Default	Sample account, top
 02-02-groups--scrolled.png	Nhóm	GR-01	Groups	Scrolled	GR-01 / Groups / Scrolled	Bottom with Outside groups
 02-03-groups--filter-you-owe.png	Nhóm	GR-01	Groups	Filter you owe	GR-01 / Groups / Filter you owe	Chip You owe
@@ -40,6 +42,13 @@ file	flow	code	screen	state	figma_name	how
 02-24-remove-member--not-settled.png	Nhóm	SE-G2	Remove member	Not settled	SE-G2 / Remove member / Not settled	Dialog for a member with a balance
 02-25-leave-group--confirm.png	Nhóm	SE-G7	Leave group	Confirm	SE-G7 / Leave group / Confirm	Dialog, or what the app shows when you owe
 02-26-delete-group--confirm.png	Nhóm	SE-G7	Delete group	Confirm	SE-G7 / Delete group / Confirm	Dialog
+02-28-group--settled-expenses-shown.png	Nhóm	GR-05	Group	Settled expenses shown	GR-05 / Group / Settled expenses shown	Added: Settled Da Lat trip, Show settled expenses
+02-29-create-group--trip-dates.png	Nhóm	GR-02	Create group	Trip dates	GR-02 / Create group / Trip dates	Added: Switch Trip dates on
+02-30-change-link--confirm.png	Nhóm	GR-03	Change link	Confirm	GR-03 / Change link / Confirm	Added: Invite link, Change link
+02-31-member-options--default.png	Nhóm	SE-G2	Member options	Default	SE-G2 / Member options / Default	Added: Tap a member in Group info
+02-32-remove-member--confirm.png	Nhóm	SE-G2	Remove member	Confirm	SE-G2 / Remove member / Confirm	Added: Mai in Japan 2027, settled
+02-33-settle-up-reminder--every-week.png	Nhóm	SE-G5	Settle up reminder	Every week	SE-G5 / Settle up reminder / Every week	Added: Every week tab
+02-34-default-split--percent.png	Nhóm	SE-G4	Default split	Percent	SE-G4 / Default split / Percent	Added: Percent tab, nothing typed yet
 03-01-add-expense--empty.png	Khoản chi	EX-01	Add expense	Empty	EX-01 / Add expense / Empty	From Da Lat trip
 03-02-add-expense--filled.png	Khoản chi	EX-01	Add expense	Filled	EX-01 / Add expense / Filled	Dinner 48
 03-03-add-expense--error.png	Khoản chi	EX-01	Add expense	Error	EX-01 / Add expense / Error	Save with no amount or title
@@ -67,12 +76,19 @@ file	flow	code	screen	state	figma_name	how
 03-25-delete-expense--confirm.png	Khoản chi	EX-12	Delete expense	Confirm	EX-12 / Delete expense / Confirm	Dialog
 03-26-expense--deleted.png	Khoản chi	EX-12	Expense	Deleted	EX-12 / Expense / Deleted	Brunch from Activity
 03-27-restore-expense--confirm.png	Khoản chi	EX-12	Restore expense	Confirm	EX-12 / Restore expense / Confirm	Dialog
+03-28-choose-group--empty.png	Khoản chi	EX-08	Choose group	Empty	EX-08 / Choose group / Empty	Added: New account, Add expense, With
+03-29-expense--repeating.png	Khoản chi	EX-07	Expense	Repeating	EX-07 / Expense / Repeating	Added: December rent in Flat 12B
 04-01-receipt--default.png	Hóa đơn	RC-01	Receipt	Default	RC-01 / Receipt / Default	Add expense, Receipt
 04-02-receipt--reading.png	Hóa đơn	RC-01	Receipt	Reading	RC-01 / Receipt / Reading	Scan and split by item (Pro on)
 04-03-check-the-items--default.png	Hóa đơn	RC-02	Check the items	Default	RC-02 / Check the items / Default	
 04-04-who-had-what--default.png	Hóa đơn	RC-04	Who had what	Default	RC-04 / Who had what / Default	
 04-05-tax-tip-and-discount--default.png	Hóa đơn	RC-03	Tax, tip and discount	Default	RC-03 / Tax, tip and discount / Default	
 04-06-receipt-review--default.png	Hóa đơn	RC-04	Receipt review	Default	RC-04 / Receipt review / Default	Last step
+04-07-line-type--menu.png	Hóa đơn	RC-03	Line type	Menu	RC-03 / Line type / Menu	Added: Tap Tax on the tax and tip step
+04-08-receipt-review--items-without-a-person.png	Hóa đơn	RC-04	Receipt review	Items without a person	RC-04 / Receipt review / Items without a person	Added: Review with items nobody has
+04-09-tax-tip-and-discount--tip-added.png	Hóa đơn	RC-03	Tax, tip and discount	Tip added	RC-03 / Tax, tip and discount / Tip added	Added: Add a line, 5
+04-10-add-expense--from-receipt.png	Hóa đơn	EX-01	Add expense	From receipt	EX-01 / Add expense / From receipt	Added: Use this split
+04-11-expense--with-receipt.png	Hóa đơn	RC-01	Expense	With receipt	RC-01 / Expense / With receipt	Added: Expense with an attached photo, bottom
 05-01-settle-up--all.png	Thanh toán	BL-01	Settle up	All	BL-01 / Settle up / All	From Groups home
 05-02-settle-up--group.png	Thanh toán	BL-01	Settle up	Group	BL-01 / Settle up / Group	Da Lat trip
 05-03-settle-up--fewest-payments-off.png	Thanh toán	BL-03	Settle up	Fewest payments off	BL-03 / Settle up / Fewest payments off	Same sheet, switch off, then turn back on
@@ -87,6 +103,8 @@ file	flow	code	screen	state	figma_name	how
 05-12-edit-payment--default.png	Thanh toán	BL-07	Edit payment	Default	BL-07 / Edit payment / Default	
 05-13-remove-payment--confirm.png	Thanh toán	BL-07	Remove payment	Confirm	BL-07 / Remove payment / Confirm	Dialog
 05-14-remind--default.png	Thanh toán	FR-06	Remind	Default	FR-06 / Remind / Default	Sam, who owes you
+05-15-record-it-again--confirm.png	Thanh toán	BL-04	Record it again	Confirm	BL-04 / Record it again / Confirm	Added: Same payment twice on one day
+05-16-settle-up--you-are-settled.png	Thanh toán	BL-01	Settle up	You are settled	BL-01 / Settle up / You are settled	Added: Da Lat trip after paying Khoa
 06-01-summary--default.png	Thống kê và tìm kiếm	ST-01	Summary	Default	ST-01 / Summary / Default	Da Lat trip
 06-02-summary--terms-explained.png	Thống kê và tìm kiếm	ST-02	Summary	Terms explained	ST-02 / Summary / Terms explained	What these words mean open
 06-03-charts--locked.png	Thống kê và tìm kiếm	ST-03	Charts	Locked	ST-03 / Charts / Locked	Pro off
@@ -96,11 +114,14 @@ file	flow	code	screen	state	figma_name	how
 06-07-search--empty.png	Thống kê và tìm kiếm	ST-04	Search	Empty	ST-04 / Search / Empty	
 06-08-search--results.png	Thống kê và tìm kiếm	ST-04	Search	Results	ST-04 / Search / Results	
 06-09-search--no-results.png	Thống kê và tìm kiếm	ST-04	Search	No results	ST-04 / Search / No results	
+06-10-charts-period--menu.png	Thống kê và tìm kiếm	ST-03	Charts period	Menu	ST-03 / Charts period / Menu	Added: Tap All time in Charts
+06-11-summary--empty.png	Thống kê và tìm kiếm	ST-01	Summary	Empty	ST-01 / Summary / Empty	Added: Japan 2027
+06-12-export--empty.png	Thống kê và tìm kiếm	ST-05	Export	Empty	ST-05 / Export / Empty	Added: Japan 2027
 07-01-friends--default.png	Bạn bè	FR-01	Friends	Default	FR-01 / Friends / Default	Top
 07-02-friends--scrolled.png	Bạn bè	FR-01	Friends	Scrolled	FR-01 / Friends / Scrolled	Bottom
 07-03-friends--filter-you-get-back.png	Bạn bè	FR-04	Friends	Filter you get back	FR-04 / Friends / Filter you get back	
 07-04-friend--default.png	Bạn bè	FR-05	Friend	Default	FR-05 / Friend / Default	Khoa, top
-07-05-friend--scrolled.png	Bạn bè	FR-05	Friend	Scrolled	FR-05 / Friend / Scrolled	
+07-05-friend--scrolled.png	Bạn bè	FR-05	Friend	Scrolled	FR-05 / Friend / Scrolled	Skipped: the screen fits without scrolling, same picture as 07-04
 07-06-add-friend--default.png	Bạn bè	FR-02	Add friend	Default	FR-02 / Add friend / Default	
 07-07-add-friend--error.png	Bạn bè	FR-02	Add friend	Error	FR-02 / Add friend / Error	Invalid or already added address
 07-08-scan-code--default.png	Bạn bè	FR-03	Scan code	Default	FR-03 / Scan code / Default	
@@ -110,11 +131,19 @@ file	flow	code	screen	state	figma_name	how
 07-12-remove-friend--confirm.png	Bạn bè	FR-07	Remove friend	Confirm	FR-07 / Remove friend / Confirm	Dialog or not settled dialog
 07-13-block--confirm.png	Bạn bè	FR-07	Block	Confirm	FR-07 / Block / Confirm	Dialog
 07-14-report--reasons.png	Bạn bè	FR-07	Report	Reasons	FR-07 / Report / Reasons	Menu
+07-15-report--sent.png	Bạn bè	FR-07	Report	Sent	FR-07 / Report / Sent	Added: Choose a reason
+07-16-friend--invited.png	Bạn bè	FR-05	Friend	Invited	FR-05 / Friend / Invited	Added: Vy, who has not joined
+07-17-convert-currency--confirm.png	Bạn bè	FR-05	Convert currency	Confirm	FR-05 / Convert currency / Confirm	Added: Linh, Convert to USD, Pro on
+07-18-send-invite--default.png	Bạn bè	FR-02	Send invite	Default	FR-02 / Send invite / Default	Added: Add friend, Next
+07-19-change-code--confirm.png	Bạn bè	FR-03	Change code	Confirm	FR-03 / Change code / Confirm	Added: My code, Change code
+07-20-friend--nothing-shared.png	Bạn bè	FR-05	Friend	Nothing shared	FR-05 / Friend / Nothing shared	Added: Nora, right after adding
 08-01-activity--default.png	Hoạt động	AC-01	Activity	Default	AC-01 / Activity / Default	Top
 08-02-activity--scrolled.png	Hoạt động	AC-01	Activity	Scrolled	AC-01 / Activity / Scrolled	
 08-03-connect-an-account--default.png	Hoạt động	RC-05	Connect an account	Default	RC-05 / Connect an account / Default	Bank sheet
 08-04-connect-an-account--connected.png	Hoạt động	RC-05	Connect an account	Connected	RC-05 / Connect an account / Connected	Activity with purchases
 08-05-split-purchase--default.png	Hoạt động	RC-05	Split purchase	Default	RC-05 / Split purchase / Default	
+08-06-choose-a-bank--default.png	Hoạt động	RC-05	Choose a bank	Default	RC-05 / Choose a bank / Default	Added: Connect an account, Continue
+08-07-allow-access--default.png	Hoạt động	RC-05	Allow access	Default	RC-05 / Allow access / Default	Added: Choose Northwind Bank
 09-01-account--default.png	Tài khoản	SE-A1	Account	Default	SE-A1 / Account / Default	Top
 09-02-account--scrolled.png	Tài khoản	SE-A1	Account	Scrolled	SE-A1 / Account / Scrolled	
 09-03-profile--default.png	Tài khoản	SE-A1	Profile	Default	SE-A1 / Profile / Default	
@@ -128,9 +157,21 @@ file	flow	code	screen	state	figma_name	how
 09-11-blocked-people--empty.png	Tài khoản	SE-A2	Blocked people	Empty	SE-A2 / Blocked people / Empty	
 09-12-blocked-people--one-person.png	Tài khoản	SE-A2	Blocked people	One person	SE-A2 / Blocked people / One person	
 09-13-pro--default.png	Tài khoản	SE-P1	Pro	Default	SE-P1 / Pro / Default	Top
-09-14-pro--scrolled.png	Tài khoản	SE-P1	Pro	Scrolled	SE-P1 / Pro / Scrolled	Only if it scrolls
+09-14-pro--scrolled.png	Tài khoản	SE-P1	Pro	Scrolled	SE-P1 / Pro / Scrolled	Skipped: the screen fits without scrolling, same picture as 09-13
 09-15-your-plan--default.png	Tài khoản	SE-P1	Your plan	Default	SE-P1 / Your plan / Default	Pro on
 09-16-feedback--default.png	Tài khoản	None	Feedback	Default	Feedback / Default	
 09-17-about--default.png	Tài khoản	None	About	Default	About / Default	
 09-18-log-out--confirm.png	Tài khoản	AU-06	Log out	Confirm	AU-06 / Log out / Confirm	Dialog
 09-19-close-account--default.png	Tài khoản	SE-A3	Close account	Default	SE-A3 / Close account / Default	
+09-20-disconnect-account--confirm.png	Tài khoản	RC-05	Disconnect account	Confirm	RC-05 / Disconnect account / Confirm	Added: Connected accounts, Disconnect
+09-21-edit-name--default.png	Tài khoản	SE-A1	Edit name	Default	SE-A1 / Edit name / Default	Added: Profile, Name
+09-22-use-local-currency--confirm.png	Tài khoản	SE-A1	Use local currency	Confirm	SE-A1 / Use local currency / Confirm	Added: Change country to Vietnam
+09-23-reset-sample-data--confirm.png	Tài khoản	None	Reset sample data	Confirm	Reset sample data / Confirm	Added: Account, Reset sample data
+09-24-rate-the-app--dialog.png	Tài khoản	None	Rate the app	Dialog	Rate the app / Dialog	Added: Account, Rate the app
+09-25-close-account--confirm.png	Tài khoản	SE-A3	Close account	Confirm	SE-A3 / Close account / Confirm	Added: After the right password
+09-26-unblock--confirm.png	Tài khoản	SE-A2	Unblock	Confirm	SE-A2 / Unblock / Confirm	Added: Blocked people, Unblock
+09-27-account--pro.png	Tài khoản	SE-A1	Account	Pro	SE-A1 / Account / Pro	Added: Pro on
+09-28-cancel-pro--confirm.png	Tài khoản	SE-P1	Cancel Pro	Confirm	SE-P1 / Cancel Pro / Confirm	Added: Your plan, Cancel plan
+09-29-your-plan--cancelled.png	Tài khoản	SE-P1	Your plan	Cancelled	SE-P1 / Your plan / Cancelled	Added: After Cancel plan
+09-30-change-password--error.png	Tài khoản	SE-A1	Change password	Error	SE-A1 / Change password / Error	Added: Wrong old and short new password
+09-31-security--face-id-on.png	Tài khoản	SE-S1	Security	Face ID on	SE-S1 / Security / Face ID on	Added: After turning on Face ID
