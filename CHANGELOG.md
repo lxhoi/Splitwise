@@ -19,6 +19,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
+- Figma: trang “Màn hình app prototype” có 174 màn hình chụp từ app SwiftUI trên iOS Simulator, chia theo 9 flow, theo yêu cầu của Hoi. Đây là ảnh, không phải layer sửa được.
 - Tuần 4: UI cho Thêm khoản chi (13 màn) và Thanh toán (16 màn), 14 component mới, case study, 12 slide và kịch bản trình bày 15 phút. Tài liệu: `docs/tuan-4-tinh-nang-va-case-study.md`, `docs/tuan-4-case-study.md`, `docs/tuan-4-kich-ban-trinh-bay.md`. Chưa tập, chưa mock interview và chưa có mentor review.
 - Ảnh chân dung thật cho mọi người dùng mẫu, thay cho chữ viết tắt. Ảnh từ Unsplash; nguồn từng ảnh nằm trong `ios/SplitConcept/Photos/CREDITS.md`. Người mới thêm vào app vẫn hiện chữ viết tắt.
 - Quy định mới trong `CLAUDE.md`: chỉ mở app trên iOS Simulator.
