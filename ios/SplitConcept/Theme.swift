@@ -19,6 +19,8 @@ extension Color {
     /// Settle up, and the main button on a blue screen.
     static let settle = Color(hex: 0xFFD15C)
     static let danger = Color(hex: 0xB3261E)
+    /// Behind every icon and initials. The icon on it is always `brand`.
+    static let tile = Color(hex: 0xE6ECFC)
 
     static let owed = Color(hex: 0x0A6B41)
     static let owe = Color(hex: 0xC2341D)
@@ -27,18 +29,6 @@ extension Color {
 
     static func balance(_ cents: Int) -> Color { cents < 0 ? .owe : cents > 0 ? .owed : .muted }
     static func balanceOnDark(_ cents: Int) -> Color { cents < 0 ? .peach : cents > 0 ? .mint : .white }
-
-    /// A stable colour for a person or a group.
-    static func avatar(_ id: String) -> Color {
-        let tones: [UInt32] = [0x6B4FA8, 0xA63D6D, 0x2E63A8, 0x8A5A12, 0x0B6B78, 0x7A3E2A, 0x3F6B1F]
-        switch id {
-        case "you": return .ink
-        case "khoa": return Color(hex: tones[0])
-        case "mai": return Color(hex: tones[1])
-        case "linh": return Color(hex: tones[2])
-        default: return Color(hex: tones[id.unicodeScalars.reduce(0) { ($0 * 31 + Int($1.value)) % 9973 } % tones.count])
-        }
-    }
 }
 
 extension Font {
@@ -165,24 +155,22 @@ struct Category: Identifiable, Hashable {
     let name: String
     let icon: String
     let section: String
-    let tone: UInt32
-    var color: Color { Color(hex: tone) }
 
     static let all: [Category] = [
-        .init(id: "dining", name: "Dining out", icon: "fork.knife", section: "Food and drink", tone: 0xBF6B0C),
-        .init(id: "groceries", name: "Groceries", icon: "cart", section: "Food and drink", tone: 0x5B7F1C),
-        .init(id: "coffee", name: "Coffee", icon: "cup.and.saucer", section: "Food and drink", tone: 0x8A5A3C),
-        .init(id: "lodging", name: "Hotel and rent", icon: "house", section: "Home", tone: 0x0B7A63),
-        .init(id: "utilities", name: "Utilities", icon: "bolt", section: "Home", tone: 0x9A7B00),
-        .init(id: "internet", name: "Internet and phone", icon: "wifi", section: "Home", tone: 0x2E63A8),
-        .init(id: "transport", name: "Car and bike", icon: "bicycle", section: "Transport", tone: 0x0B6B78),
-        .init(id: "taxi", name: "Taxi", icon: "car", section: "Transport", tone: 0x46618A),
-        .init(id: "flight", name: "Flight", icon: "airplane", section: "Transport", tone: 0x5561B0),
-        .init(id: "fun", name: "Activities", icon: "mountain.2", section: "Entertainment", tone: 0x6B4FA8),
-        .init(id: "movies", name: "Films and music", icon: "ticket", section: "Entertainment", tone: 0xA63D6D),
-        .init(id: "gifts", name: "Gifts", icon: "gift", section: "Life", tone: 0xB23A48),
-        .init(id: "health", name: "Health", icon: "cross.case", section: "Life", tone: 0x3C7A5A),
-        .init(id: "general", name: "General", icon: "doc.plaintext", section: "Other", tone: 0x5C6B66),
+        .init(id: "dining", name: "Dining out", icon: "fork.knife", section: "Food and drink"),
+        .init(id: "groceries", name: "Groceries", icon: "basket.fill", section: "Food and drink"),
+        .init(id: "coffee", name: "Coffee", icon: "cup.and.saucer.fill", section: "Food and drink"),
+        .init(id: "lodging", name: "Hotel and rent", icon: "bed.double.fill", section: "Home"),
+        .init(id: "utilities", name: "Utilities", icon: "bolt.fill", section: "Home"),
+        .init(id: "internet", name: "Internet and phone", icon: "wifi", section: "Home"),
+        .init(id: "transport", name: "Car and bike", icon: "bicycle", section: "Transport"),
+        .init(id: "taxi", name: "Taxi", icon: "car.fill", section: "Transport"),
+        .init(id: "flight", name: "Flight", icon: "airplane", section: "Transport"),
+        .init(id: "fun", name: "Activities", icon: "mountain.2.fill", section: "Entertainment"),
+        .init(id: "movies", name: "Films and music", icon: "ticket.fill", section: "Entertainment"),
+        .init(id: "gifts", name: "Gifts", icon: "gift.fill", section: "Life"),
+        .init(id: "health", name: "Health", icon: "cross.case.fill", section: "Life"),
+        .init(id: "general", name: "General", icon: "doc.text.fill", section: "Other"),
     ]
     static func named(_ id: String) -> Category { all.first { $0.id == id } ?? all[all.count - 1] }
 

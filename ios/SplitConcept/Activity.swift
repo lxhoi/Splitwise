@@ -75,7 +75,7 @@ struct ActivityView: View {
         return Button { open(event) } label: {
             HStack(alignment: .top, spacing: 12) {
                 Avatar(id: event.actor, size: 36).overlay(alignment: .bottomTrailing) {
-                    Image(systemName: icon(event.kind)).font(.system(size: 9, weight: .bold)).foregroundStyle(.white).frame(width: 18, height: 18).background(event.kind == .deleted ? Color.owe : .ink, in: .circle).offset(x: 5, y: 4)
+                    Image(systemName: icon(event.kind)).font(.system(size: 9, weight: .bold)).foregroundStyle(.white).frame(width: 18, height: 18).background(Color.ink, in: .circle).offset(x: 5, y: 4)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     (Text(store.name(event.actor)).font(.strong) + Text(" " + event.text).font(.text)).fixedSize(horizontal: false, vertical: true)

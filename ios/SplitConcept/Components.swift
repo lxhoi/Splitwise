@@ -401,7 +401,7 @@ extension CheckRow where Lead == EmptyView {
     }
 }
 
-/// A portrait, or initials on the person's colour when there is none.
+/// A portrait, or initials when there is none.
 struct Avatar: View {
     let id: String
     var size: CGFloat = 40
@@ -415,30 +415,43 @@ struct Avatar: View {
     private var initials: some View {
         let name = store.fullName(id)
         let letters = name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined()
-        return Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(.white)
-            .frame(width: size, height: size).background(Color.avatar(id), in: .circle).accessibilityHidden(true)
+        return Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(Color.brand)
+            .frame(width: size, height: size).background(Color.tile, in: .circle).accessibilityHidden(true)
+    }
+}
+
+/// The one look for every icon tile: a filled blue symbol on pale blue.
+struct IconTile: View {
+    let icon: String
+    var size: CGFloat = 40
+    var body: some View {
+        Image(systemName: icon).font(.system(size: size * 0.42, weight: .semibold)).foregroundStyle(Color.brand)
+            .frame(width: size, height: size).background(Color.tile, in: .rect(cornerRadius: size * 0.3)).accessibilityHidden(true)
     }
 }
 
 struct GroupIcon: View {
+    /// Nil stands for expenses outside groups.
     let group: Group?
     var size: CGFloat = 44
-    var body: some View {
-        Image(systemName: group?.kind.icon ?? "person.2").font(.system(size: size * 0.4, weight: .semibold)).foregroundStyle(.white)
-            .frame(width: size, height: size).background(group.map { Color.avatar($0.id) } ?? Color.muted, in: .rect(cornerRadius: size * 0.27))
-            .accessibilityHidden(true)
-    }
+    var body: some View { IconTile(icon: group?.kind.icon ?? "person.2.fill", size: size) }
 }
 
 struct CategoryIcon: View {
     let id: String
     var size: CGFloat = 40
-    var body: some View {
-        let category = Category.named(id)
-        Image(systemName: category.icon).font(.system(size: size * 0.42, weight: .medium)).foregroundStyle(category.color)
-            .frame(width: size, height: size).background(category.color.opacity(0.13), in: .rect(cornerRadius: size * 0.3)).accessibilityHidden(true)
+    var body: some View { IconTile(icon: Category.named(id).icon, size: size) }
+}
+
+/// A short action inside a card.
+struct PillStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.font(.face(14, .semibold)).lineLimit(1).foregroundStyle(Color.brand)
+            .padding(.horizontal, 14).frame(height: 34).background(Color.tile, in: .capsule)
+            .frame(minHeight: 44).contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
+extension ButtonStyle where Self == PillStyle { static var pill: PillStyle { PillStyle() } }
 
 struct Tag: View {
     let text: String
@@ -504,14 +517,18 @@ struct BalanceLabel: View {
     let purse: Purse
     /// True when the numbers describe someone else.
     var other = false
+    /// Puts the amount on the first line, level with a title beside it.
+    var amountFirst = false
     var body: some View {
-        VStack(alignment: .trailing, spacing: 0) {
+        VStack(alignment: .trailing, spacing: amountFirst ? 2 : 0) {
             if purse.isEmpty {
                 Text("Settled up").font(.small).foregroundStyle(Color.muted)
             } else {
                 ForEach(purse.sorted { $0.key < $1.key }, id: \.key) { code, amount in
-                    Text(amount > 0 ? (other ? "gets back" : "you get back") : (other ? "owes" : "you owe")).font(.caption13).foregroundStyle(Color.muted)
-                    Text(Money.signed(amount, code)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(amount))
+                    let direction = Text(amount > 0 ? (other ? "gets back" : "you get back") : (other ? "owes" : "you owe")).font(.caption13).foregroundStyle(Color.muted)
+                    if !amountFirst { direction }
+                    Text(Money.signed(amount, code)).font(amountFirst ? .face(17, .bold) : .strong).monospacedDigit().foregroundStyle(Color.balance(amount))
+                    if amountFirst { direction }
                 }
             }
         }
@@ -668,8 +685,7 @@ struct EntryRow: View {
         let change = entry.change(for: Store.me)
         HStack(spacing: 12) {
             if entry.isPayment {
-                Image(systemName: "arrow.left.arrow.right").font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.owed)
-                    .frame(width: 40, height: 40).background(Color.owed.opacity(0.12), in: .rect(cornerRadius: 12))
+                IconTile(icon: "arrow.left.arrow.right")
             } else {
                 CategoryIcon(id: entry.category)
             }

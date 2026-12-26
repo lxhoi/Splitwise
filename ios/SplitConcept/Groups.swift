@@ -61,29 +61,26 @@ struct GroupsView: View {
         }
     }
 
+    /// Friends you share expenses with one to one. Counts everyone in the total, also people you blocked.
     private func looseCard(_ purse: Purse) -> some View {
-        Card {
-            HStack(spacing: 12) {
-                GroupIcon(group: nil)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Outside groups").font(.strong)
-                    Text("Expenses with one friend at a time").font(.small).foregroundStyle(Color.muted)
-                }
-                Spacer(minLength: 8)
-                BalanceLabel(purse: purse)
+        let friends = store.data.friends.map { friend in (friend, store.places(with: friend.id).filter { $0.group == nil }) }.filter { !$0.1.isEmpty }
+        return Card {
+            CardHead(group: nil, title: "Outside groups", detail: friends.isEmpty ? "Shared one to one" : "With \(friends.count) \(friends.count == 1 ? "friend" : "friends")") {
+                BalanceLabel(purse: purse, amountFirst: true)
             }
-            .padding(16)
-            // Everyone the total counts, also people you blocked.
-            ForEach(store.data.friends) { friend in
-                let places = store.places(with: friend.id).filter { $0.group == nil }
-                if !places.isEmpty {
-                    Rule()
-                    Button { router.push(.friend(friend.id)) } label: {
-                        HStack { Text(friend.name); Spacer(); Text(places.map { Money.signed($0.amount, $0.currency) }.joined(separator: ", ")).monospacedDigit().foregroundStyle(Color.balance(places[0].amount)) }
-                            .font(.face(15, .medium)).padding(.horizontal, 16).frame(minHeight: 44)
+            ForEach(friends, id: \.0.id) { friend, places in
+                CardRule()
+                Button { router.push(.friend(friend.id)) } label: {
+                    HStack(spacing: 10) {
+                        Avatar(id: friend.id, size: 28)
+                        Text(friend.name).lineLimit(1)
+                        Spacer(minLength: 8)
+                        Text(places.map { Money.signed($0.amount, $0.currency) }.joined(separator: ", ")).monospacedDigit().foregroundStyle(Color.balance(places[0].amount))
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.muted)
                     }
-                    .buttonStyle(.row)
+                    .font(.face(15, .medium)).padding(.horizontal, 16).frame(minHeight: 52)
                 }
+                .buttonStyle(.row)
             }
         }
     }
@@ -136,6 +133,29 @@ struct OverallCard: View {
     }
 }
 
+private struct CardRule: View { var body: some View { Color.line.opacity(0.7).frame(height: 1).padding(.horizontal, 16) } }
+
+/// Icon, name and one detail, with the balance level with the name.
+private struct CardHead<Balance: View>: View {
+    let group: Group?
+    let title: String
+    let detail: String
+    @ViewBuilder var balance: Balance
+    var body: some View {
+        HStack(spacing: 12) {
+            GroupIcon(group: group, size: 48)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.face(17, .semibold)).lineLimit(1)
+                Text(detail).font(.caption13).foregroundStyle(Color.muted).lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            balance.layoutPriority(1)
+        }
+        .padding(16)
+    }
+}
+
+/// The card opens the group. The pill goes straight to your next step in it.
 private struct GroupCard: View {
     let group: Group
     @Environment(Store.self) private var store
@@ -143,31 +163,30 @@ private struct GroupCard: View {
     var body: some View {
         let empty = store.entries(in: group.id).isEmpty
         Button { router.push(.group(group.id)) } label: {
-            HStack(spacing: 12) {
-                GroupIcon(group: group)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(group.name).font(.strong).lineLimit(1)
-                    HStack(spacing: 6) {
-                        AvatarStack(ids: group.members)
-                        Text(next).font(.small).foregroundStyle(Color.muted).lineLimit(1)
-                    }
+            VStack(alignment: .leading, spacing: 0) {
+                CardHead(group: group, title: group.name, detail: group.members.count == 1 ? "Only you" : "\(group.members.count) people") {
+                    if empty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: store.balance(in: group.id), amountFirst: true) }
                 }
-                Spacer(minLength: 8)
-                SwiftUI.Group { if empty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: store.balance(in: group.id)) } }.layoutPriority(1)
+                CardRule()
+                AvatarStack(ids: group.members, size: 28).padding(.horizontal, 16).frame(height: 52)
             }
-            .padding(16)
         }
-        .buttonStyle(.row).cardShape()
+        .buttonStyle(.row)
+        .overlay(alignment: .bottomTrailing) {
+            if let step = next(empty: empty) { Button(step.title, action: step.action).buttonStyle(.pill).padding(.trailing, 12).frame(height: 52) }
+        }
+        .cardShape()
     }
 
-    /// The payment that would settle you here, or who is in the group.
-    private var next: String {
-        let routes = store.currencies(in: group.id).flatMap { store.routes(group.id, $0) }
-        let pay = Set(routes.filter { $0.from == Store.me }.map(\.to)), get = Set(routes.filter { $0.to == Store.me }.map(\.from))
-        if pay.isEmpty && get.isEmpty { return group.members.count == 1 ? "Only you" : "\(group.members.count) people" }
-        if get.isEmpty { return pay.count == 1 ? "Pay \(store.name(pay.first ?? ""))" : "Pay \(pay.count) people" }
-        if pay.isEmpty { return get.count == 1 ? "\(store.name(get.first ?? "")) pays you" : "\(get.count) people pay you" }
-        return "\(pay.count + get.count) payments"
+    /// The payment that would settle you here, or the first expense in a new group.
+    private func next(empty: Bool) -> (title: String, action: () -> Void)? {
+        if empty { return group.members.count == 1 ? nil : ("Add expense", { router.show(.addExpense(group: group.id, friend: nil)) }) }
+        let routes = store.currencies(in: group.id).flatMap { store.routes(group.id, $0) }.filter { $0.from == Store.me || $0.to == Store.me }
+        guard let first = routes.first else { return nil }
+        if routes.count == 1 {
+            return (first.from == Store.me ? "Pay \(store.name(first.to))" : "\(store.name(first.from)) pays you", { router.show(.pay(from: first.from, to: first.to, group: group.id)) })
+        }
+        return ("\(routes.count) payments", { router.show(.settle(group: group.id, friend: nil)) })
     }
 }
 

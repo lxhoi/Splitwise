@@ -29,10 +29,10 @@ struct Group: Identifiable, Hashable, Codable {
         case trip = "Trip", home = "Home", couple = "Couple", other = "Other"
         var icon: String {
             switch self {
-            case .trip: "airplane"
-            case .home: "house"
-            case .couple: "heart"
-            case .other: "list.bullet"
+            case .trip: "suitcase.fill"
+            case .home: "house.fill"
+            case .couple: "heart.fill"
+            case .other: "square.stack.3d.up.fill"
             }
         }
     }

@@ -36,6 +36,7 @@ Dùng 4 độ đậm: Regular, Medium, SemiBold, Bold. Cỡ chữ giữ như des
 | Đường kẻ (`line`) | #CFDDD6 | #DCE1EC |
 | Đang nhấn (`pressed`) | #EFF5F2 | #EEF2FC |
 | Nút Settle up và nút chính trên màn nền xanh (`settle`) | #FFB48A | #FFD15C |
+| Ô icon và chữ viết tắt (`tile`), icon trên đó dùng `brand` | Mỗi nhóm, danh mục một màu | #E6ECFC |
 | Được nhận (`owed`) | #0B7A63 | #0A6B41 |
 | Đang nợ (`owe`) | #BF3F0C | #C2341D |
 | Được nhận trên nền xanh (`mint`) | #9FE3CB | #A6F0C6 |

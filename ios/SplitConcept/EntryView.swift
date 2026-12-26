@@ -54,9 +54,9 @@ struct EntryView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 if entry.isPayment {
-                    Image(systemName: "arrow.left.arrow.right").font(.system(size: 20, weight: .semibold)).frame(width: 48, height: 48).background(.white.opacity(0.14), in: .rect(cornerRadius: 14))
+                    IconTile(icon: "arrow.left.arrow.right", size: 48)
                 } else {
-                    CategoryIcon(id: entry.category, size: 48).background(.white, in: .rect(cornerRadius: 14))
+                    CategoryIcon(id: entry.category, size: 48)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.isPayment ? paymentTitle(entry) : entry.title).font(.heading)

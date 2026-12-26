@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Thiết kế lại thẻ nhóm ở màn Groups và đưa mọi icon về một màu, theo yêu cầu của Hoi: icon đặc xanh dương trên ô xanh nhạt cho nhóm, 14 danh mục và thanh toán; biểu đồ danh mục cũng một màu. Thẻ nhóm có thêm nút đi thẳng tới việc cần làm. Reference nằm trong `docs/tuan-3-the-nhom-va-icon.md`. Quy định về màu icon đã ghi vào `CLAUDE.md`.
 - Đổi font của prototype sang Plus Jakarta Sans và bảng màu sang xanh dương, navy và vàng, theo yêu cầu của Hoi. Bố cục và Trip line giữ nguyên. Reference, token và lý do nằm trong `docs/tuan-3-font-va-mau.md`.
 - Sửa giao diện các màn chính sau khi học từ 8 app trên 4,4 sao trên Mobbin, vẫn theo Look B, Trip line: số dư sau từng khoản chi, việc cần làm trên thẻ nhóm, bốn nút tắt ở màn nhóm, phần tiền của từng người khi thêm khoản chi, nút “Full” và “Half” khi trả tiền, màn “Payment recorded”, biểu đồ danh mục dạng thanh, Activity chia theo thời gian. Reference và lý do nằm trong `docs/tuan-3-hoc-giao-dien.md`.
 - Sửa sau khi bấm thử các flow còn lại trên iOS Simulator: báo rõ khi thêm lại người đã chặn, bỏ cách chia theo phần trăm khi xoá một thành viên trong đó, lỗi khi lưu khoản chi không còn nằm khuất dưới bàn phím, tổng nợ hiện loại tiền lớn nhất khi đổi tiền mặc định, ô tiền Yên và Đồng gợi ý số không có phần lẻ.

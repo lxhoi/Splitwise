@@ -181,7 +181,7 @@ struct ChartsView: View {
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.pressed)
-                                Capsule().fill(Category.named(key).color).frame(width: max(box.size.width * part, 6))
+                                Capsule().fill(Color.brand).frame(width: max(box.size.width * part, 6))
                             }
                         }
                         .frame(height: 8)
