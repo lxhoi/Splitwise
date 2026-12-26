@@ -153,7 +153,8 @@ extension AppData {
             Friend(id: "mai", name: "Mai Pham", email: "mai@example.com"),
             Friend(id: "linh", name: "Linh Do", email: "linh@example.com"),
             Friend(id: "an", name: "An Le", email: "an@example.com"),
-            Friend(id: "sam", name: "Sam Lee", email: "sam@example.com", joined: false),
+            Friend(id: "sam", name: "Sam Lee", email: "sam@example.com"),
+            Friend(id: "vy", name: "Vy Hoang", email: "vy@example.com", joined: false),
         ]
         var trip = Group(id: "dalat", name: "Đà Lạt trip", kind: .trip, members: ["you", "khoa", "mai", "linh"])
         trip.start = .on(11, 1); trip.end = .on(11, 3)

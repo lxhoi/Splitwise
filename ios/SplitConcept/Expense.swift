@@ -233,7 +233,7 @@ struct ExpenseEditor: View {
             let now = store.ledger(draft.group, draft.currency).totals(for: Store.me).net
             let old = draft.original.map { $0.group == draft.group && $0.currency == draft.currency ? $0.change(for: Store.me) : 0 } ?? 0
             let next = now - old + entry.change(for: Store.me)
-            VStack(alignment: .leading, spacing: 8) {
+            if draft.original == nil || now != next { VStack(alignment: .leading, spacing: 8) {
                 Text("Your balance \(draft.group == nil ? "outside groups" : "in \(store.place(draft.group))")").font(.small).foregroundStyle(.white.opacity(0.85))
                 HStack(spacing: 10) {
                     Text(Money.signed(now, draft.currency)).foregroundStyle(Color.balanceOnDark(now))
@@ -244,7 +244,7 @@ struct ExpenseEditor: View {
                 if let odd = oddCent(entry) { Text(odd).font(.caption13).foregroundStyle(.white.opacity(0.85)) }
             }
             .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.deep, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine)
+            .background(Color.deep, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine) }
         }
     }
 

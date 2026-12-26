@@ -238,7 +238,7 @@ struct PayView: View {
                     AmountLine(label: left < 0 ? "\(store.name(to)) will owe \(store.object(from))" : "Left after this", value: Money.plain(left, currency), color: left == 0 ? .owed : .ink, strong: true).padding(16)
                 }
                 if places.filter({ $0.amount != 0 }).count > 1, let cents, cents == owed {
-                    Callout(icon: "checkmark.circle", text: "One payment settles all \(places.count) places.", color: .owed)
+                    Callout(icon: "checkmark.circle", text: "One payment settles \(places.count == 2 ? "both places" : "all \(places.count) places").", color: .owed)
                 }
             }
             Card {
