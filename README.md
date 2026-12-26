@@ -22,6 +22,9 @@ Open `index.html` for the case study (Vietnamese and English) or `prototype/inde
 - `docs/tuan-2-define-look-feel.md`: week 2 information architecture, competitor audit, insights, user flows and two visual directions (in Vietnamese)
 - `docs/tuan-3-design-system.md`: week 3 document (in Vietnamese): definition of done, design system, wireframe review and the first finished feature
 - `docs/tuan-3/`: HTML wireframes, the AI draft (v1) and the corrected version (v2)
+- `docs/tuan-4-tinh-nang-va-case-study.md`: week 4, add expense and settle up designs, checklists (Vietnamese)
+- `docs/tuan-4-case-study.md`: the case study (Vietnamese)
+- `docs/tuan-4-kich-ban-trinh-bay.md`: 15 minute presentation script with Q&A (Vietnamese)
 - `docs/tuan-2-so-do.json`: data behind the week 2 IA and swimlane diagrams in Figma
 - `CLAUDE.md`: working rules for this project (in Vietnamese)
 - `CHANGELOG.md`: every change to the project, newest first (in Vietnamese)

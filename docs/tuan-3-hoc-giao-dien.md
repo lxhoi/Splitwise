@@ -47,4 +47,4 @@ Ngoài ra, nhãn lọc “Open balances” rút thành “Open” để bốn n�
 ## 4. Cần kiểm chứng
 
 - Các thay đổi dựa trên việc xem màn hình của app khác, chưa thử với người dùng. Cần kiểm chứng xem người dùng có hiểu “Balance” trên từng dòng không.
-- Component mới (nhóm ảnh thành viên, nút tròn, số tiền lớn, màn “Payment recorded”) chưa có ở trang “Tuần 3” trong Figma.
+- Số tiền lớn và màn “Payment recorded” đã có trong Figma từ tuần 4. Nhóm ảnh thành viên và nút tròn chưa có.

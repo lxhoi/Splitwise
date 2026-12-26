@@ -37,4 +37,4 @@ Neo Financial cũng có [màn Insights](https://mobbin.com/screens/c15a8a82-db46
 
 - Người dùng có tìm danh mục nhanh như trước khi không còn màu riêng không.
 - Người dùng có hiểu nút trên thẻ mở màn thanh toán, không mở nhóm không.
-- File Figma chưa có thẻ và ô icon mới.
+- File Figma đã có Group card, Icon tile và 18 icon đặc (26/12/2026).

@@ -6,6 +6,8 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Figma: chuyển nội dung tuần 2 và tuần 3 vào trang của tuần 1, mỗi tuần một section, theo yêu cầu của Hoi. Quy định đã ghi vào `CLAUDE.md`.
+- Figma: đổi design system, màn hình và tài liệu tuần 3 sang font Plus Jakarta Sans, icon một màu và bảng màu lấy từ app Splitwise gốc. Chữ trên nút cam tăng lên 19 pt Bold để đủ tương phản. `docs/tuan-3-design-system.md` cập nhật theo.
 - Tên khoản chi trong danh sách không còn bị cắt khi vẫn đủ chỗ, ví dụ “November rent”.
 - Thiết kế lại thẻ nhóm ở màn Groups và đưa mọi icon về một màu, theo yêu cầu của Hoi: icon đặc xanh dương trên ô xanh nhạt cho nhóm, 14 danh mục và thanh toán; biểu đồ danh mục cũng một màu. Thẻ nhóm có thêm nút đi thẳng tới việc cần làm. Reference nằm trong `docs/tuan-3-the-nhom-va-icon.md`. Quy định về màu icon đã ghi vào `CLAUDE.md`.
 - Đổi font của prototype sang Plus Jakarta Sans và bảng màu sang xanh dương, navy và vàng, theo yêu cầu của Hoi. Bố cục và Trip line giữ nguyên. Reference, token và lý do nằm trong `docs/tuan-3-font-va-mau.md`.
@@ -16,6 +18,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
+- Tuần 4: UI cho Thêm khoản chi (13 màn) và Thanh toán (16 màn), 14 component mới, case study, 12 slide và kịch bản trình bày 15 phút. Tài liệu: `docs/tuan-4-tinh-nang-va-case-study.md`, `docs/tuan-4-case-study.md`, `docs/tuan-4-kich-ban-trinh-bay.md`. Chưa tập, chưa mock interview và chưa có mentor review.
 - Ảnh chân dung thật cho mọi người dùng mẫu, thay cho chữ viết tắt. Ảnh từ Unsplash; nguồn từng ảnh nằm trong `ios/SplitConcept/Photos/CREDITS.md`. Người mới thêm vào app vẫn hiện chữ viết tắt.
 - Quy định mới trong `CLAUDE.md`: chỉ mở app trên iOS Simulator.
 - App SwiftUI trong `ios/` dựng lại theo Look B, Trip line, với các flow của Splitwise iOS trên Mobbin. Đăng nhập, thanh toán, kết nối ngân hàng và gói Pro là mô phỏng với dữ liệu mẫu.

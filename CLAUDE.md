@@ -35,7 +35,7 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 
 ## Design system
 
-- Nền là Ant Design System v6 của mentor, tùy biến theo Look B. Màn hình mới dùng component, variables và styles ở trang “Tuần 3” trong Figma; component phát sinh thì thêm vào đó.
+- Nền là Ant Design System v6 của mentor, tùy biến theo Look B. Màn hình mới dùng component, variables và styles ở section “Tuần 3” trong Figma; component phát sinh thì thêm vào đó.
 - Tên màn hình: Mã chức năng / Màn hình / Trạng thái, ví dụ `GR-04 / Group / Empty`.
 - Mỗi section có nhãn tiến độ. Chỉ gắn Done khi đạt đủ DoD và mentor đã review.
 - Wireframe do AI tạo: giữ bản đầu, đánh giá theo checklist, ghi lại lỗi đã sửa.
@@ -43,4 +43,6 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 ## Nơi lưu
 
 - Tài liệu từng tuần: `docs/tuan-<số>-*.md`, và cùng nội dung trong file Figma của dự án.
+- File Figma không tạo thêm được trang. Mọi tuần nằm chung một trang, mỗi tuần một section xếp từ trên xuống. (Hoi yêu cầu ngày 2026-12-26)
+- Màn hình chụp từ prototype nằm ở một trang riêng, không trộn với màn hình thiết kế.
 - Repo để công khai, nên không đưa thông tin cá nhân vào repo.
