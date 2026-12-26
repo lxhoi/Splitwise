@@ -697,7 +697,7 @@ struct EntryRow: View {
                 }
                 Text((showDate ? entry.date.day + ", " : "") + detail).font(.small).foregroundStyle(Color.muted).lineLimit(1)
             }
-            Spacer(minLength: 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .trailing, spacing: 2) {
                 Text(change == 0 && !entry.people.contains(Store.me) ? "Not you" : Money.signed(change, entry.currency))
                     .font(change == 0 ? .small : .strong).monospacedDigit().foregroundStyle(Color.balance(change)).strikethrough(entry.isDeleted)
