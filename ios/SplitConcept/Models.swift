@@ -4,6 +4,15 @@ import TripLedger
 /// Amounts per currency code. Zero amounts are left out.
 typealias Purse = [String: Int]
 
+extension Purse {
+    /// Largest balance first, compared at the sample rates.
+    var bySize: [(key: String, value: Int)] {
+        sorted { (Money.convert(abs($0.value), from: $0.key, to: "USD"), $1.key) > (Money.convert(abs($1.value), from: $1.key, to: "USD"), $0.key) }
+    }
+    /// The currency to show large: yours, or the one with the most in it.
+    func main(home: String) -> String { keys.contains(home) ? home : bySize.first?.key ?? home }
+}
+
 struct Friend: Identifiable, Hashable, Codable {
     var id: String
     var name: String

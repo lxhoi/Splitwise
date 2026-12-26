@@ -221,7 +221,7 @@ struct FriendSettingsView: View {
     private func block(_ friend: Friend, _ shared: [Group]) {
         let hidden = shared.isEmpty ? "" : " These groups will be hidden: \(shared.map(\.name).joined(separator: ", "))."
         let debt = open.map { " The balance does not go away: \($0)." } ?? ""
-        router.dialog = Dialog(title: "Block \(friend.first)?", message: "They can’t add expenses with you or send reminders.\(hidden)\(debt) Unblock any time in Account, Privacy.", confirm: "Block", destructive: true) {
+        router.dialog = Dialog(title: "Block \(friend.first)?", message: "They can’t add expenses with you or send reminders.\(hidden)\(debt) Unblock any time in Account, Blocked people.", confirm: "Block", destructive: true) {
             store.change(friend: id) { $0.blocked = true }
             router.popToRoot()
             router.say("\(friend.first) blocked", icon: "hand.raised") { store.change(friend: id) { $0.blocked = false } }
@@ -246,6 +246,7 @@ struct AddFriendView: View {
     private var nameError: String? { name.trimmingCharacters(in: .whitespaces).isEmpty ? "Enter their name." : nil }
     private var emailError: String? {
         if email == store.data.profile.email { return "This is your own email." }
+        if store.blocked.contains(where: { $0.email.lowercased() == email.lowercased() }) { return "You blocked this person. Unblock them in Account, Blocked people." }
         if store.friends.contains(where: { $0.email.lowercased() == email.lowercased() }) { return "You already have a friend with this email." }
         return Check.contact(email) ? nil : "Enter an email like name@example.com, or a phone number."
     }
@@ -357,6 +358,8 @@ struct ScanView: View {
                 Button("Try with a sample code") {
                     if store.friends.contains(where: { $0.email == "nora@example.com" }) {
                         router.dialog = Dialog(title: "Nora is already your friend", message: "You can add an expense with them now.", confirm: "OK", cancel: nil)
+                    } else if store.blocked.contains(where: { $0.email == "nora@example.com" }) {
+                        router.dialog = Dialog(title: "You blocked Nora", message: "Unblock them in Account, Blocked people, to add them again.", confirm: "OK", cancel: nil)
                     } else {
                         router.dialog = Dialog(title: "Add Nora Vu?", message: "You will be able to split expenses with each other.", confirm: "Add friend", cancel: "Not now") {
                             let friend = store.addFriend(name: "Nora Vu", email: "nora@example.com", joined: true)

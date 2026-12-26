@@ -232,6 +232,8 @@ import TripLedger
     func removeMember(_ id: String, from group: String) {
         guard let index = data.groups.firstIndex(where: { $0.id == group }) else { return }
         data.groups[index].members.removeAll { $0 == id }
+        // A percentage split no longer adds up to 100% without them.
+        if let part = data.groups[index].defaultSplit?.values.removeValue(forKey: id), part > 0, data.groups[index].defaultSplit?.mode == .percent { data.groups[index].defaultSplit = nil }
         log(.left, "removed \(name(id)) from “\(data.groups[index].name)”", group: group)
     }
 

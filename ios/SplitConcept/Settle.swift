@@ -211,7 +211,7 @@ struct PayView: View {
                 Button("Switch direction") { swap(&from, &to) }.buttonStyle(.textLink)
                 HStack(spacing: 6) {
                     Text(Currency.named(currency).symbol).font(.brico(32, .bold)).foregroundStyle(Color.muted)
-                    TextField("", text: $amount, prompt: amount.isEmpty ? Text("0.00").foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()
+                    TextField("", text: $amount, prompt: amount.isEmpty ? Text(Currency.named(currency).zero).foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.brico(44, .bold)).amountKeyboard()
                         .fixedSize(horizontal: true, vertical: false).frame(minWidth: 44).accessibilityLabel("Amount")
                 }
                 if tried && cents == nil { ErrorLine("Enter a number above zero, like 48.50.") }
@@ -256,7 +256,7 @@ struct PayView: View {
         tried = true
         guard let cents else { return }
         if let same = store.duplicate(from: from, to: to, amount: cents, currency: currency) {
-            router.dialog = Dialog(title: "Record it again?", message: "\(store.name(same.addedBy)) already recorded \(Money.plain(cents, currency)) from \(store.name(from)) to \(store.object(to)) on \(same.date.day).",
+            router.dialog = Dialog(title: "Record it again?", message: "\(store.name(same.addedBy)) already recorded \(Money.plain(cents, currency)) from \(store.object(from)) to \(store.object(to)) on \(same.date.day).",
                                    confirm: "Record another payment", cancel: "Don’t record") { save(cents) }
         } else {
             save(cents)

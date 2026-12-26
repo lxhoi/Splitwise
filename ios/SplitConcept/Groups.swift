@@ -73,7 +73,8 @@ struct GroupsView: View {
                 BalanceLabel(purse: purse)
             }
             .padding(16)
-            ForEach(store.friends) { friend in
+            // Everyone the total counts, also people you blocked.
+            ForEach(store.data.friends) { friend in
                 let places = store.places(with: friend.id).filter { $0.group == nil }
                 if !places.isEmpty {
                     Rule()
@@ -98,7 +99,7 @@ struct OverallCard: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "Overall, you get back" : purse.values.allSatisfy { $0 < 0 } ? "Overall, you owe" : "Overall").font(.text).foregroundStyle(.white.opacity(0.85))
                 if purse.isEmpty { Text("Settled up").font(.brico(34, .bold)) }
-                let main = purse.keys.contains(store.home) ? store.home : purse.keys.sorted().first ?? store.home
+                let main = purse.main(home: store.home)
                 if let amount = purse[main] { Text(Money.signed(amount, main)).font(.brico(48, .bold)).monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(Color.balanceOnDark(amount)) }
                 ForEach(purse.filter { $0.key != main }.sorted { $0.key < $1.key }, id: \.key) { code, amount in
                     Text(Money.signed(amount, code)).font(.brico(22, .bold)).monospacedDigit().foregroundStyle(Color.balanceOnDark(amount))
@@ -342,7 +343,8 @@ struct GroupInfoView: View {
             items.append(.init(title: "Remove from group", icon: "person.badge.minus", destructive: true) {
                 if balance.isEmpty {
                     router.dialog = Dialog(title: "Remove \(store.name(person))?", message: "They stay in past expenses and lose access to \(group.name).", confirm: "Remove", destructive: true) {
-                        store.removeMember(person, from: id); router.say("\(store.name(person)) removed") { store.addMembers([person], to: id) }
+                        let before = store.data
+                        store.removeMember(person, from: id); router.say("\(store.name(person)) removed") { store.data = before }
                     }
                 } else {
                     router.dialog = Dialog(title: "\(store.name(person)) isn’t settled up", message: "\(balance.map { Money.signed($0.value, $0.key) }.joined(separator: ", ")) is still open in this group. Settle it before removing them.", confirm: "Settle up", cancel: "Close") { router.show(.settle(group: id, friend: nil)) }

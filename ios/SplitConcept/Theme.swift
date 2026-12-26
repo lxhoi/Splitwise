@@ -76,6 +76,11 @@ extension EnvironmentValues {
     }
 }
 
+extension Currency {
+    /// What an empty amount field shows. Yen and dong have no decimals.
+    var zero: String { digits == 0 ? "0" : "0.00" }
+}
+
 /// How much of the screen is dark, so the system status bar stays readable on it.
 enum DarkArea: Equatable { case none, top, full }
 
@@ -106,6 +111,14 @@ extension View {
 
     func cardShape(_ radius: CGFloat = 16) -> some View {
         background(Color.card, in: .rect(cornerRadius: radius)).clipShape(.rect(cornerRadius: radius))
+    }
+}
+
+enum Keyboard {
+    @MainActor static func hide() {
+        #if os(iOS)
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        #endif
     }
 }
 

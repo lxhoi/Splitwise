@@ -168,7 +168,7 @@ struct ExpenseEditor: View {
                         .padding(.horizontal, 12).frame(height: 56).background(Color.pressed, in: .rect(cornerRadius: 12))
                     }
                     .buttonStyle(.plain).accessibilityLabel("Currency, \(draft.currency)")
-                    TextField("", text: $draft.amount, prompt: Text("0.00").foregroundStyle(Color.muted.opacity(0.6)))
+                    TextField("", text: $draft.amount, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.muted.opacity(0.6)))
                         .textFieldStyle(.plain).font(.brico(48, .bold)).amountKeyboard().focused($amountFocused).accessibilityLabel("Amount")
                 }
                 if tried && draft.cents == nil { ErrorLine(draft.problem(store) ?? "") }
@@ -256,7 +256,11 @@ struct ExpenseEditor: View {
 
     private func save() {
         tried = true
-        guard let entry = draft.entry(store) else { return }
+        guard let entry = draft.entry(store) else {
+            // The message may sit under the keyboard.
+            if draft.cents != nil { Keyboard.hide() }
+            return
+        }
         if let original = draft.original {
             let changed = store.update(entry)
             router.close()

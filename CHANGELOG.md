@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Sửa sau khi bấm thử các flow còn lại trên iOS Simulator: báo rõ khi thêm lại người đã chặn, bỏ cách chia theo phần trăm khi xoá một thành viên trong đó, lỗi khi lưu khoản chi không còn nằm khuất dưới bàn phím, tổng nợ hiện loại tiền lớn nhất khi đổi tiền mặc định, ô tiền Yên và Đồng gợi ý số không có phần lẻ.
 - Sửa sau khi bấm thử 3 flow chính trên iOS Simulator (iPhone 17, iOS 26.5): VoiceOver chỉ đọc màn đang mở, nút hiện mật khẩu có nhãn đúng, số tiền ở màn thanh toán nằm giữa, chữ “Logging in…” không đè lên nút, các hàng chưa đọc trong Activity liền nhau.
 - Sửa lỗi build và lỗi giao diện sau khi xem 36 màn hình: thanh trạng thái đọc được trên cả nền sáng và nền tối, tiêu đề mục không còn nằm đè lên khối xanh ở màn bạn bè, bỏ thẻ trống ở màn nhắc nợ, bỏ dấu trừ trước $0.00 ở màn tổng kết, danh sách cuộn hết tới cạnh dưới.
 

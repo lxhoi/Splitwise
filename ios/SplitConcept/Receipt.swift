@@ -95,7 +95,7 @@ struct ReceiptFlow: View {
                 ForEach($items) { $item in
                     HStack(spacing: 8) {
                         TextField("", text: $item.name, prompt: Text("Item name").foregroundStyle(Color.muted)).textFieldStyle(.plain)
-                        TextField("", text: $item.price, prompt: Text("0.00").foregroundStyle(Color.muted)).textFieldStyle(.plain).multilineTextAlignment(.trailing)
+                        TextField("", text: $item.price, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.muted)).textFieldStyle(.plain).multilineTextAlignment(.trailing)
                             .monospacedDigit().amountKeyboard().padding(.horizontal, 10).frame(width: 92, height: 44).background(Color.pressed, in: .rect(cornerRadius: 10))
                             .accessibilityLabel("Price of \(item.name)")
                         IconButton("trash", "Delete \(item.name)") { items.removeAll { $0.id == item.id } }.foregroundStyle(Color.muted)
@@ -162,7 +162,7 @@ struct ReceiptFlow: View {
                         .buttonStyle(.plain)
                         Spacer()
                         Text(line.name == "Discount" ? "−" : "+").foregroundStyle(Color.muted)
-                        TextField("", text: $line.amount, prompt: Text("0.00").foregroundStyle(Color.muted)).textFieldStyle(.plain).multilineTextAlignment(.trailing)
+                        TextField("", text: $line.amount, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.muted)).textFieldStyle(.plain).multilineTextAlignment(.trailing)
                             .monospacedDigit().amountKeyboard().padding(.horizontal, 10).frame(width: 92, height: 44).background(Color.pressed, in: .rect(cornerRadius: 10))
                             .accessibilityLabel("\(line.name) amount")
                         IconButton("trash", "Delete \(line.name)") { extras.removeAll { $0.id == line.id } }.foregroundStyle(Color.muted)

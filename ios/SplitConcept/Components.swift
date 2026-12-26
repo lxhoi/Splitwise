@@ -566,7 +566,7 @@ struct BalanceHeader<Below: View>: View {
                 if purse.isEmpty {
                     Text(empty).font(.brico(40, .bold)).foregroundStyle(.white)
                 } else {
-                    let sorted = purse.sorted { abs($0.value) * Currency.named($1.key).unit > abs($1.value) * Currency.named($0.key).unit }
+                    let sorted = purse.bySize
                     ForEach(Array(sorted.enumerated()), id: \.element.key) { index, item in
                         Text(Money.signed(item.value, item.key)).font(index == 0 ? .display : .brico(28, .bold))
                             .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).foregroundStyle(Color.balanceOnDark(item.value))
