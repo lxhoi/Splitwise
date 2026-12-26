@@ -1,14 +1,19 @@
 import SwiftUI
 
-@main
-struct SplitConceptApp: App {
-    @State private var store = TripStore()
+@main struct SplitConceptApp: App {
+    @State private var store = Store()
+
+    init() { Fonts.register() }
 
     var body: some Scene {
         WindowGroup {
-            NavigationStack { TripView() }
-                .environment(store)
-                .tint(.brand)
+            GeometryReader { box in
+                // The keyboard also counts as bottom inset; only the home indicator matters here.
+                RootView(store: store)
+                    .environment(\.phone, PhoneInsets(top: box.safeAreaInsets.top, bottom: min(box.safeAreaInsets.bottom, 34)))
+                    .ignoresSafeArea(.container)
+            }
+            .preferredColorScheme(.light)
         }
     }
 }

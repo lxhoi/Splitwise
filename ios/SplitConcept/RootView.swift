@@ -1,0 +1,268 @@
+import SwiftUI
+import TripLedger
+
+struct RootView: View {
+    let store: Store
+    @State private var router: Router
+
+    init(store: Store, router: Router = Router()) {
+        self.store = store
+        _router = State(initialValue: router)
+    }
+
+    var body: some View {
+        ZStack {
+            Color.ground.ignoresSafeArea()
+            if !store.data.signedIn {
+                WelcomeView().transition(.opacity)
+            } else if store.locked {
+                LockView().transition(.opacity)
+            } else {
+                tabs
+            }
+            covers
+            overlays
+        }
+        .font(.text)
+        .foregroundStyle(Color.ink)
+        .tint(.owed)
+        .environment(store)
+        .environment(router)
+        .animation(.easeOut(duration: 0.25), value: store.data.signedIn)
+        .animation(.easeOut(duration: 0.25), value: store.locked)
+    }
+
+    private var tabs: some View {
+        ZStack {
+            VStack(spacing: 0) {
+                if store.data.offline { OfflineBar() }
+                ZStack {
+                    ForEach(Tab.allCases) { tab in
+                        root(tab).opacity(router.tab == tab ? 1 : 0).allowsHitTesting(router.tab == tab).accessibilityHidden(router.tab != tab)
+                    }
+                }
+                TabBar()
+            }
+            .accessibilityHidden(!router.stack(router.tab).isEmpty)
+            ForEach(router.stack(router.tab)) { page in
+                destination(page.route)
+                    .background(Color.ground)
+                    .accessibilityHidden(page.id != router.stack(router.tab).last?.id)
+                    .transition(.move(edge: .trailing))
+            }
+        }
+        .accessibilityHidden(!router.covers.isEmpty)
+    }
+
+    @ViewBuilder private func root(_ tab: Tab) -> some View {
+        switch tab {
+        case .groups: GroupsView()
+        case .friends: FriendsView()
+        case .activity: ActivityView()
+        case .account: AccountView()
+        }
+    }
+
+    @ViewBuilder private func destination(_ route: Route) -> some View {
+        switch route {
+        case let .group(id): GroupView(id: id)
+        case let .groupInfo(id): GroupInfoView(id: id)
+        case let .summary(id): SummaryView(id: id)
+        case let .friend(id): FriendView(id: id)
+        case let .friendSettings(id): FriendSettingsView(id: id)
+        case let .entry(id): EntryView(id: id)
+        case .profile: ProfileView()
+        case .notifications: NotificationsView()
+        case .security: SecurityView()
+        case .connected: ConnectedView()
+        case .blocklist: BlocklistView()
+        case .plan: PlanView()
+        case .deactivate: DeactivateView()
+        case .changePassword: ChangePasswordView()
+        case .about: AboutView()
+        }
+    }
+
+    private var covers: some View {
+        ZStack(alignment: .bottom) {
+            if !router.covers.isEmpty { Color.black.opacity(0.4).ignoresSafeArea().transition(.opacity) }
+            ForEach(router.covers) { cover in
+                SheetHost { sheet(cover.sheet) }.transition(.move(edge: .bottom))
+            }
+        }
+    }
+
+    @ViewBuilder private func sheet(_ sheet: Sheet) -> some View {
+        switch sheet {
+        case let .addExpense(group, friend): ExpenseEditor(draft: Draft(store: store, group: group, friend: friend))
+        case let .editExpense(id): if let entry = store.entry(id) { ExpenseEditor(draft: Draft(entry: entry, store: store)) }
+        case let .settle(group, friend): SettleView(group: group, friend: friend)
+        case let .pay(from, to, group): PayView(from: from, to: to, group: group, store: store)
+        case let .editPayment(id): if let entry = store.entry(id) { EditPaymentView(entry: entry) }
+        case .createGroup: GroupEditor(group: nil)
+        case let .editGroup(id): GroupEditor(group: store.group(id))
+        case let .addMembers(id): AddMembersView(id: id)
+        case let .invite(id): InviteView(id: id)
+        case let .whiteboard(id): WhiteboardView(id: id, text: store.group(id)?.whiteboard ?? "")
+        case let .defaultSplit(id): if let group = store.group(id) { DefaultSplitView(group: group) }
+        case let .export(id): ExportView(id: id)
+        case let .balances(id): BalancesView(id: id)
+        case let .charts(id): ChartsView(scope: id)
+        case .addFriend: AddFriendView()
+        case .scan: ScanView()
+        case let .remind(id): RemindView(id: id, store: store)
+        case .search: SearchView()
+        case let .pro(reason): ProView(reason: reason)
+        case .bank: BankView()
+        case let .purchase(id): PurchaseView(id: id)
+        case .explain: ExplainView()
+        case .feedback: FeedbackView()
+        }
+    }
+
+    private var overlays: some View {
+        ZStack {
+            if let toast = router.toast { ToastView(toast: toast).transition(.move(edge: .bottom).combined(with: .opacity)) }
+            if let menu = router.menu { MenuView(menu: menu).transition(.opacity) }
+            if let dialog = router.dialog { DialogView(dialog: dialog).transition(.opacity) }
+        }
+        .animation(.easeOut(duration: 0.18), value: router.menu != nil)
+        .animation(.easeOut(duration: 0.18), value: router.dialog != nil)
+    }
+}
+
+private struct SheetHost<Content: View>: View {
+    @ViewBuilder var content: Content
+    @Environment(\.phone) private var phone
+    var body: some View {
+        content
+            .background(Color.ground)
+            .clipShape(.rect(topLeadingRadius: 24, topTrailingRadius: 24))
+            .padding(.top, phone.top + 8)
+    }
+}
+
+struct OfflineBar: View {
+    @Environment(\.phone) private var phone
+    var body: some View {
+        Label("Offline. Changes wait on this phone.", systemImage: "wifi.slash").font(.brico(13, .semibold)).foregroundStyle(.white)
+            .frame(maxWidth: .infinity).padding(.top, phone.top + 4).padding(.bottom, 8).background(Color.ink)
+            .padding(.bottom, -phone.top).zIndex(1)
+    }
+}
+
+struct TabBar: View {
+    @Environment(\.phone) private var phone
+    @Environment(Router.self) private var router
+    @Environment(Store.self) private var store
+    var body: some View {
+        HStack(alignment: .top, spacing: 0) {
+            item(.groups); item(.friends)
+            Button { router.show(.addExpense(group: nil, friend: nil)) } label: {
+                Image(systemName: "plus").font(.system(size: 21, weight: .bold)).foregroundStyle(.white)
+                    .frame(width: 52, height: 48).background(Color.deep, in: .rect(cornerRadius: 14))
+                    .frame(maxWidth: .infinity).contentShape(.rect)
+            }
+            .buttonStyle(.plain).accessibilityLabel("Add expense")
+            item(.activity); item(.account)
+        }
+        .padding(.top, 8).padding(.horizontal, 8).padding(.bottom, max(phone.bottom - 6, 8))
+        .background(Color.card).overlay(alignment: .top) { Color.line.frame(height: 1) }
+    }
+
+    private func item(_ tab: Tab) -> some View {
+        let on = router.tab == tab
+        return Button { router.select(tab) } label: {
+            VStack(spacing: 3) {
+                Image(systemName: tab.icon).font(.system(size: 20, weight: on ? .bold : .regular)).frame(height: 26)
+                    .overlay(alignment: .topTrailing) {
+                        if tab == .activity && store.unread > 0 { Circle().fill(Color.owe).frame(width: 9, height: 9).offset(x: 4) }
+                    }
+                Text(tab.rawValue).font(.brico(12, on ? .bold : .medium))
+            }
+            .foregroundStyle(on ? Color.owed : .muted).frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect)
+        }
+        .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
+        .accessibilityValue(tab == .activity && store.unread > 0 ? "\(store.unread) new" : "")
+    }
+}
+
+private struct ToastView: View {
+    let toast: Toast
+    @Environment(\.phone) private var phone
+    @Environment(Router.self) private var router
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: toast.icon).font(.system(size: 14, weight: .bold))
+            Text(toast.text).font(.brico(15, .medium)).lineLimit(2)
+            if let undo = toast.undo {
+                Spacer(minLength: 4)
+                Button("Undo") { undo(); router.hideToast() }.buttonStyle(.link(.mint))
+            }
+        }
+        .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 48)
+        .background(Color.ink, in: .rect(cornerRadius: 14))
+        .padding(.horizontal, 20).padding(.bottom, phone.bottom + 76)
+        .frame(maxHeight: .infinity, alignment: .bottom)
+        .id(toast.id)
+    }
+}
+
+private struct DialogView: View {
+    let dialog: Dialog
+    @Environment(Router.self) private var router
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.45).ignoresSafeArea()
+            VStack(spacing: 16) {
+                VStack(spacing: 8) {
+                    Text(dialog.title).font(.heading)
+                    Text(dialog.message).font(.text).foregroundStyle(Color.muted)
+                }
+                .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                VStack(spacing: 10) {
+                    Button(dialog.confirm) { router.dialog = nil; dialog.action() }.buttonStyle(BigButton(look: dialog.destructive ? .danger : .main))
+                    if let cancel = dialog.cancel { Button(cancel) { router.dialog = nil }.buttonStyle(.quiet) }
+                }
+            }
+            .padding(20).background(Color.card, in: .rect(cornerRadius: 20)).padding(.horizontal, 32)
+        }
+        .accessibilityAddTraits(.isModal)
+    }
+}
+
+private struct MenuView: View {
+    let menu: ActionMenu
+    @Environment(\.phone) private var phone
+    @Environment(Router.self) private var router
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            Color.black.opacity(0.45).ignoresSafeArea().onTapGesture { router.menu = nil }
+            VStack(spacing: 12) {
+                Text(menu.title).font(.strong).frame(maxWidth: .infinity, alignment: .leading)
+                ScrollView {
+                    Card {
+                        ForEach(menu.items) { item in
+                            Button { router.menu = nil; item.action() } label: {
+                                HStack(spacing: 12) {
+                                    if let icon = item.icon { Image(systemName: icon).frame(width: 26) }
+                                    Text(item.title).font(.brico(16, .medium))
+                                    Spacer()
+                                    if item.checked { Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(Color.owed) }
+                                }
+                                .foregroundStyle(item.destructive ? Color.danger : .ink).padding(.horizontal, 16).frame(minHeight: 52)
+                            }
+                            .buttonStyle(.row).accessibilityAddTraits(item.checked ? .isSelected : [])
+                        }
+                    }
+                }
+                .scrollIndicators(.never)
+                .frame(height: min(CGFloat(menu.items.count) * 52, 416))
+                Button("Cancel") { router.menu = nil }.buttonStyle(.quiet)
+            }
+            .padding(20).padding(.bottom, phone.bottom)
+            .background(Color.ground, in: .rect(topLeadingRadius: 24, topTrailingRadius: 24))
+        }
+        .accessibilityAddTraits(.isModal)
+    }
+}

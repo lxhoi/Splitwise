@@ -20,14 +20,10 @@ struct PhoneFrame<Content: View>: View {
             DragArea()
             hardware.allowsHitTesting(false).accessibilityHidden(true)
             content
-                .font(.system(size: 17))
-                .buttonStyle(PhoneTextButton())
-                .textFieldStyle(.plain)
-                .scrollIndicators(.never)
-                .backgroundStyle(Color.page)
-                .tint(.brand)
                 .frame(width: Phone.screen.width, height: Phone.screen.height)
-                .background(Color.page)
+                .environment(\.phone, PhoneInsets(top: Phone.top, bottom: Phone.bottom))
+                .environment(\.colorScheme, .light)
+                .background(Color.ground)
                 .overlay { system.allowsHitTesting(false).accessibilityHidden(true) }
                 .clipShape(.rect(cornerRadius: Phone.radius, style: .continuous))
         }
@@ -109,9 +105,10 @@ final class PhoneWindow: NSWindow {
 
 @MainActor final class AppDelegate: NSObject, NSApplicationDelegate {
     private var window: PhoneWindow?
-    private let store = TripStore()
+    private let store = Store()
 
     func applicationDidFinishLaunching(_ note: Notification) {
+        Fonts.register()
         let window = PhoneWindow(contentRect: CGRect(origin: .zero, size: Phone.window), styleMask: [.borderless, .miniaturizable],
                                  backing: .buffered, defer: false)
         window.title = "Split Concept"
@@ -119,7 +116,7 @@ final class PhoneWindow: NSWindow {
         window.backgroundColor = .clear
         window.hasShadow = true
         window.isReleasedWhenClosed = false
-        let host = NSHostingView(rootView: PhoneFrame { TripView().environment(store) })
+        let host = NSHostingView(rootView: PhoneFrame { RootView(store: store) })
         host.sizingOptions = []
         window.contentView = host
         window.setContentSize(Phone.window)
@@ -147,6 +144,12 @@ final class PhoneWindow: NSWindow {
         app.setActivationPolicy(.regular)
         app.delegate = delegate
         app.mainMenu = menu()
+        // `--snapshots <folder>` saves a picture of each screen instead of opening the phone.
+        let arguments = CommandLine.arguments
+        if let flag = arguments.firstIndex(of: "--snapshots"), arguments.count > flag + 1 {
+            app.delegate = nil
+            Task { await Snapshots.save(to: URL(filePath: arguments[flag + 1])); app.terminate(nil) }
+        }
         app.run()
     }
 
