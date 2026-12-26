@@ -20,10 +20,10 @@ extension Color {
     static let settle = Color(hex: 0xFFD15C)
     static let danger = Color(hex: 0xB3261E)
 
-    static let owed = Color(hex: 0x0B7A4B)
+    static let owed = Color(hex: 0x0A6B41)
     static let owe = Color(hex: 0xC2341D)
     static let mint = Color(hex: 0xA6F0C6)
-    static let peach = Color(hex: 0xFFD0C2)
+    static let peach = Color(hex: 0xFFDDD2)
 
     static func balance(_ cents: Int) -> Color { cents < 0 ? .owe : cents > 0 ? .owed : .muted }
     static func balanceOnDark(_ cents: Int) -> Color { cents < 0 ? .peach : cents > 0 ? .mint : .white }

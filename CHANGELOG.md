@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Đổi font của prototype sang Plus Jakarta Sans và bảng màu sang xanh dương, navy và vàng, theo yêu cầu của Hoi. Bố cục và Trip line giữ nguyên. Reference, token và lý do nằm trong `docs/tuan-3-font-va-mau.md`.
 - Sửa giao diện các màn chính sau khi học từ 8 app trên 4,4 sao trên Mobbin, vẫn theo Look B, Trip line: số dư sau từng khoản chi, việc cần làm trên thẻ nhóm, bốn nút tắt ở màn nhóm, phần tiền của từng người khi thêm khoản chi, nút “Full” và “Half” khi trả tiền, màn “Payment recorded”, biểu đồ danh mục dạng thanh, Activity chia theo thời gian. Reference và lý do nằm trong `docs/tuan-3-hoc-giao-dien.md`.
 - Sửa sau khi bấm thử các flow còn lại trên iOS Simulator: báo rõ khi thêm lại người đã chặn, bỏ cách chia theo phần trăm khi xoá một thành viên trong đó, lỗi khi lưu khoản chi không còn nằm khuất dưới bàn phím, tổng nợ hiện loại tiền lớn nhất khi đổi tiền mặc định, ô tiền Yên và Đồng gợi ý số không có phần lẻ.
 - Sửa sau khi bấm thử 3 flow chính trên iOS Simulator (iPhone 17, iOS 26.5): VoiceOver chỉ đọc màn đang mở, nút hiện mật khẩu có nhãn đúng, số tiền ở màn thanh toán nằm giữa, chữ “Logging in…” không đè lên nút, các hàng chưa đọc trong Activity liền nhau.
@@ -13,6 +14,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
+- Ảnh chân dung thật cho mọi người dùng mẫu, thay cho chữ viết tắt. Ảnh từ Unsplash; nguồn từng ảnh nằm trong `ios/SplitConcept/Photos/CREDITS.md`. Người mới thêm vào app vẫn hiện chữ viết tắt.
 - Quy định mới trong `CLAUDE.md`: chỉ mở app trên iOS Simulator.
 - App SwiftUI trong `ios/` dựng lại theo Look B, Trip line, với các flow của Splitwise iOS trên Mobbin. Đăng nhập, thanh toán, kết nối ngân hàng và gói Pro là mô phỏng với dữ liệu mẫu.
 - Tài liệu `docs/tuan-3-prototype-flow.md` đối chiếu 62 flow trên Mobbin với chỗ mở trong prototype. 3 flow trong số 65 chưa tìm được tên.

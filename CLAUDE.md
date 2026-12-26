@@ -29,7 +29,8 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 
 ## Hướng thị giác đã chốt
 
-- Look B, Trip line (chốt ngày 2026-12-25): khối xanh đậm có số dư lớn và biểu đồ bậc thang, thẻ khoản chi theo ngày, font Bricolage Grotesque.
+- Look B, Trip line (chốt ngày 2026-12-25): khối đậm có số dư lớn và biểu đồ bậc thang, thẻ khoản chi theo ngày.
+- Font và màu (đổi theo yêu cầu của Hoi ngày 2026-12-26): Plus Jakarta Sans; khối xanh dương #2146D0, chữ và nút chính navy #121A33, nút Settle up vàng #FFD15C; xanh lá và đỏ chỉ dùng cho tiền. Token trong `docs/tuan-3-font-va-mau.md`.
 
 ## Design system
 

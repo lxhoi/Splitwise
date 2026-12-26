@@ -1,3 +1,4 @@
+import ImageIO
 import SwiftUI
 import TripLedger
 
@@ -384,14 +385,37 @@ extension CheckRow where Lead == EmptyView {
     }
 }
 
+/// Portraits of the sample people. Sources and licence are in Photos/CREDITS.md.
+@MainActor enum Portrait {
+    private static var loaded: [String: Image?] = [:]
+
+    /// Only the sample addresses have a portrait. Anyone added later shows their initials.
+    static func image(for email: String) -> Image? {
+        guard email.hasSuffix("@example.com"), let key = email.split(separator: "@").first.map(String.init) else { return nil }
+        if let known = loaded[key] { return known }
+        let picture = Bundle.main.url(forResource: "portrait-" + key, withExtension: "jpg")
+            .flatMap { CGImageSourceCreateWithURL($0 as CFURL, nil) }.flatMap { CGImageSourceCreateImageAtIndex($0, 0, nil) }
+            .map { Image(decorative: $0, scale: 1) }
+        loaded[key] = .some(picture)
+        return picture
+    }
+}
+
+/// A portrait, or initials on the person's colour when there is none.
 struct Avatar: View {
     let id: String
     var size: CGFloat = 40
     @Environment(Store.self) private var store
     var body: some View {
+        if let portrait = Portrait.image(for: id == Store.me ? store.data.profile.email : store.friend(id)?.email ?? "") {
+            portrait.resizable().interpolation(.high).scaledToFill().frame(width: size, height: size).clipShape(.circle).accessibilityHidden(true)
+        } else { initials }
+    }
+
+    private var initials: some View {
         let name = store.fullName(id)
         let letters = name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined()
-        Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(.white)
+        return Text(letters).font(.face(size * 0.38, .semibold)).foregroundStyle(.white)
             .frame(width: size, height: size).background(Color.avatar(id), in: .circle).accessibilityHidden(true)
     }
 }

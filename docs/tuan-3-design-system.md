@@ -1,5 +1,7 @@
 # Tuần 3 – Dự án Splitwise Redesign (iOS)
 
+> Font và màu trong tài liệu này là bản cũ. Từ 26/12/2026, prototype dùng font và màu trong `docs/tuan-3-font-va-mau.md`.
+
 ## Design: Design System và thiết kế tính năng
 
 ## A. Brief tuần 3
