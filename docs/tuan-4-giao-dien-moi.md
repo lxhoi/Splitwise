@@ -50,7 +50,7 @@ Tương phản đã tính (WCAG 2.2): chữ than trên `field` 4,98:1, trên `mi
 34 hình vẽ bằng code trong `design/illustrations/draw.js`. Chạy `node design/illustrations/draw.js` để xuất lại vào app.
 
 - 5 hình cho nhóm: vali, nhà, kem hai viên, bánh pizza, đồng xu.
-- 13 hình cho màn trống và khoảnh khắc: bốn người một chiếc bánh, đưa tiền, cụng ly, chuông, ổ khoá…
+- 14 hình cho màn trống và khoảnh khắc: bốn người một chiếc bánh, đưa tiền, cụng ly, chuông, ổ khoá…
 - 15 hình nhỏ cho 14 danh mục và thanh toán; dùng cả trong danh sách, biểu đồ và Trip line.
 - Quy tắc vẽ: viền than dày đều, bóng khối đổ 30°, năm màu cố định, khuôn mặt đơn giản. Vì cả bộ dùng chung bảng màu, quy định “không để mỗi icon một màu” vẫn được giữ.
 
