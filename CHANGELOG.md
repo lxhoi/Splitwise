@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Trang case study Splitwise trên bryan-le theo giao diện mới: ảnh bìa, 3 clip, ảnh màn hình, phần giao diện và design system, sơ đồ ai trả ai.
 - Settle up: vẽ lại sơ đồ ai trả ai theo yêu cầu của Hoi, học từ Venmo và Origin. Người trả bên trái, người nhận bên phải, mỗi khoản trả là một dải dày theo số tiền. Chi tiết ở mục 6 của `docs/tuan-4-giao-dien-moi.md`.
 - Figma và case study theo giao diện mới “Cắt ra, khép lại”, theo yêu cầu của Hoi. Design system có 41 component, 77 variables, 13 text style, 35 hình minh hoạ và 23 icon nét; dựng lại 45 màn hình của tuần 3 và tuần 4, khung case study và 12 slide. Case study có mục mới kể vì sao đổi giao diện và học từ Gojek, Coinbase, Cash App. Tài liệu tuần 3, tuần 4, kịch bản và `CLAUDE.md` cập nhật theo.
 - Figma, trang “Màn hình app prototype”: thêm 31 ảnh của giao diện mới ở phần đầu, 174 ảnh cũ ghi rõ là giao diện cũ, chưa chụp lại.
