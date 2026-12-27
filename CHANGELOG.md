@@ -8,6 +8,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 - Màn nhóm có phép tính ngay dưới số dư, ví dụ “You paid $114.00 − your share $209.00”; bấm vào mở Summary. Settle up và màn ghi thanh toán có thẻ “Why $95.00?”: từng khoản nợ gốc cộng ra số phải trả, mỗi dòng mở ra các khoản chi tạo nên nó. Thẻ ẩn khi tắt Fewest payments. Có thêm test với 300 nhóm ngẫu nhiên.
 - Màn ghi thanh toán: câu “This only records a payment. No money moves.” nằm ngay trên nút Record, không phải cuộn xuống mới thấy.
+- Trang nhóm không còn khoảng trống thừa phía trên số dư sau khi lưu khoản chi. Nguyên nhân là danh sách khoản chi ước lượng sai chiều cao.
 - Tài liệu và file Figma theo quy định giữ nhận diện thương hiệu của Splitwise: sửa ràng buộc thương hiệu ở tài liệu tuần 1 đến 4, case study và slide; thay ảnh màn Welcome và About của prototype.
 - Tên app trên màn hình Home đổi từ “Split Concept” về Splitwise. Màn Welcome và About vẫn ghi rõ đây là bản concept, không phải sản phẩm của Splitwise, Inc.
 

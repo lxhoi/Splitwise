@@ -322,7 +322,8 @@ struct EntryDays: View {
     @Environment(Router.self) private var router
     var body: some View {
         let days = Dictionary(grouping: entries) { Calendar.current.startOfDay(for: $0.date) }
-        LazyVStack(alignment: .leading, spacing: 0) {
+        // Not lazy: a lazy stack guesses its height here and leaves a gap above the balance.
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(days.keys.sorted(by: >), id: \.self) { day in
                 SectionTitle(day.day)
                 Card {
