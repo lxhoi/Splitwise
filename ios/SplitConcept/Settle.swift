@@ -34,6 +34,7 @@ struct SettleView: View {
         } else {
             if mine.isEmpty { Callout(icon: "checkmark.circle", text: "You are settled up here.", color: .owed) }
             list("Your payments", mine, group.id)
+            ForEach(currencies, id: \.self) { code in DebtSum(group: group, currency: code) }
             list("Between others", others, group.id)
             let ledger = store.ledger(group.id, currencies[0])
             let before = ledger.originalRoutes, after = ledger.fewestRoutes
@@ -94,6 +95,75 @@ struct SettleView: View {
                 }
             }
         }
+    }
+}
+
+/// Your own debts, added up to the combined amount you pay or get. Each one opens to the expenses behind it.
+/// Hidden when debts are not combined, because then every payment already is one debt.
+struct DebtSum: View {
+    let group: Group
+    let currency: String
+    @State private var open: String?
+    @Environment(Store.self) private var store
+
+    var body: some View {
+        let ledger = store.ledger(group.id, currency)
+        let original = mine(ledger.originalRoutes), payments = mine(ledger.fewestRoutes)
+        let debts = original.map { (person: $0.from == Store.me ? $0.to : $0.from, amount: $0.from == Store.me ? -$0.amount : $0.amount) }.sorted { abs($0.amount) > abs($1.amount) }
+        if group.simplify, Set(original) != Set(payments) {
+            let total = debts.reduce(0) { $0 + $1.amount }
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Why \(Money.plain(total, currency))?").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                Card {
+                    ForEach(debts, id: \.person) { person, amount in
+                        row(person, amount)
+                        if open == person { trail(ledger.trail(for: Store.me, with: person)) }
+                    }
+                    Rule()
+                    AmountLine(label: total < 0 ? "You owe in total" : total > 0 ? "You get back in total" : "Total", value: Money.signed(total, currency), color: .balance(total), strong: true).padding(16)
+                }
+                Text(result(payments, debts.count)).font(.small).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func mine(_ routes: [Ledger.Route]) -> [Ledger.Route] { routes.filter { $0.from == Store.me || $0.to == Store.me } }
+
+    private func result(_ payments: [Ledger.Route], _ count: Int) -> String {
+        let debts = count == 0 ? "everything" : count == 1 ? "this debt" : count == 2 ? "both debts" : "all \(count) debts"
+        guard let first = payments.first else { return "They cancel out, so you pay nothing." }
+        if payments.count > 1 { return "These \(payments.count) payments settle \(debts)." }
+        let amount = Money.plain(first.amount, currency)
+        return first.from == Store.me ? "Paying \(store.object(first.to)) \(amount) settles \(debts)." : "When \(store.name(first.from)) pays you \(amount), \(debts) \(count > 1 ? "are" : "is") settled."
+    }
+
+    private func row(_ person: String, _ amount: Int) -> some View {
+        Button { withAnimation(.snappy(duration: 0.2)) { open = open == person ? nil : person } } label: {
+            HStack(spacing: 12) {
+                Avatar(id: person)
+                Text(amount < 0 ? "You owe \(store.name(person))" : "\(store.name(person)) owes you").font(.face(16, .medium))
+                Spacer(minLength: 8)
+                Text(Money.signed(amount, currency)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(amount))
+                Image(systemName: open == person ? "chevron.up" : "chevron.down").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
+            }
+            .padding(.horizontal, 16).frame(minHeight: 60)
+        }
+        .buttonStyle(.row).accessibilityValue(open == person ? "Open" : "Closed").accessibilityHint("Shows the expenses behind this amount")
+    }
+
+    private func trail(_ items: [(entry: Entry, change: Int)]) -> some View {
+        VStack(spacing: 10) {
+            ForEach(items, id: \.entry.id) { entry, change in
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    Text(entry.isPayment ? "Payment" : entry.title)
+                    Text(entry.date.day).foregroundStyle(Color.muted)
+                    Spacer(minLength: 8)
+                    Text(Money.signed(change, currency)).monospacedDigit()
+                }
+                .font(.small).accessibilityElement(children: .combine)
+            }
+        }
+        .padding(.leading, 68).padding(.trailing, 16).padding(.bottom, 14)
     }
 }
 
@@ -249,6 +319,9 @@ struct PayView: View {
                 if places.filter({ $0.amount != 0 }).count > 1, let cents, cents == owed {
                     Callout(icon: "checkmark.circle", text: "One payment settles \(places.count == 2 ? "both places" : "all \(places.count) places").", color: .owed)
                 }
+            }
+            if let details = store.group(group), places.allSatisfy({ $0.group == group }), store.routes(group, currency).contains(where: { $0.from == from && $0.to == to && mine }) {
+                DebtSum(group: details, currency: currency)
             }
             Card {
                 NavRow(icon: "calendar", title: "Date", value: Calendar.current.isDateInToday(date) ? "Today" : date.day) { step = 1 }

@@ -206,6 +206,7 @@ struct GroupView: View {
             let settled = purse.isEmpty && !entries.isEmpty
             Screen(title: group.name, dark: true) {
                 BalanceHeader(label: purse.count == 1 && purse.values.first ?? 0 < 0 ? "You owe" : purse.count == 1 ? "You get back" : "Your balance", purse: purse, empty: entries.isEmpty ? "No expenses" : "Settled up") {
+                    if !purse.isEmpty { sum }
                     if !entries.isEmpty { line(entries) }
                 }
                 actions.padding(.horizontal, 12).padding(.top, 16)
@@ -226,6 +227,23 @@ struct GroupView: View {
         } else {
             Screen(title: "Group") { EmptyState(icon: "questionmark.folder", title: "This group is gone", text: "It was deleted, or you left it.") { EmptyView() }.padding(20) }
         }
+    }
+
+    /// The subtraction behind the balance, in the currency the line shows.
+    private var sum: some View {
+        let code = currency ?? store.currencies(in: id)[0]
+        let totals = store.ledger(id, code).totals(for: Store.me)
+        var text = "You paid \(Money.plain(totals.paid, code)) − your share \(Money.plain(totals.share, code))"
+        if totals.sent > 0 { text += " + you sent \(Money.plain(totals.sent, code))" }
+        if totals.received > 0 { text += " − you received \(Money.plain(totals.received, code))" }
+        return Button { router.push(.summary(id)) } label: {
+            HStack(spacing: 6) {
+                Text(text).font(.small).monospacedDigit().multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).accessibilityHidden(true)
+            }
+            .foregroundStyle(.white.opacity(0.92)).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(.rect)
+        }
+        .buttonStyle(.plain).padding(.vertical, -8).accessibilityHint("Opens the summary")
     }
 
     @ViewBuilder private func line(_ entries: [Entry]) -> some View {

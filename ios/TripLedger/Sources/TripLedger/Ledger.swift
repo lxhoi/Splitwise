@@ -77,6 +77,18 @@ public struct Ledger: Sendable {
         }
     }
 
+    /// The entries behind the debt between two people, oldest first. The changes add up to what `other` owes `person`.
+    public func trail(for person: String, with other: String) -> [(entry: Entry, change: Int)] {
+        entries.compactMap { entry in
+            let change = entry.routes.reduce(0) { sum, route in
+                if route.from == other && route.to == person { return sum + route.amount }
+                if route.from == person && route.to == other { return sum - route.amount }
+                return sum
+            }
+            return change == 0 ? nil : (entry, change)
+        }
+    }
+
     public var originalRoutes: [Route] {
         people.indices.flatMap { i in
             people[(i + 1)...].compactMap { other -> Route? in

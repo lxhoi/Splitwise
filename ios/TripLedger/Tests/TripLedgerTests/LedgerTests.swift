@@ -41,6 +41,14 @@ private let ids = SampleTrip.people.map(\.id)
         }
         let after = Ledger(entries: entries + ledger.originalRoutes.map { Entry(title: "s", amount: $0.amount, kind: .payment(from: $0.from, to: $0.to)) }, people: ids)
         #expect(after.originalRoutes.isEmpty)
+        // What Settle up shows: your debts add up to your balance, and the expenses behind a debt add up to that debt.
+        for person in ids {
+            let debts = ledger.originalRoutes.compactMap { $0.from == person ? ($0.to, -$0.amount) : $0.to == person ? ($0.from, $0.amount) : nil }
+            #expect(debts.reduce(0) { $0 + $1.1 } == ledger.totals(for: person).net)
+            for (other, amount) in debts {
+                #expect(ledger.trail(for: person, with: other).reduce(0) { $0 + $1.change } == amount)
+            }
+        }
     }
 }
 
