@@ -1,7 +1,7 @@
 from PIL import Image;import os,json,shutil,glob
 import sys;F=sys.argv[1].rstrip('/')+'/'
 M={'bank':'bank','bell':'bell','cat-coffee':'coffee','cat-dining':'bowl','cat-flight':'plane','cat-fun':'mountain','cat-general':'tag','cat-gifts':'gift','cat-groceries':'basket','cat-health':'health','cat-internet':'router','cat-lodging':'key','cat-movies':'popcorn','cat-payment':'cash','cat-taxi':'taxi','cat-transport':'scooter','cat-utilities':'bulb','charts':'charts','cheers':'cheers','couple':'couple','crown':'crown','empty':'empty','home':'house','lock':'lock','loose':'wallet','mail':'mail','other':'tent','pizza':'pizza','receipt':'receipt','scan':'scan','search':'search','trip':'suitcase'}
-S={'welcome':'welcome','pay':'pay','start':'trip','why':'why','done':'done'}
+S={'welcome':'welcome','pay':'pay','start':'trip','why':'why','done':'done','one':'one'}
 for d in glob.glob('*.imageset'): shutil.rmtree(d)
 def put(n,im,ext,**k):
     os.makedirs(n+'.imageset');im.save(f'{n}.imageset/{n}.{ext}',**k)

@@ -75,7 +75,7 @@ struct SettleView: View {
                         Avatar(id: route.from == Store.me ? route.to : route.from)
                         Text(route.from == Store.me ? "You pay \(store.name(route.to))" : "\(store.name(route.from)) pays \(store.object(route.to))").font(.face(16, .medium))
                         Spacer(minLength: 8)
-                        Text(route.from == Store.me ? Money.signed(-route.amount, code) : route.to == Store.me ? Money.signed(route.amount, code) : Money.plain(route.amount, code)).font(.strong).monospacedDigit()
+                        Text(Money.plain(route.amount, code)).font(.strong).monospacedDigit()
                             .foregroundStyle(route.from == Store.me ? Color.owe : route.to == Store.me ? .owed : .ink)
                         Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
                     }

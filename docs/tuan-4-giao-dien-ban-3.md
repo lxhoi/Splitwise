@@ -45,7 +45,7 @@ Bản “Cắt ra, khép lại” có khối màu lớn, thẻ và viền than d
 
 ## 5. Bộ hình
 
-32 icon và 5 cảnh, dựng bằng Blender. Cách xuất lại ở [`design/illustrations/README.md`](../design/illustrations/README.md).
+32 icon và 6 cảnh, dựng bằng Blender. Cách xuất lại ở [`design/illustrations/README.md`](../design/illustrations/README.md).
 
 - App tự cắt hình nguyên thành mảnh, nên không cần xuất riêng từng số người.
 - Máy bật giảm chuyển động thì hình đổi trạng thái ngay, không chạy.

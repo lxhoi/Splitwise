@@ -153,7 +153,7 @@ def cut(n,gap,h,obs=None,ang=PI/6):
         bpy.data.objects.remove(o)
 def light(p,e,size,c='#FFFFFF',to=(0,0,0)):
     l=bpy.data.lights.new('l','AREA');l.energy=e;l.size=size;l.color=lin(c)[:3];o=bpy.data.objects.new('l',l);o.location=p;o.rotation_euler=(Vec(to)-Vec(p)).to_track_quat('-Z','Y').to_euler();bpy.context.scene.collection.objects.link(o);return o
-def shoot(path,pad=1.1,elev=.06,az=0,persp=False,w=None,bg=None):
+def shoot(path,pad=1.1,elev=.06,az=0,persp=False,w=None,bg=None,lift=0):
     bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();s=bpy.context.scene;f=Vec((math.sin(az)*math.cos(elev),-math.cos(az)*math.cos(elev),math.sin(elev)));R=(-f).to_track_quat('-Z','Y');Rm=R.to_matrix();ri,up=Rm.col[0],Rm.col[1];X=[];Y=[];
     for o in objs():
         e=o.evaluated_get(dg);me=e.to_mesh();
@@ -166,4 +166,4 @@ def shoot(path,pad=1.1,elev=.06,az=0,persp=False,w=None,bg=None):
     c=bpy.data.cameras.new('c');o=bpy.data.objects.new('c',c);s.collection.objects.link(o);o.rotation_mode='QUATERNION';o.rotation_quaternion=R
     if persp:c.lens=85;c.sensor_width=36;d=sz/2/math.tan(c.angle/2)
     else:c.type='ORTHO';c.ortho_scale=max(sz,sz/asp);d=30
-    o.location=ri*cx+up*cy+f*d;s.camera=o;s.render.filepath=path;bpy.ops.render.render(write_still=True)
+    o.location=ri*cx+up*(cy+sz*lift)+f*d;s.camera=o;s.render.filepath=path;bpy.ops.render.render(write_still=True)

@@ -69,6 +69,9 @@ def why():
     receipt((-.15,.5,.1),(0,-.12,-.12),1.1)
     g=group(lambda:(tor(.78,.13,plain('#12B892',.25,0,.4),r=(PI/2,0,0)),front(.72,.1,glass('#CFF7EA',.08),(0,0,0),.02),cap(.14,.95,plain('o',.3),(.95,0,-.95),(0,-PI/4,0)),cap(.16,.1,plain('#E8EEEC',.15,1),(.63,0,-.63),(0,-PI/4,0))));tilt(g,(0,.1,.1),(.75,-.7,-.15),1.12)
     coin((-1.5,-.4,-1.25),(.1,.1,.5),.95);coin((1.5,.2,1.4),(0,.2,-.6),.62);bank((-1.55,.1,.95),(.05,-.35,.4),.62)
+def one():
+    suitcase((-.05,.3,0),(.02,-.1,.3),1.2,4);coin((1.45,-.4,-1.25),(.1,.1,-.5),.95);coin((-1.35,.3,1.2),(0,-.2,.6),.6)
+    tag((1.3,-.45,.75),(0,.2,-.3),'÷4','#A9F0DA',s=1.2);cup((-1.4,-.5,-.95),(.1,.2,0),.7)
 def done():
     suitcase((0,.3,0),(.02,-.1,.35),1.2);coin((-1.45,-.4,-1.2),(.1,.1,.5),.95);coin((1.4,.2,1.35),(0,.2,-.6),.6)
     g=group(lambda:(ext(arc(0,0,.62,0,2*PI*63/64,63),.16,glass('#A9F0DA',.25),bv=.07),tube([(-.27,-.12,.0),(-.07,-.12,-.2),(.3,-.12,.24)],.062,plain('w',.3),curve=False)));tilt(g,(0,.1,-.3),(1.15,-.8,-.75),1.2)
@@ -76,12 +79,12 @@ def plate(a,b,c,ry):
     m=bpy.data.materials.new('bg');m.use_nodes=True;nt=m.node_tree;nt.nodes.clear();o=N(nt,'ShaderNodeOutputMaterial');e=N(nt,'ShaderNodeEmission');t=N(nt,'ShaderNodeTexCoord');rp=N(nt,'ShaderNodeValToRGB');d=N(nt,'ShaderNodeVectorMath',operation='DOT_PRODUCT');d.inputs[1].default_value=(-.45,.75,0);ad=N(nt,'ShaderNodeMath',operation='ADD');ad.inputs[1].default_value=.35
     L=nt.links.new;L(t.outputs['Window'],d.inputs[0]);L(d.outputs['Value'],ad.inputs[0]);L(ad.outputs[0],rp.inputs[0]);L(rp.outputs[0],e.inputs[0]);L(e.outputs[0],o.inputs[0]);cr=rp.color_ramp;cr.interpolation='EASE';cr.elements[0].color=lin(a);cr.elements[1].color=lin(c);q=cr.elements.new(.5);q.color=lin(b)
     bm=bmesh.new();bmesh.ops.create_grid(bm,size=40);p=add(from_bm(bm),m,(0,9,0),(PI/2+.0,0,0));p.visible_diffuse=False;p.visible_glossy=False;p.visible_shadow=False;return p
-BG=dict(welcome=('#12B08D','#3CCFAF','#C6F0E3'),pay=('#A5E3D3','#C9F0E5','#F1FBF7'),trip=('#A5E3D3','#C9F0E5','#F1FBF7'),why=('#A5E3D3','#C9F0E5','#F1FBF7'),done=('#12B08D','#3CCFAF','#C6F0E3'))
-SZ=dict(welcome=(1,1.09,1.42),pay=(1.34,1,1.12),trip=(1,1,1.16),why=(1,1,1.2),done=(1,1,1.3))
-S=dict(welcome=welcome,pay=pay,trip=trip,why=why,done=done)
+BG=dict(welcome=('#12B08D','#3CCFAF','#C6F0E3'),pay=('#A5E3D3','#C9F0E5','#F1FBF7'),trip=('#A5E3D3','#C9F0E5','#F1FBF7'),one=('#A5E3D3','#C9F0E5','#F1FBF7'),why=('#A5E3D3','#C9F0E5','#F1FBF7'),done=('#12B08D','#3CCFAF','#C6F0E3'))
+SZ=dict(welcome=(1,1.09,1.5),pay=(1.34,1,1.12),trip=(1,1,1.16),one=(1,1.07,1.3),why=(1,1.07,1.3),done=(1,1.07,1.36))
+S=dict(welcome=welcome,pay=pay,trip=trip,one=one,why=why,done=done)
 if __name__=='__main__':
     out,res,sm=sys.argv[1],int(sys.argv[2]),int(sys.argv[3])
     for n in sys.argv[4].split(','):
         s=reset(res,sm);w=s.world.node_tree.nodes['Background'];w.inputs[0].default_value=(.80,.96,.92,1);w.inputs[1].default_value=.55
         S[n]();s.render.resolution_x=int(res*SZ[n][0]);s.render.resolution_y=int(res*SZ[n][1]);light((-4,-5,6),410,3,'#FFFFFF');light((5,-2.5,.5),230,2.5,'#19D3A6');light((-5,-1,-3),190,3,'#FF9A5A');light((1,5,5),420,3,'#FFFFFF');light((2,-6,2),50,5,'#FFFFFF')
-        shoot(f'{out}/{n}.png',elev=.12,persp=True,pad=SZ[n][2],bg=BG[n])
+        shoot(f'{out}/{n}.png',elev=.12,persp=True,pad=SZ[n][2],bg=BG[n],lift=.045 if n in('welcome','one','why','done') else 0)

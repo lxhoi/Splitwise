@@ -52,7 +52,7 @@ struct FriendsView: View {
                     }
                 }
                 Spacer(minLength: 8)
-                BalanceLabel(purse: store.balance(with: friend.id), amountFirst: true)
+                BalanceLabel(purse: store.balance(with: friend.id))
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
         }
@@ -107,7 +107,7 @@ struct FriendView: View {
                             ForEach(shared) { group in
                                 Button { router.push(.group(group.id)) } label: {
                                     HStack(spacing: 12) {
-                                        GroupIcon(group: group)
+                                        GroupIcon(group: group, open: !store.balance(in: group.id).isEmpty)
                                         Text(group.name).font(.face(16, .medium))
                                         Spacer(minLength: 8)
                                         BalanceLabel(purse: Dictionary(places.filter { $0.group == group.id }.map { ($0.currency, $0.amount) }, uniquingKeysWith: +))

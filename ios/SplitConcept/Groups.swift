@@ -86,7 +86,7 @@ struct GroupsView: View {
     @ViewBuilder private func outside(_ purse: Purse) -> some View {
         let friends = store.data.friends.map { friend in (friend, store.places(with: friend.id).filter { $0.group == nil }) }.filter { !$0.1.isEmpty }
         Button { if friends.count == 1 { router.push(.friend(friends[0].0.id)) } else { router.select(.friends) } } label: {
-            ListRow(title: "Outside groups", detail: friends.isEmpty ? "Shared one to one" : "With \(friends.map(\.0.first).joined(separator: ", "))") { GroupIcon(group: nil) } trailing: { BalanceLabel(purse: purse, amountFirst: true) }
+            ListRow(title: "Outside groups", detail: friends.isEmpty ? "Shared one to one" : "With \(friends.map(\.0.first).joined(separator: ", "))") { GroupIcon(group: nil) } trailing: { BalanceLabel(purse: purse) }
         }
         .buttonStyle(.row)
     }
@@ -102,14 +102,10 @@ struct OverallHeader: View {
         let main = purse.main(home: store.home)
         let rest = purse.filter { $0.key != main }.sorted { $0.key < $1.key }
         VStack(alignment: .leading, spacing: 4) {
-            BalanceHeader(label: purse[main] ?? 0 < 0 ? "You owe" : purse.isEmpty ? "Overall" : "You get back", purse: purse.filter { $0.key == main }, signed: false) {
+            BalanceHeader(label: purse[main] ?? 0 < 0 ? "You owe" : purse.isEmpty ? "Overall" : "You get back", purse: purse.filter { $0.key == main }, signed: false,
+                          notes: rest.map { "\($0.value < 0 ? "and you owe" : "and you get back") \(Money.plain($0.value, $0.key))" }) {
                 CutArt(name: "pizza", size: 132, people: max(open, 2), open: !purse.isEmpty)
-            } below: {
-                VStack(alignment: .leading, spacing: 2) {
-                    ForEach(rest, id: \.key) { code, amount in Text("\(amount < 0 ? "and you owe" : "and you get back") \(Money.plain(amount, code))") }
-                }
-                .font(.small).foregroundStyle(Color.muted).monospacedDigit()
-            }
+            } below: { EmptyView() }
             if let sides = sides(purse) {
                 side("You owe", "arrow.up", sides.owe, sides.code)
                 side("You get back", "arrow.down", sides.back, sides.code)
@@ -171,7 +167,7 @@ private struct GroupRow: View {
             ListRow(title: group.name, detail: group.members.count == 1 ? "Only you" : "\(group.members.count) people") {
                 GroupIcon(group: group, open: !purse.isEmpty)
             } trailing: {
-                if store.entries(in: group.id).isEmpty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: purse, amountFirst: true) }
+                if store.entries(in: group.id).isEmpty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: purse) }
             }
         }
         .buttonStyle(.row)

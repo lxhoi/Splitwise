@@ -211,7 +211,7 @@ struct ExpenseEditor: View {
                     Button(draft.notes.isEmpty ? "Add a note" : "Edit note") { step = .notes }.buttonStyle(.quiet)
                     Button("Save", action: save).buttonStyle(.main).accessibilityLabel(draft.original == nil ? "Save expense" : "Save changes")
                 }
-                .padding(.horizontal, 16).padding(.vertical, 10)
+                .padding(.horizontal, 20).padding(.vertical, 10)
                 // The system keyboard takes this place while you type the title.
                 if !titleFocused { NumberPad(text: $draft.amount, digits: Currency.named(draft.currency).digits) }
             }

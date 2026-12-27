@@ -182,7 +182,7 @@ struct EntryView: View {
         let text = comment.trimmingCharacters(in: .whitespacesAndNewlines)
         return HStack(spacing: 4) {
             TextField("", text: $comment, prompt: Text("Add a comment").foregroundStyle(Color.muted)).textFieldStyle(.plain).onSubmit(send)
-                .padding(.horizontal, 16).frame(height: 44).background(Color.pressed, in: .capsule).accessibilityLabel("Comment")
+                .padding(.horizontal, 16).frame(height: 44).background(Color.soft, in: .capsule).accessibilityLabel("Comment")
             IconButton("paperplane.fill", "Send", action: send).foregroundStyle(text.isEmpty ? Color.muted : .brand).disabled(text.isEmpty)
         }
         .padding(.leading, 20).padding(.trailing, 10).padding(.top, 10).padding(.bottom, max(phone.bottom, 10))

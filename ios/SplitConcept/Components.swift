@@ -582,23 +582,20 @@ struct QuickActions: View {
     }
 }
 
-/// Direction in words and a signed, coloured amount.
+/// A coloured amount with its direction in words, so it needs no sign.
 struct BalanceLabel: View {
     let purse: Purse
     /// True when the numbers describe someone else.
     var other = false
-    /// Puts the amount on the first line, level with a title beside it.
-    var amountFirst = false
     var body: some View {
-        VStack(alignment: .trailing, spacing: amountFirst ? 2 : 0) {
+        VStack(alignment: .trailing, spacing: 2) {
             if purse.isEmpty {
                 Text("Settled up").font(.small).foregroundStyle(Color.muted)
             } else {
                 ForEach(purse.sorted { $0.key < $1.key }, id: \.key) { code, amount in
                     let direction = Text(amount > 0 ? (other ? "gets back" : "you get back") : (other ? "owes" : "you owe")).font(.caption13).foregroundStyle(Color.muted)
-                    if !amountFirst { direction }
-                    Text(amountFirst ? Money.plain(amount, code) : Money.signed(amount, code)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(amount))
-                    if amountFirst { direction }
+                    Text(Money.plain(amount, code)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(amount))
+                    direction
                 }
             }
         }
@@ -734,6 +731,8 @@ struct BalanceHeader<Picture: View, Below: View>: View {
     var empty = "Settled up"
     /// False when the label already says which way the money goes.
     var signed = true
+    /// Other currencies, right under the amount.
+    var notes: [String] = []
     @ViewBuilder var picture: Picture
     @ViewBuilder var below: Below
     var body: some View {
@@ -748,6 +747,7 @@ struct BalanceHeader<Picture: View, Below: View>: View {
                             BigAmount(signed ? Money.signed(item.value, item.key) : Money.plain(item.value, item.key), size: index == 0 ? 56 : 28).contentTransition(.numericText())
                         }
                     }
+                    ForEach(notes, id: \.self) { Text($0).font(.small).monospacedDigit().foregroundStyle(Color.muted) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .combine)

@@ -168,7 +168,7 @@ struct MainActions: View {
             if store.friends.contains(where: { !store.balance(with: $0.id).isEmpty }) { Button("Settle up") { router.show(.settle(group: nil, friend: nil)) }.buttonStyle(.settle) }
             Button("Add expense") { router.show(.addExpense(group: nil, friend: nil)) }.buttonStyle(.tinted)
         }
-        .padding(.horizontal, 16).padding(.vertical, 10).frame(height: Self.height)
+        .padding(.horizontal, 20).padding(.vertical, 10).frame(height: Self.height)
     }
 }
 

@@ -61,9 +61,9 @@ struct WelcomeView: View {
                 title.font(.face(38, .bold)).tracking(-0.8).lineSpacing(-4).accessibilityAddTraits(.isHeader)
                 Text(text).foregroundStyle(Color.muted).padding(.top, 8)
             }
-            .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 24).padding(.top, 24)
+            .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 20).padding(.top, 24)
             Spacer(minLength: 16)
-            VStack(spacing: 10) { actions() }.padding(.horizontal, 16)
+            VStack(spacing: 10) { actions() }.padding(.horizontal, 20)
         }
         .padding(.bottom, phone.bottom + 4)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(Color.ground)
@@ -114,10 +114,10 @@ struct WelcomeView: View {
 
     private var signup: some View {
         page("Create account", back: .start, {
+            Text("Don’t use a real password. Everything stays on this device.").foregroundStyle(Color.muted)
             Field(label: "Email", text: $profile.email, hint: "name@example.com", error: tried && !Check.email(profile.email) ? "Enter an email like name@example.com." : nil).emailKeyboard()
             Field(label: "Password", text: $profile.password, hint: "At least 8 characters", error: tried && profile.password.count < 8 ? "Use at least 8 characters." : nil, secret: true)
             Strength(password: profile.password)
-            Callout(icon: "info.circle", text: "Don’t use a real password. Everything stays on this device.")
         }, action: "Next") { tried = true; if Check.email(profile.email) && profile.password.count >= 8 { go(.details) } }
     }
 
@@ -141,14 +141,12 @@ struct WelcomeView: View {
 
     private var tour: some View {
         let pages = [("One piece for each person", "Start a group for a trip, a home or a dinner. Everyone in it sees the same expenses."),
-                     ("Every step is an expense", "Below the line is money you owe, above it is money you get back. Tap a step to see the expense."),
+                     ("Every balance has a reason", "Open any amount to see the expenses behind it. Nobody has to ask why."),
                      ("Settle up, whole again", "One payment can cover several groups. When you are even, the pieces close.")]
         return intro(Text(pages[page].0), pages[page].1) {
             ZStack {
                 switch page {
-                case 0:
-                    LinearGradient(colors: [Color(hex: 0xF1FBF7), Color(hex: 0xA5E3D3)], startPoint: .topTrailing, endPoint: .bottomLeading)
-                    CutArt(name: "trip", size: 300, people: 4, open: true).padding(.top, phone.top - 20)
+                case 0: Scenery("one", height: Self.band)
                 case 1: Scenery("why", height: Self.band)
                 default: Scenery("done", height: Self.band)
                 }
