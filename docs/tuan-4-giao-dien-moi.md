@@ -55,7 +55,21 @@ Tương phản đã tính (WCAG 2.2): chữ than trên `field` 4,98:1, trên `mi
 - 15 hình nhỏ cho 14 danh mục và thanh toán; dùng cả trong danh sách, biểu đồ và Trip line.
 - Quy tắc vẽ: viền than dày đều, bóng khối đổ 30°, năm màu cố định, khuôn mặt đơn giản. Vì cả bộ dùng chung bảng màu, quy định “không để mỗi icon một màu” vẫn được giữ.
 
-## 6. Còn lại
+## 6. Sơ đồ ai trả ai (Settle up)
+
+Hoi yêu cầu thiết kế lại ngày 27/12/2026, vì bản cũ xấu: mũi tên đậm và mũi tên nét đứt đan nhau giữa bốn ảnh, không ghi số tiền.
+
+| App | Điểm | Quốc gia, ngày | Màn đã xem | Học được | Áp dụng |
+| --- | --- | --- | --- | --- | --- |
+| Venmo | 4,85 (15,5 triệu) | Mỹ, 25/12/2026 | [How we do the math](https://mobbin.com/screens/42ebbf4c-73b3-489f-8697-ce4c70db9d7c) | Một hình duy nhất cho thấy cách trả gọn hơn, có số tiền ngay trên hình | Tiêu đề “3 payments, not 6”, số tiền cạnh từng người |
+| [Origin](https://apps.apple.com/app/id1637693312) | 4,6 (4,1 nghìn) | Mỹ, 14/12/2026 | [Cash flow](https://mobbin.com/screens/7aae5ffd-d9dd-4da9-ac44-513d26e1228d) | Dòng tiền là dải, dải càng dày số tiền càng lớn | Mỗi lần trả là một dải, dày theo số tiền |
+
+- Người trả ở bên trái, người nhận ở bên phải, nên không cần mũi tên.
+- Dải bẻ góc 30°, cùng góc với các hình bị cắt. Dải cam là khoản bạn trả, dải trắng là khoản trả cho bạn, dải xanh là của người khác.
+- Tắt Fewest payments thì 3 dải thành 6 dải đan nhau. Hai hình cao bằng nhau nên công tắc không bị nhảy.
+- VoiceOver đọc từng khoản trả bằng chữ.
+
+## 7. Còn lại
 
 - Chưa thử với người dùng. Việc mọi người có hiểu “số mảnh là số người” hay không: Cần kiểm chứng.
 - Figma: design system, 45 màn hình, case study và slide đã theo giao diện mới từ 27/12/2026. Bản Look B còn trong lịch sử phiên bản của file.
