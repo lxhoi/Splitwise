@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Tài liệu và file Figma theo quy định giữ nhận diện thương hiệu của Splitwise: sửa ràng buộc thương hiệu ở tài liệu tuần 1 đến 4, case study và slide; thay ảnh màn Welcome và About của prototype.
 - Tên app trên màn hình Home đổi từ “Split Concept” về Splitwise. Màn Welcome và About vẫn ghi rõ đây là bản concept, không phải sản phẩm của Splitwise, Inc.
 
 ### Thêm

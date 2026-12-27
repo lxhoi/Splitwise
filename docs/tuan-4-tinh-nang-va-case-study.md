@@ -43,6 +43,7 @@ Personas và User Journey Map chưa có, vì dự án chưa phỏng vấn ngư�
 
 - Nền tảng và kích thước màn hình: iOS, 393 × 852 pt.
 - Ngôn ngữ giao diện: tiếng Anh; ngày dạng “Nov 14”, tiền dạng $1,234.50.
+- Chỉ làm mới giao diện, giữ tên, icon và màu gốc của Splitwise. Case study ghi rõ đây là concept, không liên kết với Splitwise.
 - Màn hình mới dùng component của design system. Component phát sinh được thêm vào design system.
 - Case study chỉ nêu việc đã làm. Chưa có người dùng thử, nên không nêu kết quả kinh doanh hay mức cải thiện.
 - Lịch Buổi A và Buổi B với mentor: Cần kiểm chứng.

@@ -10,7 +10,7 @@ Splitwise nói bạn nợ bao nhiêu, nhưng không cho bạn cách tự kiểm 
 | Vai trò | Người thiết kế duy nhất, có mentor hướng dẫn |
 | Thời gian | 4 tuần theo chương trình học |
 | Công cụ | Figma, Mobbin, SwiftUI, Claude |
-| Phạm vi | iOS; ba việc: xem số dư, thêm khoản chi, thanh toán |
+| Phạm vi | iOS; ba việc: xem số dư, thêm khoản chi, thanh toán. Chỉ làm mới giao diện, giữ tên, icon và màu của Splitwise |
 | Trạng thái | Có thiết kế và prototype chạy được. Chưa có người dùng thử |
 
 ## 1. Cộng cả màn hình chỉ được $90

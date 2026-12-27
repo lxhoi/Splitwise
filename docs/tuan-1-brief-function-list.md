@@ -22,7 +22,7 @@ Dự án chưa có stakeholder từ phía Splitwise. Các yêu cầu dưới đ�
 - App nói rõ mình chỉ ghi nhận thanh toán, không chuyển tiền, trước khi người dùng xác nhận.
 - Phân quyền: mọi thành viên trong nhóm có quyền như nhau với khoản chi. Tính năng Pro cần có nhãn trước khi bấm. Quyền sửa và xóa khoản chi của người khác: Cần kiểm chứng.
 
-Yêu cầu về thương hiệu: không dùng logo hay tài sản của Splitwise như của mình. Bản concept dùng font Archivo, xanh đậm #0B3B33 làm màu chính, xanh #0B7A63 cho số tiền được nhận và cam đậm #BF3F0C cho số tiền đang nợ. Brand guideline chính thức của Splitwise: Cần kiểm chứng, chưa tìm thấy tài liệu công khai.
+Yêu cầu về thương hiệu: không dùng logo hay tài sản của Splitwise như của mình. Bản concept dùng font Archivo, xanh đậm #0B3B33 làm màu chính, xanh #0B7A63 cho số tiền được nhận và cam đậm #BF3F0C cho số tiền đang nợ. Brand guideline chính thức của Splitwise: Cần kiểm chứng, chưa tìm thấy tài liệu công khai. Cập nhật ngày 27/12/2026: dự án chỉ làm mới giao diện, giữ tên, icon và màu gốc của Splitwise, và vẫn ghi rõ đây là concept độc lập.
 
 ### 3. Mục tiêu dự án
 

@@ -23,7 +23,7 @@ Tuần 1 đã làm rõ brief, function list và kết quả UX/UI Audit của Sp
 | Brief và vai trò người dùng (Thành viên, Người dùng Pro, Người được mời) | Liên hệ persona khi định hướng Look |
 | Function list (68 chức năng, 9 nhóm mã từ AU đến SE) | Nguồn thẻ card sorting; chọn tính năng chính cho user flow |
 | Kết quả UX/UI Audit và pain points (UX-01 đến UX-11) | Liên kết với insight; xác định cơ hội khác biệt |
-| Ràng buộc thương hiệu của concept (font Archivo, #0B3B33, #0B7A63, #BF3F0C, không dùng logo Splitwise) | Ràng buộc khi thiết kế các Look. Brand guideline chính thức: Cần kiểm chứng |
+| Ràng buộc thương hiệu của concept (font Archivo, #0B3B33, #0B7A63, #BF3F0C, không dùng logo Splitwise) | Ràng buộc khi thiết kế các Look. Brand guideline chính thức: Cần kiểm chứng. Cập nhật ngày 27/12/2026: dự án chỉ làm mới giao diện, giữ tên, icon và màu gốc của Splitwise, và vẫn ghi rõ đây là concept độc lập. |
 
 ### 4. Sản phẩm đầu ra
 

@@ -73,7 +73,7 @@ Tôi có 45 màn hình, design system và prototype. Phần tính tiền đã qu
 | Thêm nhiều chữ thế này có làm chậm người chỉ muốn trả nhanh? | Đó là cái giá tôi chấp nhận. Nút trả luôn cố định ở đáy, bấm ngay được mà không cần đọc. Cần đo thời gian khi thử. |
 | Vì sao không để app chuyển tiền luôn? | Ngoài phạm vi: cần ngân hàng và khác nhau theo quốc gia. Tôi giữ mô hình hiện tại và sửa chỗ gây hiểu nhầm. |
 | AI làm bao nhiêu phần? | AI hỗ trợ audit, wireframe, dựng Figma và viết code. Phần của tôi là chọn hướng, đặt quy định, đánh giá và yêu cầu làm lại. Ví dụ: 13 lỗi của wireframe v1, và thẻ nhóm phải làm lại. |
-| Vì sao giữ màu của Splitwise mà không làm mới? | Vấn đề của Splitwise nằm ở chỗ con số không có lý do, không nằm ở màu. Tôi đã thử bảng xanh dương rồi quay lại màu gốc để người dùng cũ vẫn nhận ra. Cái giá là xanh lá có hai nghĩa, nên số tiền luôn có dấu hoặc chữ đi kèm. |
+| Vì sao giữ màu của Splitwise mà không làm mới? | Dự án chỉ làm mới giao diện, không đổi nhận diện thương hiệu. Vấn đề của Splitwise nằm ở chỗ con số không có lý do, không nằm ở màu. Tôi đã thử bảng xanh dương rồi quay lại màu gốc để người dùng cũ vẫn nhận ra. Cái giá là xanh lá có hai nghĩa, nên số tiền luôn có dấu hoặc chữ đi kèm. |
 | Có thêm hai tuần thì bạn làm gì? | Thử với 5 người, chạy card sorting 15 người, rồi mới thiết kế chia theo phần trăm và nhiều loại tiền. |
 
 ## 3. Trước buổi mock interview

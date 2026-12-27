@@ -22,7 +22,7 @@ Tuần 2 đã có IA và Sitemap đề xuất, 3 user flow dạng swimlane, benc
 | **Đầu vào** | **Dùng cho** |
 |---|---|
 | Look B, Trip line ([Tuần 2, C5](https://www.figma.com/design/DZdDaakNOq3i2spaUUGVNG/SplitWise?node-id=9-2922)) | Tùy biến foundation và component |
-| Ràng buộc thương hiệu của concept: không dùng logo Splitwise; màu lấy từ app gốc theo yêu cầu ngày 26/12/2026: #147965, #1D856B, #EC5600. Guideline chính thức: Cần kiểm chứng | Ràng buộc khi thiết lập variables và styles |
+| Ràng buộc thương hiệu: chỉ làm mới giao diện, giữ tên, icon và màu gốc của Splitwise (#147965, #1D856B, #EC5600), theo yêu cầu ngày 26 và 27/12/2026. Guideline chính thức: Cần kiểm chứng | Ràng buộc khi thiết lập variables và styles |
 | IA và Sitemap ([CS-05](https://www.figma.com/design/DZdDaakNOq3i2spaUUGVNG/SplitWise?node-id=12-1594)) | Tên màn hình, tên tab |
 | User flow F1, F2, F3 ([swimlane](https://www.figma.com/design/DZdDaakNOq3i2spaUUGVNG/SplitWise?node-id=12-1595)) | Đầu vào cho wireframe AI và màn hình |
 | 6 insight và benchmarking (tuần 2, C3) | Chọn pattern cho từng tính năng |
