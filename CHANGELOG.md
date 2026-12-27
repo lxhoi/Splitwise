@@ -2,6 +2,14 @@
 
 Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên, trong cùng commit với thay đổi đó.
 
+## 2026-12-28
+
+### Sửa
+
+- App có giao diện bản 3, sau khi Hoi duyệt cả hình và UI: nền trắng, danh sách không có thẻ bao, tab gạch chân, ô tìm kiếm ở đầu trang, Settle up và Add expense ghim trên thanh tab, biểu đồ số dư dạng bậc trên nền chấm, Add expense có bàn phím số riêng. Tính năng và phép tính giữ nguyên.
+- Thay toàn bộ hình trong app: 32 icon và 5 cảnh dựng bằng Blender, mã ở `design/illustrations`. Bỏ `draw.js`.
+- Thêm `docs/tuan-4-giao-dien-ban-3.md`, cập nhật hướng thị giác trong `CLAUDE.md`.
+
 ## 2026-12-27
 
 ### Sửa

@@ -1,6 +1,6 @@
 # Bản xem trước: icon khối 3D, UI thoáng
 
-Ngày: 27/12/2026. Trạng thái: chờ Hoi duyệt, app chưa đổi. Giữ logo, tên và màu của Splitwise. Mọi hình vẽ mới, không lấy từ app nào dưới đây.
+Ngày: 27/12/2026. Trạng thái: Hoi duyệt bản 3 ngày 28/12/2026, app làm theo bản này. Giữ logo, tên và màu của Splitwise. Mọi hình vẽ mới, không lấy từ app nào dưới đây.
 
 | App | Điểm App Store | Màn đã xem | Học được |
 | --- | --- | --- | --- |

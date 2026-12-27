@@ -1,5 +1,7 @@
 # Tuần 4: Giao diện mới, “Cắt ra, khép lại”
 
+> Từ 28/12/2026 phần nhìn được thay bằng [giao diện bản 3](tuan-4-giao-dien-ban-3.md). Ý cắt theo số người, font và mục 6 (ai trả ai) vẫn còn dùng. Tài liệu này giữ lại để kể quá trình.
+
 Ngày làm: 27/12/2026. Hoi yêu cầu giao diện mới có tính cách và khác biệt hơn, nhiều hình minh hoạ hơn, học từ Gojek, Coinbase, Cash App và các app cùng vibe trên Mobbin. Chỉ giữ logo và màu thương hiệu của Splitwise. Hướng này thay font, hình khối, thẻ và icon của Look B; các tính năng và phép tính giữ nguyên.
 
 ## 1. Ý tưởng

@@ -34,16 +34,18 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 ## Hướng thị giác đã chốt
 
 - Chỉ làm mới giao diện, không đổi brand identity của Splitwise: giữ icon, tên app và màu gốc. (Hoi yêu cầu ngày 2026-12-27)
-- Giao diện của app: “Cắt ra, khép lại” (Hoi yêu cầu giao diện mới ngày 2026-12-27; Figma và case study đã đổi theo, thay cho Look B). Chi tiết trong `docs/tuan-4-giao-dien-moi.md`.
+- Giao diện của app: bản 3 (Hoi duyệt cả hình và UI ngày 2026-12-28, thay cho bản viền than). Chi tiết trong `docs/tuan-4-giao-dien-ban-3.md`.
+- UI thoáng như Coinbase: nền trắng, số lớn bên trái, danh sách không có thẻ bao, tab gạch chân, nút ghim ở đáy.
+- Icon khối tròn nhìn chính diện, màu chuyển bằng hạt, sáng từ trên trái, đặt trên ô xanh rất nhạt. Tranh có chất liệu thật và kính mờ trên nền chuyển màu. Theo hai ảnh mẫu Hoi gửi.
 - Có tính cách và nhiều hình minh hoạ, cùng vibe với Gojek, Coinbase, Cash App. (Hoi yêu cầu ngày 2026-12-27)
 - Hình của nhóm bị cắt thành số mảnh bằng số người, góc 30° như icon Splitwise. Còn nợ thì hở, trả hết thì khép lại.
 - Font: Bricolage Grotesque ExtraBold cho tiêu đề, số tiền và nút; Hanken Grotesk cho phần để đọc.
-- Màu: lấy từ icon và app Splitwise gốc. Mảng lớn #1CC29F và #ACE4D6, chữ và nút chính #373B3F, Settle up cam #EC5600 với chữ trắng 19 pt đậm, link #147965, tím #7B46B8 chỉ dùng cho Pro.
-- Không để mỗi icon một màu (Hoi yêu cầu ngày 2026-12-26): mọi hình minh hoạ dùng chung năm màu, viền than, bóng 30°. Hình mới vẽ thêm trong `design/illustrations/draw.js`.
+- Màu: lấy từ icon và app Splitwise gốc. Chữ và nút chính #373B3F, nút phụ #D9F3EC chữ #10604F, mảng xám #EEF2F1, ô icon #E6F6F1, link và tab #147965, Settle up cam #EC5600 với chữ trắng 19 pt đậm, tím #7B46B8 chỉ dùng cho Pro.
+- Không để mỗi icon một màu (Hoi yêu cầu ngày 2026-12-26): mọi hình dùng chung một bảng màu. Hình mới dựng trong `design/illustrations`.
 
 ## Design system
 
-- Nền là Ant Design System v6 của mentor, tùy biến theo “Cắt ra, khép lại”. Màn hình mới dùng component, variables và styles ở section “Tuần 3” trong Figma; component phát sinh thì thêm vào đó.
+- Nền là Ant Design System v6 của mentor, tùy biến theo giao diện bản 3. Màn hình mới dùng component, variables và styles ở section “Tuần 3” trong Figma; component phát sinh thì thêm vào đó.
 - Tên màn hình: Mã chức năng / Màn hình / Trạng thái, ví dụ `GR-04 / Group / Empty`.
 - Mỗi section có nhãn tiến độ. Chỉ gắn Done khi đạt đủ DoD và mentor đã review.
 - Wireframe do AI tạo: giữ bản đầu, đánh giá theo checklist, ghi lại lỗi đã sửa.
