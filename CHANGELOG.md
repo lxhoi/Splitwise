@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Figma: thay 14 ảnh prototype theo bản app có hai phép tính mới, phóng to 4 màn edge case trong case study. Bảng khác biệt giữa Figma và prototype ở `docs/tuan-4-tinh-nang-va-case-study.md` cập nhật theo app hiện tại.
 - Màn nhóm có phép tính ngay dưới số dư, ví dụ “You paid $114.00 − your share $209.00”; bấm vào mở Summary. Settle up và màn ghi thanh toán có thẻ “Why $95.00?”: từng khoản nợ gốc cộng ra số phải trả, mỗi dòng mở ra các khoản chi tạo nên nó. Thẻ ẩn khi tắt Fewest payments. Có thêm test với 300 nhóm ngẫu nhiên.
 - Màn ghi thanh toán: câu “This only records a payment. No money moves.” nằm ngay trên nút Record, không phải cuộn xuống mới thấy.
 - Trang nhóm không còn khoảng trống thừa phía trên số dư sau khi lưu khoản chi. Nguyên nhân là danh sách khoản chi ước lượng sai chiều cao.

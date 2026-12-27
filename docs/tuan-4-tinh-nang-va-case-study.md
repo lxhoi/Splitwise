@@ -171,10 +171,10 @@ Hai trường hợp “có khoản mới khi đang xem” và “mình là ngư�
 
 | **Chỗ khác** | **Figma** | **Prototype** |
 |---|---|---|
-| Phép tính dưới số dư | “You paid $114.00 − your share $209.00” | Chưa có; số dư hiện dạng −$95.00 |
-| Nợ gốc cộng ra $95 | Nằm ngay ở Settle up | Chưa có danh sách này |
 | Có khoản mới khi đang xem Settle up | Có cảnh báo | Chưa có |
-| Người nhận báo chưa nhận được tiền | Có nút riêng | Phải tự xóa khoản thanh toán |
+| Nút trả nợ ở màn nhóm | Có số tiền: “Settle $95.00” | “Settle up”; số tiền hiện ở nút Record |
+| Câu nhắc app không chuyển tiền | “This records a payment. Send the money first, by bank or in cash.” | “This only records a payment. No money moves.” |
+| So sánh hai cách trả | Màn riêng “Who pays whom” | Sơ đồ và công tắc nằm ngay ở Settle up |
 
 ### 2. D4-02: Case study
 
