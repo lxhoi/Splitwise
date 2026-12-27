@@ -55,19 +55,23 @@ Tương phản đã tính (WCAG 2.2): chữ than trên `field` 4,98:1, trên `mi
 - 15 hình nhỏ cho 14 danh mục và thanh toán; dùng cả trong danh sách, biểu đồ và Trip line.
 - Quy tắc vẽ: viền than dày đều, bóng khối đổ 30°, năm màu cố định, khuôn mặt đơn giản. Vì cả bộ dùng chung bảng màu, quy định “không để mỗi icon một màu” vẫn được giữ.
 
-## 6. Sơ đồ ai trả ai (Settle up)
+## 6. Ai trả ai (Settle up)
 
-Hoi yêu cầu thiết kế lại ngày 27/12/2026, vì bản cũ xấu: mũi tên đậm và mũi tên nét đứt đan nhau giữa bốn ảnh, không ghi số tiền.
+Hoi chọn cách H ngày 27/12/2026: bỏ hình, đổi bằng tab.
 
-| App | Điểm | Quốc gia, ngày | Màn đã xem | Học được | Áp dụng |
-| --- | --- | --- | --- | --- | --- |
-| Venmo | 4,85 (15,5 triệu) | Mỹ, 25/12/2026 | [How we do the math](https://mobbin.com/screens/42ebbf4c-73b3-489f-8697-ce4c70db9d7c) | Một hình duy nhất cho thấy cách trả gọn hơn, có số tiền ngay trên hình | Tiêu đề “3 payments, not 6”, số tiền cạnh từng người |
-| [Origin](https://apps.apple.com/app/id1637693312) | 4,6 (4,1 nghìn) | Mỹ, 14/12/2026 | [Cash flow](https://mobbin.com/screens/7aae5ffd-d9dd-4da9-ac44-513d26e1228d) | Dòng tiền là dải, dải càng dày số tiền càng lớn | Mỗi lần trả là một dải, dày theo số tiền |
+- Hai tab “3 payments” và “6 payments” nằm ngay trên danh sách. Bấm tab nào thì danh sách đổi theo, nên thấy ngay hai cách trả khác nhau ở đâu.
+- Một danh sách duy nhất, khoản của bạn ở trên cùng. Bỏ hai tiêu đề “Your payments” và “Between others”, bỏ sơ đồ và công tắc.
+- Khi hai cách có cùng số lần trả thì không hiện tab.
+- Học từ [Venmo, Group summary](https://mobbin.com/screens/51f30af4-15ed-4a0e-88ab-8e2ce44482b6), 4,85 sao (15,5 triệu, Mỹ, 25/12/2026): hai tab ngay trên danh sách thành viên.
 
-- Người trả ở bên trái, người nhận ở bên phải, nên không cần mũi tên.
-- Dải bẻ góc 30°, cùng góc với các hình bị cắt. Dải cam là khoản bạn trả, dải trắng là khoản trả cho bạn, dải xanh là của người khác.
-- Tắt Fewest payments thì 3 dải thành 6 dải đan nhau. Hai hình cao bằng nhau nên công tắc không bị nhảy.
-- VoiceOver đọc từng khoản trả bằng chữ.
+Đã thử và bỏ, theo góp ý của Hoi:
+
+| Bản | Vì sao bỏ |
+| --- | --- |
+| Mũi tên đậm và nét đứt giữa bốn ảnh | Rối, không có số tiền |
+| Dải tiền dày theo số tiền, học từ [Origin](https://mobbin.com/screens/7aae5ffd-d9dd-4da9-ac44-513d26e1228d) (4,6 sao, Mỹ, 14/12/2026) | Hoi thấy còn xấu; 6 dải đan nhau khó theo |
+| [5 phương án có hình](../design/proposals/ai-tra-ai-5-phuong-an.png) | Hoi muốn đơn giản hơn |
+| [Một mũi tên, hoặc chỉ con số](../design/proposals/ai-tra-ai-3-cach-don-gian.png) | Hoi chọn tab |
 
 ## 7. Còn lại
 

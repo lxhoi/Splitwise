@@ -1,7 +1,7 @@
 import SwiftUI
 import TripLedger
 
-/// Who to pay. In a group it also shows how many payments simplifying saves.
+/// Who to pay. In a group, two tabs compare the fewest payments with paying every debt on its own.
 struct SettleView: View {
     let group: String?
     let friend: String?
@@ -32,45 +32,47 @@ struct SettleView: View {
         if routes.isEmpty {
             EmptyState(art: "cheers", title: "Everyone is settled up", text: "Nobody owes anything in \(group.name).") { EmptyView() }
         } else {
-            if mine.isEmpty { Callout(icon: "checkmark.circle", text: "You are settled up here.", color: .owed) }
-            list("Your payments", mine, group.id)
-            ForEach(currencies, id: \.self) { code in DebtSum(group: group, currency: code) }
-            list("Between others", others, group.id)
-            let ledger = store.ledger(group.id, currencies[0])
-            let before = ledger.originalRoutes, after = ledger.fewestRoutes
-            VStack(alignment: .leading, spacing: 0) {
-                PaymentPicture(people: group.members, before: before, after: after, simplified: group.simplify, currency: currencies[0])
-                    .padding(16).padding(.vertical, 4).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist)
-                ToggleRow(title: "Fewest payments", detail: before.count == after.count ? "This group already needs only \(after.count)." : group.simplify ? "Saves \(before.count - after.count) payment\(before.count - after.count == 1 ? "" : "s")." : "Turn on to make \(after.count) instead of \(before.count).", on: Binding { group.simplify } set: { on in
-                    var changed = group; changed.simplify = on; withAnimation(.snappy) { store.save(changed) }
-                })
-                .padding(.top, 8)
-                Button("How this works") { router.show(.explain) }.buttonStyle(.textLink).padding(.horizontal, 16).padding(.bottom, 8)
+            let before = currencies.reduce(0) { $0 + store.ledger(group.id, $1).originalRoutes.count }
+            let after = currencies.reduce(0) { $0 + store.ledger(group.id, $1).fewestRoutes.count }
+            VStack(alignment: .leading, spacing: 12) {
+                if before != after {
+                    Segments(options: [(true, payments(after)), (false, payments(before))], selection: Binding { group.simplify } set: { fewest in
+                        var changed = group; changed.simplify = fewest; store.save(changed)
+                    })
+                    .accessibilityLabel("How the group pays")
+                }
+                list(mine + others, group.id)
+                if before != after {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(group.simplify ? "The fewest payments. Everyone’s total stays the same." : "Every debt goes back to the original person.").font(.small).foregroundStyle(Color.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Button("How this works") { router.show(.explain) }.buttonStyle(.textLink)
+                    }
+                }
             }
-            .cardShape()
+            if mine.isEmpty { Callout(icon: "checkmark.circle", text: "You are settled up here.", color: .owed) }
+            ForEach(currencies, id: \.self) { code in DebtSum(group: group, currency: code) }
         }
     }
 
-    @ViewBuilder private func list(_ title: String, _ routes: [(String, Ledger.Route)], _ group: String) -> some View {
-        if !routes.isEmpty {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(title).font(.face(18, .bold))
-                Card {
-                    ForEach(routes, id: \.1) { code, route in
-                        Button { router.show(.pay(from: route.from, to: route.to, group: group)) } label: {
-                            HStack(spacing: 12) {
-                                Avatar(id: route.from == Store.me ? route.to : route.from)
-                                Text(route.from == Store.me ? "You pay \(store.name(route.to))" : "\(store.name(route.from)) pays \(store.object(route.to))").font(.face(16, .medium))
-                                Spacer(minLength: 8)
-                                Text(route.from == Store.me ? Money.signed(-route.amount, code) : route.to == Store.me ? Money.signed(route.amount, code) : Money.plain(route.amount, code)).font(.strong).monospacedDigit()
-                                    .foregroundStyle(route.from == Store.me ? Color.owe : route.to == Store.me ? .owed : .ink)
-                                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
-                            }
-                            .padding(.horizontal, 16).frame(minHeight: 60)
-                        }
-                        .buttonStyle(.row)
+    private func payments(_ count: Int) -> String { "\(count) payment\(count == 1 ? "" : "s")" }
+
+    /// Your own payments come first.
+    private func list(_ routes: [(String, Ledger.Route)], _ group: String) -> some View {
+        Card {
+            ForEach(routes, id: \.1) { code, route in
+                Button { router.show(.pay(from: route.from, to: route.to, group: group)) } label: {
+                    HStack(spacing: 12) {
+                        Avatar(id: route.from == Store.me ? route.to : route.from)
+                        Text(route.from == Store.me ? "You pay \(store.name(route.to))" : "\(store.name(route.from)) pays \(store.object(route.to))").font(.face(16, .medium))
+                        Spacer(minLength: 8)
+                        Text(route.from == Store.me ? Money.signed(-route.amount, code) : route.to == Store.me ? Money.signed(route.amount, code) : Money.plain(route.amount, code)).font(.strong).monospacedDigit()
+                            .foregroundStyle(route.from == Store.me ? Color.owe : route.to == Store.me ? .owed : .ink)
+                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
                     }
+                    .padding(.horizontal, 16).frame(minHeight: 60)
                 }
+                .buttonStyle(.row)
             }
         }
     }
@@ -165,136 +167,6 @@ struct DebtSum: View {
             }
         }
         .padding(.leading, 68).padding(.trailing, 16).padding(.bottom, 14)
-    }
-}
-
-/// Payers on the left, receivers on the right. Each payment is a band as tall as its amount, and it turns at the 30° of the cut drawings.
-/// Your own payments are orange, and money coming to you is white.
-struct PaymentPicture: View {
-    let people: [String]
-    let before: [Ledger.Route]
-    let after: [Ledger.Route]
-    let simplified: Bool
-    let currency: String
-    @Environment(Store.self) private var store
-
-    private var routes: [Ledger.Route] { simplified ? after : before }
-
-    var body: some View {
-        let plan = Plan(routes, people: people, scale: scale)
-        // Both pictures share one height, so nothing below moves when the switch changes.
-        let height = max(Plan(before, people: people, scale: scale).height, Plan(after, people: people, scale: scale).height)
-        VStack(alignment: .leading, spacing: 14) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.heading)
-                Text(simplified ? "Everyone’s total stays the same." : "Each debt goes back to the original person.").font(.small)
-            }
-            HStack { Text("Pays"); Spacer(); Text("Gets") }.font(.face(13, .semibold))
-            GeometryReader { box in
-                let top = (height - plan.height) / 2
-                ZStack {
-                    ForEach(plan.bands) { band in
-                        BandShape(start: band.start + top, end: band.end + top, thickness: band.thickness)
-                            .fill(band.route.from == Store.me ? Color.settle : band.route.to == Store.me ? .card : .field)
-                            .overlay { BandShape(start: band.start + top, end: band.end + top, thickness: band.thickness).stroke(Color.ink, style: StrokeStyle(lineWidth: 2.5, lineJoin: .round)) }
-                            .transition(.opacity)
-                    }
-                    .padding(.horizontal, side)
-                    ForEach(plan.payers) { node in person(node, pays: true).position(x: side / 2, y: node.middle + top).transition(.opacity) }
-                    ForEach(plan.receivers) { node in person(node, pays: false).position(x: box.size.width - side / 2, y: node.middle + top).transition(.opacity) }
-                }
-            }
-            .frame(height: height)
-        }
-        .foregroundStyle(Color.ink)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(([title] + routes.map { "\(store.name($0.from)) \($0.from == Store.me ? "pay" : "pays") \(store.object($0.to)) \(Money.plain($0.amount, currency))" }).joined(separator: ". "))
-    }
-
-    /// Room for a photo, a name and an amount on each side.
-    private let side: CGFloat = 96
-
-    /// Points for one cent: the busier picture is 120 points tall.
-    private var scale: CGFloat { 120 / CGFloat(max([before, after].map { $0.reduce(0) { $0 + $1.amount } }.max() ?? 1, 1)) }
-
-    private var title: String {
-        let count = "\(routes.count) payment\(routes.count == 1 ? "" : "s")"
-        return simplified && before.count > after.count ? "\(count), not \(before.count)" : count
-    }
-
-    private func person(_ node: Plan.Node, pays: Bool) -> some View {
-        let label = VStack(alignment: pays ? .leading : .trailing, spacing: 0) {
-            Text(store.name(node.id)).font(.face(13, .medium))
-            Text(Money.short(node.amount, currency)).font(.face(14, .semibold)).monospacedDigit()
-        }
-        .lineLimit(1).minimumScaleFactor(0.6)
-        let photo = Avatar(id: node.id, size: 36).overlay { Circle().stroke(Color.ink, lineWidth: 2.5) }
-        return HStack(spacing: 6) { if pays { photo; label; Spacer(minLength: 0) } else { Spacer(minLength: 0); label; photo } }.frame(width: side - 6)
-    }
-
-    /// Where each person and band sits.
-    struct Plan {
-        struct Node: Identifiable { let id: String; let amount: Int; let middle: CGFloat }
-        struct Band: Identifiable { let route: Ledger.Route; let start: CGFloat; let end: CGFloat; let thickness: CGFloat; var id: String { route.from + ">" + route.to } }
-        let payers: [Node], receivers: [Node], bands: [Band], height: CGFloat
-
-        init(_ routes: [Ledger.Route], people: [String], scale: CGFloat) {
-            let rank = { (person: String) in person == Store.me ? -1 : people.firstIndex(of: person) ?? people.count }
-            let thickness = { (route: Ledger.Route) in max(5, CGFloat(route.amount) * scale) }
-            let out = Dictionary(grouping: routes, by: \.from), into = Dictionary(grouping: routes, by: \.to)
-            let total = { (list: [Ledger.Route]) in list.reduce(0) { $0 + $1.amount } }
-            let left = out.keys.sorted { rank($0) < rank($1) }
-            let right = into.keys.sorted { (total(into[$0]!), rank($1)) > (total(into[$1]!), rank($0)) }
-
-            /// Stacks one side and centres it in the taller one.
-            func stack(_ side: [String], _ groups: [String: [Ledger.Route]]) -> (rows: [CGFloat], height: CGFloat) {
-                let rows = side.map { max(44, groups[$0]!.reduce(0) { $0 + thickness($1) }) }
-                return (rows, rows.reduce(0, +) + 12 * CGFloat(max(rows.count - 1, 0)))
-            }
-            let a = stack(left, out), b = stack(right, into)
-            let height = max(a.height, b.height)
-            func nodes(_ side: [String], _ groups: [String: [Ledger.Route]], _ stack: (rows: [CGFloat], height: CGFloat)) -> [Node] {
-                var y = (height - stack.height) / 2
-                return zip(side, stack.rows).map { person, row in
-                    defer { y += row + 12 }
-                    return Node(id: person, amount: total(groups[person]!), middle: y + row / 2)
-                }
-            }
-            let payers = nodes(left, out, a), receivers = nodes(right, into, b)
-            // Bands leave and arrive in the order of the people at their other end, so they cross as little as possible.
-            func edges(_ nodes: [Node], _ groups: [String: [Ledger.Route]], other: (Ledger.Route) -> String, in others: [Node]) -> [Ledger.Route: CGFloat] {
-                var edges: [Ledger.Route: CGFloat] = [:]
-                for node in nodes {
-                    let list = groups[node.id]!.sorted { x, y in others.firstIndex { $0.id == other(x) }! < others.firstIndex { $0.id == other(y) }! }
-                    var y = node.middle - list.reduce(0) { $0 + thickness($1) } / 2
-                    for route in list { edges[route] = y; y += thickness(route) }
-                }
-                return edges
-            }
-            let starts = edges(payers, out, other: \.to, in: receivers), ends = edges(receivers, into, other: \.from, in: payers)
-            self.payers = payers; self.receivers = receivers; self.height = height
-            bands = routes.sorted { $0.amount > $1.amount }.map { Band(route: $0, start: starts[$0]!, end: ends[$0]!, thickness: thickness($0)) }
-        }
-    }
-
-    /// A level band that changes height along a 30° slope, or a steeper one when there is no room.
-    private struct BandShape: Shape {
-        var start: CGFloat, end: CGFloat, thickness: CGFloat
-        var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
-            get { .init(start, .init(end, thickness)) }
-            set { start = newValue.first; end = newValue.second.first; thickness = newValue.second.second }
-        }
-        func path(in rect: CGRect) -> Path {
-            let run = min(rect.width - 24, abs(end - start) * 3.0.squareRoot())
-            let turn = rect.midX - run / 2, back = rect.midX + run / 2
-            return Path { path in
-                path.addLines([
-                    CGPoint(x: rect.minX, y: start), CGPoint(x: turn, y: start), CGPoint(x: back, y: end), CGPoint(x: rect.maxX, y: end),
-                    CGPoint(x: rect.maxX, y: end + thickness), CGPoint(x: back, y: end + thickness), CGPoint(x: turn, y: start + thickness), CGPoint(x: rect.minX, y: start + thickness)
-                ])
-                path.closeSubpath()
-            }
-        }
     }
 }
 
@@ -550,7 +422,7 @@ struct ExplainView: View {
                     step("3", "Repeat until everyone is at zero.")
                 }
             }
-            Callout(icon: "person.2", text: "You may be asked to pay someone you did not borrow from. Turn this off in Group info to keep every debt with the original person.")
+            Callout(icon: "person.2", text: "You may be asked to pay someone you did not borrow from. Choose the tab with more payments to keep every debt with the original person.")
         }
     }
     private func step(_ number: String, _ text: String) -> some View {
