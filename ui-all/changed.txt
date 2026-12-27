@@ -1,2 +1,10 @@
-01-01-welcome--default.png
-09-17-about--default.png
+02-05-group--default.png
+02-06-group--trip-line-step-selected.png
+02-08-group--everyone.png
+03-20-group--expense-saved-toast.png
+05-02-settle-up--group.png
+05-06-pay--full.png
+05-07-pay--half.png
+05-08-pay--error.png
+05-10-payment--undone.png
+05-16-settle-up--you-are-settled.png
