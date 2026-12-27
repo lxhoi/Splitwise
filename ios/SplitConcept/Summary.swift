@@ -20,21 +20,21 @@ struct SummaryView: View {
             VStack(alignment: .leading, spacing: 16) {
                 period(months)
                 if entries.isEmpty {
-                    EmptyState(icon: "chart.bar", title: "Nothing to add up yet", text: "Totals appear after the first expense.") { EmptyView() }
+                    EmptyState(art: "charts", title: "Nothing to add up yet", text: "Totals appear after the first expense.") { EmptyView() }
                 } else {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Group spent").foregroundStyle(.white.opacity(0.92))
-                        BigAmount(Money.plain(spent, code), size: 44)
+                        Text("Group spent")
+                        BigAmount(Money.plain(spent, code), size: 56)
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
-                                Capsule().fill(.white.opacity(0.22))
-                                Capsule().fill(.white).frame(width: max(box.size.width * CGFloat(totals.share) / CGFloat(max(spent, 1)), 6))
+                                Capsule().fill(.white)
+                                Capsule().fill(Color.ink).frame(width: max(box.size.width * CGFloat(totals.share) / CGFloat(max(spent, 1)), 6))
                             }
                         }
-                        .frame(height: 12)
+                        .frame(height: 18)
                         Text("Your share is \(Money.plain(totals.share, code)), \(Int((Double(totals.share) / Double(max(spent, 1)) * 100).rounded()))% of it").font(.small)
                     }
-                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
+                    .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 28))
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             AmountLine(label: "You paid", value: Money.plain(totals.paid, code))
@@ -141,7 +141,7 @@ struct ChartsView: View {
             .scrollIndicators(.never)
             ZStack {
                 if shown.isEmpty {
-                    EmptyState(icon: "chart.pie", title: "No expenses here", text: "Choose another period or category.") { EmptyView() }
+                    EmptyState(art: "charts", title: "No expenses here", text: "Choose another period or category.") { EmptyView() }
                 } else if overTime { bars(shown) } else { slices(shown) }
             }
             .blur(radius: store.isPro ? 0 : 7).allowsHitTesting(store.isPro).accessibilityHidden(!store.isPro)
@@ -181,7 +181,7 @@ struct ChartsView: View {
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
                                 Capsule().fill(Color.pressed)
-                                Capsule().fill(Color.action).frame(width: max(box.size.width * part, 6))
+                                Capsule().fill(Color.brand).frame(width: max(box.size.width * part, 6))
                             }
                         }
                         .frame(height: 8)
@@ -208,7 +208,7 @@ struct ChartsView: View {
             HStack(alignment: .bottom, spacing: 10) {
                 ForEach(months.indices, id: \.self) { index in
                     VStack(spacing: 6) {
-                        Color.action.frame(height: max(CGFloat(sums[index]) / CGFloat(most) * 150, 2)).clipShape(.rect(topLeadingRadius: 6, topTrailingRadius: 6))
+                        Color.brand.frame(height: max(CGFloat(sums[index]) / CGFloat(most) * 150, 2)).clipShape(.rect(topLeadingRadius: 6, topTrailingRadius: 6))
                         Text(months[index].month.prefix(3)).font(.caption13).foregroundStyle(Color.muted)
                     }
                 }
@@ -241,7 +241,7 @@ struct ExportView: View {
         let count = store.entries(in: id).count
         Panel(title: "Export") {
             if count == 0 {
-                EmptyState(icon: "square.and.arrow.up", title: "Nothing to export", text: "Add an expense first.") { EmptyView() }
+                EmptyState(art: "receipt", title: "Nothing to export", text: "Add an expense first.") { EmptyView() }
             } else {
                 Text("\(store.place(id)): \(count) entries as a CSV table. It opens in Numbers, Excel and Google Sheets.").foregroundStyle(Color.muted)
                 ScrollView(.horizontal) { Text(csv.split(separator: "\n").prefix(8).joined(separator: "\n")).font(.system(size: 12, design: .monospaced)).padding(14) }.scrollIndicators(.never).cardShape()
@@ -268,7 +268,7 @@ struct SearchView: View {
             SearchField(text: $text, hint: "Name, person, group or amount").focused($focused)
             Text(text.isEmpty ? "All expenses, newest first" : found.count == 1 ? "1 result" : "\(found.count) results").font(.small).foregroundStyle(Color.muted)
             if found.isEmpty {
-                EmptyState(icon: "magnifyingglass", title: "No results", text: "Try fewer letters, a person’s name or an amount.") { EmptyView() }
+                EmptyState(art: "search", title: "No results", text: "Try fewer letters, a person’s name or an amount.") { EmptyView() }
             } else {
                 LazyVStack(spacing: 0) {
                     ForEach(found) { entry in

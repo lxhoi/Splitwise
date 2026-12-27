@@ -165,25 +165,25 @@ struct ExpenseEditor: View {
                             Text(Currency.named(draft.currency).symbol).font(.face(28, .bold))
                             Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold))
                         }
-                        .padding(.horizontal, 12).frame(height: 56).background(Color.pressed, in: .rect(cornerRadius: 12))
+                        .padding(.horizontal, 12).frame(height: 56).background(Color.card, in: .capsule)
                     }
                     .buttonStyle(.plain).accessibilityLabel("Currency, \(draft.currency)")
-                    TextField("", text: $draft.amount, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.muted.opacity(0.6)))
-                        .textFieldStyle(.plain).font(.face(48, .bold)).amountKeyboard().focused($amountFocused).accessibilityLabel("Amount")
+                    TextField("", text: $draft.amount, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.ink.opacity(0.55)))
+                        .textFieldStyle(.plain).font(.face(64, .bold)).amountKeyboard().focused($amountFocused).accessibilityLabel("Amount")
                 }
                 if tried && draft.cents == nil { ErrorLine(draft.problem(store) ?? "") }
-                Rule().padding(.leading, -16)
+                Color.ink.frame(height: 2)
                 HStack(spacing: 10) {
-                    Button { step = .category } label: { CategoryIcon(id: draft.category, size: 44) }
+                    Button { step = .category } label: { CategoryIcon(id: draft.category, size: 52) }
                         .buttonStyle(.plain).accessibilityLabel("Category, \(Category.named(draft.category).name)")
-                    TextField("", text: $draft.title, prompt: Text("What was it for?").foregroundStyle(Color.muted))
+                    TextField("", text: $draft.title, prompt: Text("What was it for?").foregroundStyle(Color.ink.opacity(0.75)))
                         .textFieldStyle(.plain).font(.face(18, .medium)).frame(minHeight: 44)
                         .onChange(of: draft.title) { _, text in
                             if !draft.pickedCategory { draft.category = Category.guess(text) ?? "general" }
                         }
                 }
             }
-            .padding(16).cardShape()
+            .padding(16).background(Color.field, in: .rect(cornerRadius: 28))
 
             Card {
                 // First in the card, so the shares stay visible above the keyboard.
@@ -266,17 +266,17 @@ struct ExpenseEditor: View {
             let old = draft.original.map { $0.group == draft.group && $0.currency == draft.currency ? $0.change(for: Store.me) : 0 } ?? 0
             let next = now - old + entry.change(for: Store.me)
             if draft.original == nil || now != next { VStack(alignment: .leading, spacing: 8) {
-                Text("Your balance \(draft.group == nil ? "outside groups" : "in \(store.place(draft.group))")").font(.small).foregroundStyle(.white.opacity(0.92))
+                Text("Your balance \(draft.group == nil ? "outside groups" : "in \(store.place(draft.group))")").font(.small)
                 HStack(spacing: 10) {
-                    Text(Money.signed(now, draft.currency)).foregroundStyle(Color.balanceOnDark(now))
+                    Text(Money.signed(now, draft.currency))
                     Image(systemName: "arrow.right").font(.system(size: 14, weight: .bold))
-                    Text(Money.signed(next, draft.currency)).foregroundStyle(Color.balanceOnDark(next)).contentTransition(.numericText())
+                    Text(Money.signed(next, draft.currency)).contentTransition(.numericText())
                 }
                 .font(.heading).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-                if let odd = oddCent(entry) { Text(odd).font(.caption13).foregroundStyle(.white.opacity(0.92)) }
+                if let odd = oddCent(entry) { Text(odd).font(.caption13) }
             }
-            .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.brand, in: .rect(cornerRadius: 16)).accessibilityElement(children: .combine) }
+            .padding(20).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.mist, in: .rect(cornerRadius: 24)).accessibilityElement(children: .combine) }
         }
     }
 
@@ -471,7 +471,7 @@ struct CategoryStep: View {
             if found.isEmpty { Callout(icon: "magnifyingglass", text: "No category matches “\(search)”.") }
             ForEach(found.map(\.section).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { section in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(section).font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                    Text(section).font(.face(18, .bold))
                     Card {
                         ForEach(found.filter { $0.section == section }) { category in
                             CheckRow(title: category.name, checked: category.id == selected) { CategoryIcon(id: category.id) } action: { pick(category.id) }
@@ -495,7 +495,7 @@ private struct PlaceStep: View {
             let groups = store.groups.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
             let friends = store.friends.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
             if !groups.isEmpty {
-                Text("Groups").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                Text("Groups").font(.face(18, .bold))
                 Card {
                     ForEach(groups) { group in
                         CheckRow(title: group.name, detail: "\(group.members.count) people", checked: draft.group == group.id) { GroupIcon(group: group, size: 40) } action: {
@@ -506,7 +506,7 @@ private struct PlaceStep: View {
                 }
             }
             if !friends.isEmpty {
-                Text("People, outside any group").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                Text("People, outside any group").font(.face(18, .bold))
                 Card {
                     ForEach(friends) { friend in
                         CheckRow(title: friend.name, detail: friend.joined ? nil : "Invited", checked: draft.group == nil && draft.others.contains(friend.id)) { Avatar(id: friend.id) } action: {
@@ -518,7 +518,7 @@ private struct PlaceStep: View {
                 }
             }
             if groups.isEmpty && friends.isEmpty {
-                EmptyState(icon: "person.badge.plus", title: "Nobody here yet", text: "Add a friend to share this expense with.") {
+                EmptyState(art: "cheers", title: "Nobody here yet", text: "Add a friend to share this expense with.") {
                     Button("Add friend") { router.show(.addFriend) }.buttonStyle(.main)
                 }
             }

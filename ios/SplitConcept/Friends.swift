@@ -7,11 +7,11 @@ struct FriendsView: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     var body: some View {
-        Screen(title: "Friends", root: true) {
+        Screen(title: "Friends", field: .mist, root: true) {
+            OverallHeader()
             VStack(alignment: .leading, spacing: 16) {
-                OverallCard()
                 if store.friends.isEmpty {
-                    EmptyState(icon: "person.2", title: "Add your first friend", text: "Then you can split a bill in a few taps.") {
+                    EmptyState(art: "cheers", title: "Add your first friend", text: "Then you can split a bill in a few taps.") {
                         Button("Add friend") { router.show(.addFriend) }.buttonStyle(.main)
                         Button("Scan a code") { router.show(.scan) }.buttonStyle(.quiet)
                     }
@@ -21,7 +21,7 @@ struct FriendsView: View {
                     let shown = store.friends.filter { filter.keeps(store.balance(with: $0.id)) }
                     VStack(spacing: 12) {
                         if shown.isEmpty {
-                            EmptyState(icon: "line.3.horizontal.decrease", title: "Nobody here", text: "No friend matches “\(filter.rawValue)”.") { Button("Clear filter") { filter = .all }.buttonStyle(.quiet) }
+                            EmptyState(art: "search", title: "Nobody here", text: "No friend matches “\(filter.rawValue)”.") { Button("Clear filter") { filter = .all }.buttonStyle(.quiet) }
                         } else {
                             Card { ForEach(shown) { row($0) } }
                         }
@@ -30,7 +30,7 @@ struct FriendsView: View {
                     .padding(.horizontal, 20)
                 }
             }
-            .padding(.top, 4)
+            .padding(.top, 20).sheetTop()
         } trailing: {
             IconButton("magnifyingglass", "Search") { router.show(.search) }
             IconButton("person.badge.plus", "Add friend") { router.show(.addFriend) }
@@ -71,17 +71,20 @@ struct FriendView: View {
             let places = store.places(with: id), purse = store.balance(with: id)
             let loose = store.entries(in: nil).filter { $0.people.contains(id) }
             let shared = store.groups.filter { $0.members.contains(id) }
-            Screen(title: friend.name, dark: true) {
-                BalanceHeader(label: purse.count == 1 ? (purse.values.first ?? 0 > 0 ? "\(friend.first) owes you" : "You owe \(friend.first)") : "Between you and \(friend.first)", purse: purse) {
+            Screen(title: friend.name, field: .field) {
+                BalanceHeader(label: purse.count == 1 ? (purse.values.first ?? 0 > 0 ? "\(friend.first) owes you" : "You owe \(friend.first)") : "You and \(friend.first)", purse: purse) {
+                    Avatar(id: id, size: 104).overlay { Circle().stroke(Color.ink, lineWidth: 4) }.padding(.bottom, 8)
+                } below: {
                     if places.count > 1 {
                         VStack(spacing: 6) {
                             ForEach(places) { place in
-                                HStack { Text(place.group == nil ? "Outside groups" : store.place(place.group)); Spacer(); Text(Money.signed(place.amount, place.currency)).monospacedDigit().foregroundStyle(Color.balanceOnDark(place.amount)) }
+                                HStack { Text(place.group == nil ? "Outside groups" : store.place(place.group)); Spacer(); Text(Money.signed(place.amount, place.currency)).monospacedDigit() }
                             }
                         }
-                        .font(.face(15, .medium)).foregroundStyle(.white)
+                        .font(.face(16, .medium))
                     }
                 }
+                VStack(alignment: .leading, spacing: 0) {
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
                         if purse.values.contains(where: { $0 > 0 }) { Chip(title: "Remind", icon: "bell") { router.show(.remind(id)) } }
@@ -90,7 +93,7 @@ struct FriendView: View {
                     }
                     .padding(.horizontal, 20)
                 }
-                .scrollIndicators(.never).padding(.top, 12)
+                .scrollIndicators(.never)
                 VStack(alignment: .leading, spacing: 0) {
                     if !friend.joined {
                         VStack(alignment: .leading, spacing: 12) {
@@ -106,7 +109,7 @@ struct FriendView: View {
                             ForEach(shared) { group in
                                 Button { router.push(.group(group.id)) } label: {
                                     HStack(spacing: 12) {
-                                        GroupIcon(group: group, size: 40)
+                                        GroupIcon(group: group)
                                         Text(group.name).font(.face(16, .medium))
                                         Spacer(minLength: 8)
                                         BalanceLabel(purse: Dictionary(places.filter { $0.group == group.id }.map { ($0.currency, $0.amount) }, uniquingKeysWith: +))
@@ -118,9 +121,11 @@ struct FriendView: View {
                         }
                     }
                     if !loose.isEmpty { SectionTitle("Outside groups").padding(.bottom, -20); EntryDays(entries: loose) }
-                    if shared.isEmpty && loose.isEmpty { EmptyState(icon: "list.bullet.rectangle", title: "Nothing shared yet", text: "Add an expense with \(friend.first).") { EmptyView() }.padding(.top, 16) }
+                    if shared.isEmpty && loose.isEmpty { EmptyState(art: "receipt", title: "Nothing shared yet", text: "Add an expense with \(friend.first).") { EmptyView() }.padding(.top, 16) }
                 }
                 .padding(.horizontal, 20)
+                }
+                .padding(.top, 16).sheetTop()
             } trailing: {
                 IconButton("gearshape", "Friend settings") { router.push(.friendSettings(id)) }
             } bottom: {
@@ -267,7 +272,7 @@ struct AddFriendView: View {
     private var confirm: some View {
         Panel(title: "Send invite", back: { review = false }) {
             VStack(alignment: .leading, spacing: 4) { Text(name).font(.heading); Text(email).foregroundStyle(Color.muted) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
-            Text("They get this message").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+            Text("They get this message").font(.face(18, .bold))
             Text("\(store.data.profile.name) wants to split expenses with you. Join to see your shared balance.").padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
             Callout(icon: "info.circle", text: "The prototype adds them as invited. No message is sent.")
         } bottom: {
@@ -306,6 +311,7 @@ struct RemindView: View {
 
     var body: some View {
         Panel(title: "Remind \(store.name(id))") {
+            Banner(art: "bell")
             let owed = store.places(with: id).filter { $0.amount > 0 }
             if !owed.isEmpty {
                 Card(padded: true) {
@@ -333,11 +339,11 @@ struct ScanView: View {
             if mine {
                 VStack(spacing: 14) {
                     Avatar(id: Store.me, size: 56)
-                    Text(store.data.profile.name).font(.heading).foregroundStyle(.white)
+                    Text(store.data.profile.name).font(.heading)
                     QRCode(text: link).frame(width: 200, height: 200).padding(16).background(.white, in: .rect(cornerRadius: 16))
-                    Text(link).font(.caption13).foregroundStyle(.white.opacity(0.92))
+                    Text(link).font(.caption13)
                 }
-                .padding(24).frame(maxWidth: .infinity).background(Color.brand, in: .rect(cornerRadius: 16))
+                .padding(24).frame(maxWidth: .infinity).background(Color.field, in: .rect(cornerRadius: 28))
                 ShareLink(item: link) { Text("Share code") }.buttonStyle(.main)
                 Button("Copy link") { Clipboard.copy(link); router.say("Link copied") }.buttonStyle(.quiet)
                 Button("Change code") {
@@ -351,7 +357,7 @@ struct ScanView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 16).fill(Color.ink)
                     RoundedRectangle(cornerRadius: 12).stroke(.white, style: StrokeStyle(lineWidth: 2, dash: [8, 6])).padding(48)
-                    Image(systemName: "qrcode").font(.system(size: 90)).foregroundStyle(.white.opacity(0.35))
+                    Art("scan", size: 170)
                 }
                 .frame(height: 320).accessibilityLabel("Camera, simulated")
                 Text("Hold the box over your friend’s code.").frame(maxWidth: .infinity)

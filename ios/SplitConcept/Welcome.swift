@@ -38,25 +38,29 @@ struct WelcomeView: View {
     private func go(_ next: Step) { tried = false; step = next }
 
     private var start: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Spacer()
-            Mark().frame(height: 150)
-            Text("See what you owe, and why").font(.face(40, .bold)).fixedSize(horizontal: false, vertical: true)
-            Text("Split a trip, a home or a dinner. Every balance shows the expenses behind it.").foregroundStyle(.white.opacity(0.92))
-            Spacer()
+        VStack(alignment: .leading, spacing: 0) {
+            Spacer(minLength: 0)
+            Text("Split it.\nSee why.\nStay friends.").font(.face(50, .bold)).tracking(-1.5).lineSpacing(-10).fixedSize(horizontal: false, vertical: true)
+            Text("Split a trip, a home or a dinner. Every balance shows the expenses behind it.").padding(.top, 10).padding(.bottom, 20)
             VStack(spacing: 12) {
-                Button("Create account") { go(.signup) }.buttonStyle(.settle)
+                Button("Create account") { go(.signup) }.buttonStyle(.main)
                 Button("Log in") { go(.login) }.buttonStyle(.quiet)
-                Text("A redesign concept of Splitwise, not a real service.").font(.caption13).foregroundStyle(.white.opacity(0.92)).frame(maxWidth: .infinity)
+                Text("A redesign concept of Splitwise, not a real service.").font(.caption13).frame(maxWidth: .infinity)
             }
         }
-        .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top + 16).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.brand).darkArea(.full)
+        .padding(.horizontal, 24).padding(.bottom, phone.bottom + 4)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(alignment: .top) {
+            // Wider than the screen, so the arms come in from its edges.
+            Image(decorative: "Art/hero").resizable().scaledToFit().frame(width: 470).padding(.top, -6)
+        }
+        .background(Color.field).clipped()
     }
 
-    private func page(_ title: String, back: Step, @ViewBuilder _ content: @escaping () -> some View, action: String, run: @escaping () -> Void) -> some View {
+    private func page(_ title: String, art: String? = nil, back: Step, @ViewBuilder _ content: @escaping () -> some View, action: String, run: @escaping () -> Void) -> some View {
         TopInset {
             Panel(title: "", back: { go(back) }) {
+                if let art { Banner(art: art) }
                 Text(title).font(.h1)
                 content()
             } bottom: {
@@ -83,14 +87,14 @@ struct WelcomeView: View {
     }
 
     private var forgot: some View {
-        page("Reset your password", back: .login, {
+        page("Reset your password", art: "lock", back: .login, {
             Text("We’ll email you a link to choose a new one.").foregroundStyle(Color.muted)
             Field(label: "Email", text: $email, hint: "name@example.com", error: tried && !Check.email(email) ? "Enter an email like name@example.com." : nil).emailKeyboard()
         }, action: "Send link") { tried = true; if Check.email(email) { go(.sent) } }
     }
 
     private var sent: some View {
-        page("Check your email", back: .forgot, {
+        page("Check your email", art: "mail", back: .forgot, {
             Text("If \(email) has an account, a link is on its way. It works for one hour.").foregroundStyle(Color.muted)
             Callout(icon: "info.circle", text: "The prototype doesn’t send email. The sample password is still “\(store.data.profile.password)”.")
         }, action: "Back to log in") { go(.login) }
@@ -124,41 +128,24 @@ struct WelcomeView: View {
     }
 
     private var tour: some View {
-        let pages = [("Start with a group", "A trip, a home, a couple. Everyone in it sees the same expenses.", "square.stack.3d.up"),
-                     ("Follow the line", "Each step shows how one expense changed your balance.", "chart.line.uptrend.xyaxis"),
-                     ("Settle in fewer payments", "One payment can cover several groups. You always see why.", "arrow.left.arrow.right")]
-        return VStack(alignment: .leading, spacing: 16) {
-            HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.textLink(.white)) }
-            Spacer()
-            Image(systemName: pages[page].2).font(.system(size: 64, weight: .semibold)).foregroundStyle(Color.mint).frame(height: 90)
-            Text(pages[page].0).font(.face(36, .bold)).fixedSize(horizontal: false, vertical: true)
-            Text(pages[page].1).foregroundStyle(.white.opacity(0.92))
-            Spacer()
-            HStack(spacing: 8) { ForEach(0..<3, id: \.self) { index in Capsule().fill(.white.opacity(index == page ? 1 : 0.35)).frame(width: index == page ? 24 : 8, height: 8) } }.accessibilityLabel("Page \(page + 1) of 3")
-            Button(page < 2 ? "Next" : "Start") { if page < 2 { withAnimation(.snappy) { page += 1 } } else { store.start(profile) } }.buttonStyle(.settle)
-        }
-        .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(Color.brand).darkArea(.full)
-    }
-}
-
-/// The step line as the app's mark.
-private struct Mark: View {
-    var body: some View {
-        GeometryReader { box in
-            let levels: [CGFloat] = [0.5, 0.75, 0.6, 0.85, 0.3, 0.12]
-            let width = box.size.width / CGFloat(levels.count)
-            Path { path in
-                path.move(to: CGPoint(x: 0, y: box.size.height * 0.5))
-                for (index, level) in levels.enumerated() {
-                    path.addLine(to: CGPoint(x: CGFloat(index) * width, y: level * box.size.height))
-                    path.addLine(to: CGPoint(x: CGFloat(index + 1) * width, y: level * box.size.height))
-                }
+        let pages = [("One piece for each person", "Start a group for a trip, a home or a dinner. Everyone in it sees the same expenses."),
+                     ("Every step is an expense", "White steps are money you get back. Dark steps are money you owe."),
+                     ("Settle up, whole again", "One payment can cover several groups. When you are even, the pieces close.")]
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.textLink(.ink)) }
+            Spacer(minLength: 0)
+            ZStack {
+                if page == 1 { Art("stairs", size: 300).transition(.opacity) } else { CutArt(name: "trip", size: 300, people: 4, open: page == 0).transition(.opacity) }
             }
-            .stroke(Color.white, style: StrokeStyle(lineWidth: 4, lineJoin: .round))
-            Circle().fill(Color.mint).frame(width: 18, height: 18).position(x: width * 5.5, y: box.size.height * 0.12)
+            .frame(maxWidth: .infinity)
+            Spacer(minLength: 0)
+            Text(pages[page].0).font(.face(44, .bold)).tracking(-1).lineSpacing(-6).fixedSize(horizontal: false, vertical: true)
+            Text(pages[page].1).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) { ForEach(0..<3, id: \.self) { index in Capsule().fill(Color.ink.opacity(index == page ? 1 : 0.3)).frame(width: index == page ? 24 : 8, height: 8) } }.padding(.vertical, 8).accessibilityElement().accessibilityLabel("Page \(page + 1) of 3")
+            Button(page < 2 ? "Next" : "Start") { if page < 2 { withAnimation(.snappy) { page += 1 } } else { store.start(profile) } }.buttonStyle(.main)
         }
-        .accessibilityHidden(true)
+        .padding(.horizontal, 24).padding(.top, phone.top).padding(.bottom, phone.bottom + 12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(page == 1 ? Color.mist : .field)
     }
 }
 
@@ -168,12 +155,12 @@ struct LockView: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Image(systemName: "faceid").font(.system(size: 64)).foregroundStyle(.white)
-            Text("Locked").font(.h1)
-            Text("Your balances are hidden until you unlock.").foregroundStyle(.white.opacity(0.92))
+            Art("lock", size: 260)
+            Text("Locked").font(.face(50, .bold)).tracking(-1.5)
+            Text("Your balances are hidden until you unlock.")
             Spacer()
-            Button("Unlock with Face ID") { store.locked = false }.buttonStyle(.settle)
+            Button("Unlock with Face ID") { store.locked = false }.buttonStyle(.main)
         }
-        .foregroundStyle(.white).padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.brand).darkArea(.full)
+        .padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.field)
     }
 }

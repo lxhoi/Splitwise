@@ -31,7 +31,7 @@ struct EntryView: View {
                 writer
             }
         } else {
-            Screen(title: "Expense") { EmptyState(icon: "questionmark.folder", title: "This is gone", text: "The expense or its group was removed.") { EmptyView() }.padding(20) }
+            Screen(title: "Expense") { EmptyState(art: "empty", title: "This is gone", text: "The expense or its group was removed.") { EmptyView() }.padding(20) }
         }
     }
 
@@ -54,36 +54,36 @@ struct EntryView: View {
         return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 if entry.isPayment {
-                    IconTile(icon: "arrow.left.arrow.right", size: 48)
+                    ArtTile(art: "cat-payment", size: 72)
                 } else {
-                    CategoryIcon(id: entry.category, size: 48)
+                    CategoryIcon(id: entry.category, size: 72)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.isPayment ? paymentTitle(entry) : entry.title).font(.heading)
-                    Text("\(entry.date.day), \(store.place(entry.group))").font(.small).foregroundStyle(.white.opacity(0.92))
+                    Text("\(entry.date.day), \(store.place(entry.group))").font(.small)
                 }
             }
-            BigAmount(Money.plain(entry.amount, entry.currency), size: 48).strikethrough(entry.isDeleted)
+            BigAmount(Money.plain(entry.amount, entry.currency), size: 60).strikethrough(entry.isDeleted)
             if !entry.isDeleted && change != 0, let line = store.ledger(entry.group, entry.currency).lines(for: Store.me).first(where: { $0.id == id }) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Your balance \(entry.group == nil ? "outside groups" : "in \(store.place(entry.group))")").font(.small).foregroundStyle(.white.opacity(0.92))
+                    Text("Your balance \(entry.group == nil ? "outside groups" : "in \(store.place(entry.group))")").font(.small)
                     HStack(spacing: 8) {
-                        Text(Money.signed(line.balance - change, entry.currency)).foregroundStyle(Color.balanceOnDark(line.balance - change))
+                        Text(Money.signed(line.balance - change, entry.currency))
                         Image(systemName: "arrow.right").font(.system(size: 13, weight: .bold)).accessibilityLabel("to")
-                        Text(Money.signed(line.balance, entry.currency)).foregroundStyle(Color.balanceOnDark(line.balance))
+                        Text(Money.signed(line.balance, entry.currency))
                     }
                     .font(.heading).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 }
-                .padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.black.opacity(0.14), in: .rect(cornerRadius: 12))
+                .padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.white.opacity(0.6), in: .rect(cornerRadius: 18))
                 .accessibilityElement(children: .combine)
             }
             HStack(spacing: 8) {
-                Text("Added by \(store.object(entry.addedBy)), \(entry.addedAt.day)").font(.caption13).foregroundStyle(.white.opacity(0.92))
-                if entry.repeats != .never { Tag(text: "Repeats \(entry.repeats.rawValue)", color: .white) }
-                if !entry.history.isEmpty { Tag(text: "Edited", color: .white) }
+                Text("Added by \(store.object(entry.addedBy)), \(entry.addedAt.day)").font(.caption13)
+                if entry.repeats != .never { Tag(text: "Repeats \(entry.repeats.rawValue)", color: .ink) }
+                if !entry.history.isEmpty { Tag(text: "Edited", color: .ink) }
             }
         }
-        .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
+        .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 28))
     }
 
     private func paymentTitle(_ entry: Entry) -> String {
@@ -135,7 +135,7 @@ struct EntryView: View {
                     HStack(spacing: 10) {
                         Text(months[index].month.prefix(3)).font(.small).foregroundStyle(Color.muted).frame(width: 34, alignment: .leading)
                         GeometryReader { box in
-                            Color.action.frame(width: max(CGFloat(sums[index]) / CGFloat(most) * box.size.width, 2)).clipShape(.rect(cornerRadius: 4))
+                            Color.brand.frame(width: max(CGFloat(sums[index]) / CGFloat(most) * box.size.width, 2)).clipShape(.rect(cornerRadius: 4))
                         }
                         .frame(height: 14)
                         Text(Money.short(sums[index], entry.currency)).font(.face(14, .medium)).monospacedDigit().frame(width: 84, alignment: .trailing)
@@ -209,7 +209,7 @@ struct EntryView: View {
 
     private func block(_ title: String, @ViewBuilder _ content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.face(14, .semibold)).foregroundStyle(Color.muted).accessibilityAddTraits(.isHeader)
+            Text(title).font(.face(18, .bold)).accessibilityAddTraits(.isHeader)
             Card { content() }
         }
     }

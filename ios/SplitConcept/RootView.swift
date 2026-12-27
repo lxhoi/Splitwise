@@ -46,8 +46,8 @@ struct RootView: View {
                             .opacity(router.tab == tab ? 1 : 0).allowsHitTesting(router.tab == tab).accessibilityHidden(rootCovered || router.tab != tab)
                     }
                 }
-                TabBar().accessibilityHidden(rootCovered)
             }
+            .overlay(alignment: .bottom) { TabBar().accessibilityHidden(rootCovered) }
             .transformPreference(DarkAreaKey.self) { if store.data.offline { $0 = .top } }
             ForEach(router.stack(router.tab)) { page in
                 destination(page.route)
@@ -142,7 +142,7 @@ private struct SheetHost<Content: View>: View {
     var body: some View {
         content
             .background(Color.ground)
-            .clipShape(.rect(topLeadingRadius: 24, topTrailingRadius: 24))
+            .clipShape(.rect(topLeadingRadius: 32, topTrailingRadius: 32))
             .padding(.top, phone.top + 8)
     }
 }
@@ -156,36 +156,39 @@ struct OfflineBar: View {
     }
 }
 
+/// Floats over the root screens, so they leave `TabBar.height` free at the end.
 struct TabBar: View {
+    static let height: CGFloat = 68
     @Environment(\.phone) private var phone
     @Environment(Router.self) private var router
     @Environment(Store.self) private var store
     var body: some View {
-        HStack(alignment: .top, spacing: 0) {
+        HStack(spacing: 0) {
             item(.groups); item(.friends)
             Button { router.show(.addExpense(group: nil, friend: nil)) } label: {
-                Image(systemName: "plus").font(.system(size: 21, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 52, height: 48).background(Color.action, in: .rect(cornerRadius: 14))
+                Image(systemName: "plus").font(.system(size: 23, weight: .heavy)).foregroundStyle(Color.ink)
+                    .frame(width: 60, height: 50).background(Color.field, in: .capsule)
                     .frame(maxWidth: .infinity).contentShape(.rect)
             }
             .buttonStyle(.plain).accessibilityLabel("Add expense")
             item(.activity); item(.account)
         }
-        .padding(.top, 8).padding(.horizontal, 8).padding(.bottom, max(phone.bottom - 6, 8))
-        .background(Color.card).overlay(alignment: .top) { Color.line.frame(height: 1) }
+        .padding(.horizontal, 10).frame(height: Self.height).background(Color.ink, in: .capsule)
+        .shadow(color: Color.ink.opacity(0.25), radius: 14, y: 6)
+        .padding(.horizontal, 16).padding(.bottom, max(phone.bottom - 8, 12))
     }
 
     private func item(_ tab: Tab) -> some View {
         let on = router.tab == tab
         return Button { router.select(tab) } label: {
-            VStack(spacing: 3) {
-                Image(systemName: tab.icon).font(.system(size: 20, weight: on ? .bold : .regular)).frame(height: 26)
+            VStack(spacing: 2) {
+                Image(systemName: tab.icon).font(.system(size: 19, weight: on ? .bold : .medium)).frame(height: 24)
                     .overlay(alignment: .topTrailing) {
-                        if tab == .activity && store.unread > 0 { Circle().fill(Color.owe).frame(width: 9, height: 9).offset(x: 4) }
+                        if tab == .activity && store.unread > 0 { Circle().fill(Color.settle).frame(width: 10, height: 10).overlay { Circle().stroke(Color.ink, lineWidth: 1.5) }.offset(x: 5, y: -1) }
                     }
-                Text(tab.rawValue).font(.face(12, on ? .bold : .medium))
+                Text(tab.rawValue).font(.face(12, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
             }
-            .foregroundStyle(on ? Color.brand : .muted).frame(maxWidth: .infinity, minHeight: 48).contentShape(.rect)
+            .foregroundStyle(on ? Color.mist : .white.opacity(0.85)).frame(maxWidth: .infinity, minHeight: 52).contentShape(.rect)
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityValue(tab == .activity && store.unread > 0 ? "\(store.unread) new" : "")
@@ -206,8 +209,8 @@ private struct ToastView: View {
             }
         }
         .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 48)
-        .background(Color.ink, in: .rect(cornerRadius: 14))
-        .padding(.horizontal, 20).padding(.bottom, phone.bottom + 76)
+        .background(Color.ink, in: .rect(cornerRadius: 24))
+        .padding(.horizontal, 20).padding(.bottom, phone.bottom + TabBar.height + 20)
         .frame(maxHeight: .infinity, alignment: .bottom)
         .id(toast.id)
     }

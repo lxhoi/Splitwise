@@ -12,7 +12,7 @@ struct ActivityView: View {
                 purchases
                 if events.isEmpty {
                     SectionTitle("Recent activity")
-                    EmptyState(icon: "clock", title: "Nothing yet", text: "Expenses, payments and comments show up here.") { EmptyView() }
+                    EmptyState(art: "bell", title: "Nothing yet", text: "Expenses, payments and comments show up here.") { EmptyView() }
                 } else {
                     let shown = events.prefix(all ? events.count : 10)
                     let periods = shown.map { period($0.date) }.reduce(into: [String]()) { if $0.last != $1 { $0.append($1) } }
@@ -44,11 +44,15 @@ struct ActivityView: View {
         SectionTitle("Card purchases")
         if store.data.bank == nil {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Split a card purchase without typing it").font(.strong)
-                Text("Connect a card or bank account. New purchases appear here, and you choose which to split.").font(.small).foregroundStyle(Color.muted)
-                Button("Connect an account") { router.show(.bank) }.buttonStyle(.quiet)
+                HStack(spacing: 12) {
+                    Text("Split a card purchase without typing it").font(.heading).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    Art("bank", size: 104)
+                }
+                Text("Connect a card or bank account. New purchases appear here, and you choose which to split.").font(.small)
+                Button("Connect an account") { router.show(.bank) }.buttonStyle(.main)
             }
-            .padding(16).cardShape()
+            .padding(20).background(Color.mist, in: .rect(cornerRadius: 28))
         } else {
             let open = store.data.purchases.filter { !$0.added }
             Card {
@@ -74,7 +78,7 @@ struct ActivityView: View {
         let entry = event.entry.flatMap(store.entry)
         return Button { open(event) } label: {
             HStack(alignment: .top, spacing: 12) {
-                Avatar(id: event.actor, size: 36).overlay(alignment: .bottomTrailing) {
+                Avatar(id: event.actor, size: 44).overlay(alignment: .bottomTrailing) {
                     Image(systemName: icon(event.kind)).font(.system(size: 9, weight: .bold)).foregroundStyle(.white).frame(width: 18, height: 18).background(Color.ink, in: .circle).offset(x: 5, y: 4)
                 }
                 VStack(alignment: .leading, spacing: 2) {
@@ -125,6 +129,7 @@ struct BankView: View {
         switch step {
         case 0:
             Panel(title: "Connect an account") {
+                Banner(art: "bank")
                 Text("What to expect").font(.heading)
                 Card(padded: true) {
                     VStack(alignment: .leading, spacing: 18) {
@@ -176,7 +181,7 @@ struct PurchaseView: View {
                     Text(Money.plain(purchase.amount)).font(.heading).monospacedDigit()
                 }
                 .padding(16).cardShape()
-                Text("Split equally with").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                Text("Split equally with").font(.face(18, .bold))
                 Card {
                     ForEach(store.groups.filter { $0.members.count > 1 }) { group in
                         Button { add(purchase, group.id, group.members) } label: { HStack(spacing: 12) { GroupIcon(group: group, size: 40); Text(group.name).font(.face(16, .medium)); Spacer() }.padding(.horizontal, 16).padding(.vertical, 8) }.buttonStyle(.row)

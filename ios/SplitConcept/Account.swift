@@ -9,14 +9,14 @@ struct AccountView: View {
             VStack(alignment: .leading, spacing: 0) {
                 Button { router.push(.profile) } label: {
                     HStack(spacing: 14) {
-                        Avatar(id: Store.me, size: 56)
-                        VStack(alignment: .leading, spacing: 2) { Text(store.data.profile.name).font(.heading); Text(store.data.profile.email).font(.small).foregroundStyle(Color.muted) }
+                        Avatar(id: Store.me, size: 72).overlay { Circle().stroke(Color.ink, lineWidth: 3) }
+                        VStack(alignment: .leading, spacing: 2) { Text(store.data.profile.name).font(.heading); Text(store.data.profile.email).font(.small) }
                         Spacer()
-                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
+                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold))
                     }
                     .padding(16)
                 }
-                .buttonStyle(.row).cardShape()
+                .buttonStyle(.plain).background(Color.field, in: .rect(cornerRadius: 28))
                 VStack(alignment: .leading, spacing: 10) {
                     if let plan = store.data.plan {
                         Text("Pro").font(.heading)
@@ -24,11 +24,11 @@ struct AccountView: View {
                         Button("Manage plan") { router.push(.plan) }.buttonStyle(.quiet).foregroundStyle(Color.ink)
                     } else {
                         Text("Free plan").font(.heading)
-                        Text("Pro adds receipt scanning, charts, card purchases and default splits.").font(.small)
+                        Text("Pro adds receipt scanning, charts, card purchases and default splits.").font(.small).padding(.trailing, 100)
                         Button("See Pro") { router.show(.pro("")) }.buttonStyle(.quiet)
                     }
                 }
-                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 16)).padding(.top, 12)
+                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(alignment: .topTrailing) { Art("crown", size: 116).padding(.trailing, 8) }.background(Color.pro, in: .rect(cornerRadius: 28)).padding(.top, 12)
 
                 SectionTitle("Settings")
                 Card {
@@ -269,7 +269,7 @@ struct ConnectedView: View {
                     }
                     .buttonStyle(.dangerous)
                 } else {
-                    EmptyState(icon: "building.columns", title: "No connected accounts", text: "Connect a card to split purchases without typing them.") { Button("Connect an account") { router.show(.bank) }.buttonStyle(.main) }
+                    EmptyState(art: "bank", title: "No connected accounts", text: "Connect a card to split purchases without typing them.") { Button("Connect an account") { router.show(.bank) }.buttonStyle(.main) }
                 }
             }
             .padding(.horizontal, 20).padding(.top, 8)
@@ -385,6 +385,7 @@ struct ProView: View {
     @Environment(Router.self) private var router
     var body: some View {
         Panel(title: "Pro") {
+            Banner(art: "crown", field: .pro)
             Text(reason.isEmpty ? "Less typing, clearer spending" : "\(reason) \(reason.hasSuffix("s") ? "are" : "is") part of Pro").font(.h1).fixedSize(horizontal: false, vertical: true)
             Benefits()
             HStack(spacing: 12) { option(true, "Yearly", "$39.99", "$3.33 a month"); option(false, "Monthly", "$4.99", "Cancel any time") }
@@ -415,7 +416,7 @@ struct ProView: View {
                 Text(price).font(.heading).monospacedDigit()
                 Text(note).font(.caption13).foregroundStyle(Color.muted)
             }
-            .padding(14).background(Color.card, in: .rect(cornerRadius: 16)).overlay { RoundedRectangle(cornerRadius: 16).stroke(on ? Color.pro : .line, lineWidth: on ? 2 : 1) }.contentShape(.rect)
+            .padding(14).background(Color.card, in: .rect(cornerRadius: 24)).overlay { RoundedRectangle(cornerRadius: 24).stroke(on ? Color.pro : .line, lineWidth: on ? 2 : 1) }.contentShape(.rect)
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
     }
@@ -444,8 +445,8 @@ struct PlanView: View {
                         Text("Pro").font(.h1); Text(plan.price).font(.strong)
                         Text(plan.cancelled ? "Cancelled. You keep Pro until \(plan.renews.day)." : "Renews \(plan.renews.day)").font(.small)
                     }
-                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 16))
-                    Text("Included").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 28))
+                    Text("Included").font(.face(18, .bold))
                     Benefits()
                     Button(plan.yearly ? "Switch to monthly, $4.99" : "Switch to yearly, $39.99") { store.subscribe(yearly: !plan.yearly); router.say("Plan changed") }.buttonStyle(.quiet)
                     if plan.cancelled {
@@ -458,7 +459,7 @@ struct PlanView: View {
                         .buttonStyle(.dangerous)
                     }
                 } else {
-                    EmptyState(icon: "sparkles", title: "You are on the free plan", text: "Splitting and settling up are free.") { Button("See Pro") { router.show(.pro("")) }.buttonStyle(.main) }
+                    EmptyState(art: "crown", title: "You are on the free plan", text: "Splitting and settling up are free.") { Button("See Pro") { router.show(.pro("")) }.buttonStyle(.main) }
                 }
             }
             .padding(.horizontal, 20).padding(.top, 8)

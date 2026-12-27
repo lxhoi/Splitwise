@@ -30,7 +30,7 @@ struct SettleView: View {
         let mine = routes.filter { $0.1.from == Store.me || $0.1.to == Store.me }
         let others = routes.filter { $0.1.from != Store.me && $0.1.to != Store.me }
         if routes.isEmpty {
-            EmptyState(icon: "checkmark.circle", title: "Everyone is settled up", text: "Nobody owes anything in \(group.name).") { EmptyView() }
+            EmptyState(art: "cheers", title: "Everyone is settled up", text: "Nobody owes anything in \(group.name).") { EmptyView() }
         } else {
             if mine.isEmpty { Callout(icon: "checkmark.circle", text: "You are settled up here.", color: .owed) }
             list("Your payments", mine, group.id)
@@ -53,7 +53,7 @@ struct SettleView: View {
     @ViewBuilder private func list(_ title: String, _ routes: [(String, Ledger.Route)], _ group: String) -> some View {
         if !routes.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text(title).font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                Text(title).font(.face(18, .bold))
                 Card {
                     ForEach(routes, id: \.1) { code, route in
                         Button { router.show(.pay(from: route.from, to: route.to, group: group)) } label: {
@@ -77,7 +77,7 @@ struct SettleView: View {
     @ViewBuilder private var everyone: some View {
         let open = store.friends.filter { !store.balance(with: $0.id).isEmpty }
         if open.isEmpty {
-            EmptyState(icon: "checkmark.circle", title: "You are all settled up", text: "Nobody owes you, and you owe nobody.") { EmptyView() }
+            EmptyState(art: "cheers", title: "You are all settled up", text: "Nobody owes you, and you owe nobody.") { EmptyView() }
         } else {
             Text("Choose a person. One payment covers every group you share.").foregroundStyle(Color.muted)
             Card {
@@ -113,7 +113,7 @@ struct DebtSum: View {
         let total = debts.reduce(0) { $0 + $1.amount }
         if group.simplify, total != 0, Set(original) != Set(payments) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Why \(Money.plain(total, currency))?").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                Text("Why \(Money.plain(total, currency))?").font(.face(18, .bold))
                 Card {
                     ForEach(debts, id: \.person) { person, amount in
                         row(person, amount)
@@ -187,7 +187,7 @@ struct RouteMap: View {
                     Arrow(from: point(route.from), to: point(route.to)).stroke(Color.muted.opacity(0.4), style: StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
                 }
                 ForEach(after, id: \.self) { route in
-                    Arrow(from: point(route.from), to: point(route.to)).stroke(Color.brand, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                    Arrow(from: point(route.from), to: point(route.to)).stroke(Color.ink, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
                 }
                 ForEach(people, id: \.self) { person in
                     VStack(spacing: 2) { Avatar(id: person, size: 34); Text(store.name(person)).font(.caption13).padding(.horizontal, 3).background(Color.card.opacity(0.85)) }.position(point(person))
@@ -273,18 +273,18 @@ struct PayView: View {
         Panel(title: "Record a payment") {
             VStack(spacing: 12) {
                 HStack(spacing: 14) {
-                    Avatar(id: from, size: 56)
-                    Image(systemName: "arrow.right").font(.system(size: 20, weight: .bold))
-                    Avatar(id: to, size: 56)
+                    Avatar(id: from, size: 60).overlay { Circle().stroke(Color.ink, lineWidth: 3) }
+                    Art("cat-payment", size: 64)
+                    Avatar(id: to, size: 60).overlay { Circle().stroke(Color.ink, lineWidth: 3) }
                 }
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .trailing) {
-                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.foregroundStyle(Color.brand).background(Color.pressed, in: .circle)
+                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.background(Color.card, in: .circle)
                 }
                 Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
                 HStack(spacing: 6) {
-                    Text(Currency.named(currency).symbol).font(.face(32, .bold)).foregroundStyle(Color.muted)
-                    TextField("", text: $amount, prompt: amount.isEmpty ? Text(Currency.named(currency).zero).foregroundStyle(Color.muted.opacity(0.6)) : nil).textFieldStyle(.plain).font(.face(44, .bold)).amountKeyboard()
+                    Text(Currency.named(currency).symbol).font(.face(36, .bold))
+                    TextField("", text: $amount, prompt: amount.isEmpty ? Text(Currency.named(currency).zero).foregroundStyle(Color.ink.opacity(0.55)) : nil).textFieldStyle(.plain).font(.face(60, .bold)).amountKeyboard()
                         .fixedSize(horizontal: true, vertical: false).frame(minWidth: 44).accessibilityLabel("Amount")
                 }
                 if tried && cents == nil { ErrorLine("Enter a number above zero, like 48.50.") }
@@ -299,7 +299,7 @@ struct PayView: View {
                     HStack(spacing: 8) { ForEach(codes, id: \.self) { code in Chip(title: code, selected: code == currency) { currency = code; amount = Money.editable(abs(owed), code) } } }
                 }
             }
-            .frame(maxWidth: .infinity).padding(16).cardShape()
+            .frame(maxWidth: .infinity).padding(16).padding(.vertical, 4).background(Color.mist, in: .rect(cornerRadius: 28))
 
             if mine && !(places.count == 1 && places[0].amount == 0) || !elsewhere.isEmpty {
                 Card {
@@ -363,24 +363,23 @@ struct PaidView: View {
 
     var body: some View {
         let entries = ids.compactMap(store.entry)
-        Panel(title: "Payment recorded") {
+        Panel(title: "Payment recorded", field: .mist) {
             // A payment can cover a place where the debt ran the other way, so the direction comes from the sum.
             if let first = entries.first, case let .payment(a, b) = first.kind {
                 let sum = entries.reduce(0) { $0 + ($1.kind == .payment(from: a, to: b) ? $1.amount : -$1.amount) }
                 let from = sum < 0 ? b : a, to = sum < 0 ? a : b
-                VStack(alignment: .leading, spacing: 16) {
-                    Image(systemName: "checkmark").font(.system(size: 26, weight: .bold)).foregroundStyle(Color.ink)
-                        .frame(width: 60, height: 60).background(Color.mint, in: .circle).accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
-                        BigAmount(Money.plain(sum, first.currency), size: 52)
+                VStack(spacing: 8) {
+                    Art("handoff", size: 280).padding(.vertical, -24)
+                    VStack(spacing: 0) {
+                        Text("\(store.name(from)) paid \(store.object(to))").font(.face(32, .bold)).tracking(-0.5)
+                        BigAmount(Money.plain(sum, first.currency), size: 72)
                     }
-                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.small).foregroundStyle(.white.opacity(0.92))
+                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.face(15, .medium))
                 }
-                .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.brand, in: .rect(cornerRadius: 16))
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 8)
                 if from == Store.me || to == Store.me { left(with: from == Store.me ? to : from) }
                 if entries.count > 1 {
-                    Text("Where it counts").font(.face(14, .semibold)).foregroundStyle(Color.muted)
+                    Text("Where it counts").font(.face(18, .bold))
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             ForEach(entries) { entry in

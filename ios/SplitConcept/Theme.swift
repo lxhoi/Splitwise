@@ -2,51 +2,48 @@ import CoreText
 import SwiftUI
 import TripLedger
 
-/// Tokens from docs/tuan-3-font-va-mau.md, taken from the Splitwise app. Purple is only for Pro.
+/// Every colour comes from the Splitwise icon and app. Purple is only for Pro.
 extension Color {
     init(hex: UInt32) {
         self.init(.sRGB, red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
-    /// Balance blocks, links and icons.
+    /// Large surfaces, with `ink` text on them. These two are the greens of the icon.
+    static let field = Color(hex: 0x1CC29F)
+    static let mist = Color(hex: 0xACE4D6)
+    /// Links, bars and small green marks on white.
     static let brand = Color(hex: 0x147965)
-    /// Main buttons, switches and anything selected.
-    static let action = Color(hex: 0x1D856B)
-    static let ground = Color(hex: 0xF3F5F9)
+    /// Main buttons and anything selected.
+    static let action = ink
+    static let ground = Color(hex: 0xF1F6F4)
     static let card = Color.white
     /// Text, toasts and small badges.
-    static let ink = Color(hex: 0x373B3E)
+    static let ink = Color(hex: 0x373B3F)
     static let muted = Color(hex: 0x5F6569)
     static let line = Color(hex: 0xDDE1E5)
-    static let pressed = Color(hex: 0xEBF7F3)
+    static let pressed = Color(hex: 0xE6F5F0)
     /// Settle up, and the main button on a green or Pro screen. White on it needs large bold type.
     static let settle = Color(hex: 0xEC5600)
     static let danger = Color(hex: 0xB3261E)
-    /// Behind every icon and initials. The icon on it is always `brand`.
-    static let tile = Color(hex: 0xCCF0E8)
+    /// Behind every small drawing and initials.
+    static let tile = Color(hex: 0xDDF4EE)
     static let pro = Color(hex: 0x7B46B8)
 
     static let owed = Color(hex: 0x147965)
     static let owe = Color(hex: 0xC24400)
-    /// Money on a green block. The vivid pair is for large amounts and chart dots, the pale pair for smaller text.
-    static let mint = Color(hex: 0xABE4D6)
-    static let peach = Color(hex: 0xFFC2A3)
-    static let paleMint = Color(hex: 0xDDF6EF)
-    static let palePeach = Color(hex: 0xFFE8DE)
 
     static func balance(_ cents: Int) -> Color { cents < 0 ? .owe : cents > 0 ? .owed : .muted }
-    static func balanceOnDark(_ cents: Int, large: Bool = false) -> Color {
-        cents < 0 ? (large ? .peach : .palePeach) : cents > 0 ? (large ? .mint : .paleMint) : .white
-    }
 }
 
 extension Font {
-    enum Face: String { case regular = "Regular", medium = "Medium", semibold = "SemiBold", bold = "Bold" }
-    static func face(_ size: CGFloat, _ face: Face = .regular) -> Font {
-        .custom("PlusJakartaSans-" + face.rawValue, size: size, relativeTo: size >= 28 ? .largeTitle : size >= 20 ? .title3 : size >= 16 ? .body : .footnote)
+    /// Bold is the display face, for titles, amounts and buttons. The rest is for reading.
+    enum Face: String, CaseIterable {
+        case regular = "HankenGrotesk-Regular", medium = "HankenGrotesk-Medium", semibold = "HankenGrotesk-SemiBold", bold = "BricolageGrotesque-ExtraBold"
     }
-    static let display = face(60, .bold)
-    static let h1 = face(28, .bold)
-    static let heading = face(20, .semibold)
+    static func face(_ size: CGFloat, _ face: Face = .regular) -> Font {
+        .custom(face.rawValue, size: size, relativeTo: size >= 28 ? .largeTitle : size >= 20 ? .title3 : size >= 16 ? .body : .footnote)
+    }
+    static let h1 = face(34, .bold)
+    static let heading = face(22, .bold)
     static let strong = face(16, .semibold)
     static let text = face(16)
     static let small = face(14)
@@ -56,8 +53,8 @@ extension Font {
 enum Fonts {
     /// The font files ship inside the app, so nothing has to be installed.
     static func register() {
-        for face in ["Regular", "Medium", "SemiBold", "Bold"] {
-            if let url = Bundle.main.url(forResource: "PlusJakartaSans-" + face, withExtension: "ttf") {
+        for face in Font.Face.allCases {
+            if let url = Bundle.main.url(forResource: face.rawValue, withExtension: "ttf") {
                 CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
             }
         }
@@ -112,7 +109,7 @@ extension View {
         #endif
     }
 
-    func cardShape(_ radius: CGFloat = 16) -> some View {
+    func cardShape(_ radius: CGFloat = 24) -> some View {
         background(Color.card, in: .rect(cornerRadius: radius)).clipShape(.rect(cornerRadius: radius))
     }
 }
