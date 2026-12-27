@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Vẽ thêm 3 cách đơn giản hơn cho phần ai trả ai, theo yêu cầu của Hoi: một mũi tên, chỉ con số, đổi bằng tab. Hình ở `design/proposals/ai-tra-ai-3-cach-don-gian.png`. App chưa đổi, chờ Hoi chọn.
 - Vẽ 5 phương án khác cho phần ai trả ai ở Settle up vì Hoi thấy bản dải tiền còn xấu. Hình ở `design/proposals/ai-tra-ai-5-phuong-an.png`. App chưa đổi, chờ Hoi chọn.
 - Trang case study Splitwise trên bryan-le theo giao diện mới: ảnh bìa, 3 clip, ảnh màn hình, phần giao diện và design system, sơ đồ ai trả ai.
 - Settle up: vẽ lại sơ đồ ai trả ai theo yêu cầu của Hoi, học từ Venmo và Origin. Người trả bên trái, người nhận bên phải, mỗi khoản trả là một dải dày theo số tiền. Chi tiết ở mục 6 của `docs/tuan-4-giao-dien-moi.md`.
