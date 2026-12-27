@@ -30,12 +30,15 @@ struct CutArt: View {
     /// How many people share it. More than six pieces would be too thin to read.
     let people: Int
     let open: Bool
+    /// What is on screen. It waits behind a sheet, so you see the pieces close when the sheet is gone.
+    @State private var shown: Bool?
+    @Environment(Router.self) private var router
     @Environment(\.accessibilityReduceMotion) private var still
 
     private static let gap: CGFloat = 0.07, side: CGFloat = 0.022
 
     var body: some View {
-        let pieces = min(max(people, 1), 6)
+        let pieces = min(max(people, 1), 6), open = shown ?? open
         ZStack {
             ForEach(0..<pieces, id: \.self) { index in
                 ZStack {
@@ -52,6 +55,12 @@ struct CutArt: View {
         .frame(width: size, height: size)
         .animation(still ? nil : .bouncy(duration: 0.6), value: open)
         .accessibilityHidden(true)
+        .onAppear { shown = self.open }
+        .onChange(of: self.open) { if router.covers.isEmpty { shown = self.open } }
+        .onChange(of: router.covers.isEmpty) { _, clear in
+            guard clear, shown != self.open else { return }
+            Task { try? await Task.sleep(for: .seconds(0.45)); shown = self.open }
+        }
     }
 
     private func shift(_ index: Int, _ count: Int) -> CGSize {

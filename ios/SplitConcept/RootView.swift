@@ -217,6 +217,13 @@ private struct ToastView: View {
     let toast: Toast
     @Environment(\.phone) private var phone
     @Environment(Router.self) private var router
+
+    /// Keeps clear of what is fixed at the bottom: the tab bar on root screens, buttons on the others.
+    private var clearance: CGFloat {
+        guard router.covers.isEmpty, router.stack(router.tab).isEmpty else { return 76 }
+        return TabBar.height + (router.tab == .account ? 8 : MainActions.height + 4)
+    }
+
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: toast.icon).font(.system(size: 14, weight: .bold))
@@ -228,7 +235,7 @@ private struct ToastView: View {
         }
         .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 48)
         .background(Color.ink, in: .rect(cornerRadius: 24))
-        .padding(.horizontal, 20).padding(.bottom, phone.bottom + TabBar.height + MainActions.height + 8)
+        .padding(.horizontal, 20).padding(.bottom, phone.bottom + clearance)
         .frame(maxHeight: .infinity, alignment: .bottom)
         .id(toast.id)
     }
