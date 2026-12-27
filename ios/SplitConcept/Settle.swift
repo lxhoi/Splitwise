@@ -110,8 +110,8 @@ struct DebtSum: View {
         let ledger = store.ledger(group.id, currency)
         let original = mine(ledger.originalRoutes), payments = mine(ledger.fewestRoutes)
         let debts = original.map { (person: $0.from == Store.me ? $0.to : $0.from, amount: $0.from == Store.me ? -$0.amount : $0.amount) }.sorted { abs($0.amount) > abs($1.amount) }
-        if group.simplify, Set(original) != Set(payments) {
-            let total = debts.reduce(0) { $0 + $1.amount }
+        let total = debts.reduce(0) { $0 + $1.amount }
+        if group.simplify, total != 0, Set(original) != Set(payments) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Why \(Money.plain(total, currency))?").font(.face(14, .semibold)).foregroundStyle(Color.muted)
                 Card {
@@ -120,7 +120,7 @@ struct DebtSum: View {
                         if open == person { trail(ledger.trail(for: Store.me, with: person)) }
                     }
                     Rule()
-                    AmountLine(label: total < 0 ? "You owe in total" : total > 0 ? "You get back in total" : "Total", value: Money.signed(total, currency), color: .balance(total), strong: true).padding(16)
+                    AmountLine(label: total < 0 ? "You owe in total" : "You get back in total", value: Money.signed(total, currency), color: .balance(total), strong: true).padding(16)
                 }
                 Text(result(payments, debts.count)).font(.small).foregroundStyle(Color.muted).fixedSize(horizontal: false, vertical: true)
             }
@@ -130,8 +130,8 @@ struct DebtSum: View {
     private func mine(_ routes: [Ledger.Route]) -> [Ledger.Route] { routes.filter { $0.from == Store.me || $0.to == Store.me } }
 
     private func result(_ payments: [Ledger.Route], _ count: Int) -> String {
-        let debts = count == 0 ? "everything" : count == 1 ? "this debt" : count == 2 ? "both debts" : "all \(count) debts"
-        guard let first = payments.first else { return "They cancel out, so you pay nothing." }
+        let debts = count == 1 ? "this debt" : count == 2 ? "both debts" : "all \(count) debts"
+        guard let first = payments.first else { return "" }
         if payments.count > 1 { return "These \(payments.count) payments settle \(debts)." }
         let amount = Money.plain(first.amount, currency)
         return first.from == Store.me ? "Paying \(store.object(first.to)) \(amount) settles \(debts)." : "When \(store.name(first.from)) pays you \(amount), \(debts) \(count > 1 ? "are" : "is") settled."
@@ -328,9 +328,13 @@ struct PayView: View {
                 Rule()
                 NavRow(icon: "note.text", title: "Notes", value: notes.isEmpty ? "None" : notes) { step = 2 }
             }
-            Callout(icon: "info.circle", text: "This records a payment you made elsewhere, in cash or by bank. No money moves through the app.")
         } bottom: {
-            Dock { Button(cents.map { "Record \(Money.plain($0, currency))" } ?? "Record payment", action: check).buttonStyle(.settle) }
+            Dock {
+                VStack(spacing: 10) {
+                    Text("This only records a payment. No money moves.").font(.small).foregroundStyle(Color.muted).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    Button(cents.map { "Record \(Money.plain($0, currency))" } ?? "Record payment", action: check).buttonStyle(.settle)
+                }
+            }
         }
     }
 
