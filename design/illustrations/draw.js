@@ -183,7 +183,7 @@ const small = {
 const svg = (inner, w, h, pad = 0) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad}">${inner}</svg>`;
 const all = {};
 for (const [name, make] of Object.entries(big)) { pen = 5; all[name] = { svg: svg(make(), 240, 240, 4), size: [240, 240] }; }
-pen = 5; all.hero = { svg: svg(hero(), 360, 380).replace('width="360" height="380"', 'width="480" height="507"'), size: [360, 380] };
+pen = 5; all.hero = { svg: svg(hero(), 360, 440).replace('width="360" height="440"', 'width="480" height="587"'), size: [360, 440] };
 for (const [name, make] of Object.entries(small)) { pen = 6; all['cat-' + name] = { svg: svg(make(), 120, 120, 4), size: [120, 120] }; }
 module.exports = { all };
 
