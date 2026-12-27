@@ -97,7 +97,7 @@ struct OverallHeader: View {
         let rest = purse.filter { $0.key != main }.sorted { $0.key < $1.key }
         BalanceHeader(label: purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "You get back" : purse.values.allSatisfy { $0 < 0 } ? "You owe" : "Overall",
                       purse: purse.filter { $0.key == main }, field: .mist, signed: Set(purse.values.map { $0 > 0 }).count > 1) {
-            CutArt(name: "pizza", size: 150, people: max(open, 2), open: !purse.isEmpty).padding(.top, -14).padding(.trailing, -8)
+            CutArt(name: "pizza", size: 150, people: max(open, 2), open: !purse.isEmpty).padding(.top, 2).padding(.trailing, -8)
         } below: {
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(rest, id: \.key) { code, amount in Text("\(Money.signed(amount, code)) in \(Currency.named(code).name)") }

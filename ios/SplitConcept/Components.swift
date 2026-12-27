@@ -573,7 +573,7 @@ struct EmptyState<Actions: View>: View {
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 0) {
-            Art(art, size: 156).frame(maxWidth: .infinity).padding(.vertical, 14).background(Color.mist, in: .rect(cornerRadius: 22)).padding(6)
+            Art(art, size: 140).frame(maxWidth: .infinity).padding(.vertical, 8).background(art == "trip" ? Color.field : .mist, in: .rect(cornerRadius: 22)).padding(6)
             VStack(spacing: 8) {
                 Text(title).font(.face(26, .bold))
                 Text(text).font(.text).foregroundStyle(Color.muted)
