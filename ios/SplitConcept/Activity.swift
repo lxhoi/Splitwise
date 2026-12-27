@@ -7,8 +7,7 @@ struct ActivityView: View {
     @Environment(Router.self) private var router
     var body: some View {
         let events = store.data.events.filter { event in event.group == nil || store.groups.contains { $0.id == event.group } }.sorted { $0.date > $1.date }
-        Screen(title: "Activity", field: .mist, root: true) {
-            SheetLead()
+        Screen(title: "Activity", root: true, search: true) {
             VStack(alignment: .leading, spacing: 0) {
                 purchases
                 if events.isEmpty {
@@ -28,9 +27,10 @@ struct ActivityView: View {
                     if events.count > 10 && !all { Button("Show all \(events.count)") { withAnimation { all = true } }.buttonStyle(.quiet).padding(.top, 12) }
                 }
             }
-            .padding(.horizontal, 20).sheetTop()
+            .padding(.horizontal, 20)
         } trailing: {
-            IconButton("magnifyingglass", "Search") { router.show(.search) }
+            // Keeps the search pill off the edge.
+            Color.clear.frame(width: 8, height: 1)
         }
     }
 
@@ -48,12 +48,12 @@ struct ActivityView: View {
                 HStack(spacing: 12) {
                     Text("Split a card purchase without typing it").font(.heading).fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
-                    Art("bank", size: 104)
+                    Art("bank", size: 92)
                 }
                 Text("Connect a card or bank account. New purchases appear here, and you choose which to split.").font(.small)
                 Button("Connect an account") { router.show(.bank) }.buttonStyle(.main)
             }
-            .padding(20).background(Color.mist, in: .rect(cornerRadius: 28))
+            .padding(18).cardShape().padding(.horizontal, -4)
         } else {
             let open = store.data.purchases.filter { !$0.added }
             Card {
@@ -182,7 +182,7 @@ struct PurchaseView: View {
                     Text(Money.plain(purchase.amount)).font(.heading).monospacedDigit()
                 }
                 .padding(16).cardShape()
-                Text("Split equally with").font(.face(18, .bold))
+                Text("Split equally with").font(.face(21, .bold))
                 Card {
                     ForEach(store.groups.filter { $0.members.count > 1 }) { group in
                         Button { add(purchase, group.id, group.members) } label: { HStack(spacing: 12) { GroupIcon(group: group, size: 40); Text(group.name).font(.face(16, .medium)); Spacer() }.padding(.horizontal, 16).padding(.vertical, 8) }.buttonStyle(.row)

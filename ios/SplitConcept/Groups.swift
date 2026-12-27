@@ -13,13 +13,20 @@ enum BalanceFilter: String, CaseIterable {
     }
 }
 
-struct FilterChips: View {
+/// A list title with the balance filter beside it.
+struct ListHead: View {
+    let title: String
     @Binding var filter: BalanceFilter
+    @Environment(Router.self) private var router
     var body: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: 8) { ForEach(BalanceFilter.allCases, id: \.self) { item in Chip(title: item.rawValue, selected: item == filter) { withAnimation(.snappy) { filter = item } } } }.padding(.horizontal, 20)
+        HStack {
+            Text(title).font(.face(21, .bold)).accessibilityAddTraits(.isHeader)
+            Spacer()
+            Button {
+                router.menu = ActionMenu(title: "Show", items: BalanceFilter.allCases.map { item in .init(title: item.rawValue, checked: item == filter) { withAnimation(.snappy) { filter = item } } })
+            } label: { HStack(spacing: 6) { Text(filter.rawValue); Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold)) } }
+            .buttonStyle(.pill).accessibilityLabel("Filter, \(filter.rawValue)")
         }
-        .scrollIndicators(.never)
     }
 }
 
@@ -29,64 +36,63 @@ struct GroupsView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        Screen(title: "Groups", field: .mist, root: true) {
+        Screen(title: "Groups", root: true, search: true) {
             OverallHeader()
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
+                if let step { Button { router.show(.pay(from: Store.me, to: step.to, group: step.group)) } label: { Promo(title: step.title, text: step.text, art: "cat-payment") }.buttonStyle(.plain).padding(.horizontal, -4).padding(.top, 12) }
+                Break().padding(.top, 18).padding(.bottom, 8)
                 if store.groups.isEmpty {
-                    EmptyState(art: "trip", compact: true, title: "Start your first group", text: "Use a group for a trip, a home or anything you share.") {
+                    EmptyState(art: "start", scene: true, title: "Start your first group", text: "Use a group for a trip, a home or anything you share.") {
                         Button("Create group") { router.show(.createGroup) }.buttonStyle(.main)
                     }
-                    .padding(.horizontal, 20)
                 } else {
-                    FilterChips(filter: $filter)
+                    ListHead(title: "Groups", filter: $filter)
                     let shown = store.groups.filter { filter.keeps(store.balance(in: $0.id)) }
                     let loose = store.balance(in: nil)
-                    VStack(spacing: 12) {
-                        ForEach(shown) { group in GroupCard(group: group) }
-                        if filter.keeps(loose) && !store.entries(in: nil).isEmpty { looseCard(loose) }
-                        if shown.isEmpty && (loose.isEmpty || !filter.keeps(loose)) {
-                            EmptyState(art: "search", title: "Nothing here", text: "No group matches “\(filter.rawValue)”.") {
-                                Button("Clear filter") { filter = .all }.buttonStyle(.quiet)
-                            }
-                        }
-                        Button { router.show(.createGroup) } label: { Label("Create group", systemImage: "plus") }.buttonStyle(.quiet)
+                    Card {
+                        ForEach(shown) { group in GroupRow(group: group) }
+                        if filter.keeps(loose) && !store.entries(in: nil).isEmpty { outside(loose) }
                     }
-                    .padding(.horizontal, 20)
+                    if shown.isEmpty && (loose.isEmpty || !filter.keeps(loose)) {
+                        EmptyState(art: "search", title: "Nothing here", text: "No group matches “\(filter.rawValue)”.") {
+                            Button("Clear filter") { filter = .all }.buttonStyle(.quiet)
+                        }
+                    }
+                    Button { router.show(.createGroup) } label: { Label("Create group", systemImage: "plus") }.buttonStyle(.quiet).padding(.top, 14)
                 }
             }
-            .padding(.top, 20).sheetTop()
+            .padding(.horizontal, 20)
         } trailing: {
-            IconButton("magnifyingglass", "Search") { router.show(.search) }
             IconButton("plus.rectangle.on.rectangle", "Create group") { router.show(.createGroup) }
         }
     }
 
-    /// Friends you share expenses with one to one. Counts everyone in the total, also people you blocked.
-    private func looseCard(_ purse: Purse) -> some View {
-        let friends = store.data.friends.map { friend in (friend, store.places(with: friend.id).filter { $0.group == nil }) }.filter { !$0.1.isEmpty }
-        return Card {
-            CardHead(group: nil, title: "Outside groups", detail: friends.isEmpty ? "Shared one to one" : "With \(friends.count) \(friends.count == 1 ? "friend" : "friends")") {
-                BalanceLabel(purse: purse, amountFirst: true)
-            }
-            ForEach(friends, id: \.0.id) { friend, places in
-                CardRule()
-                Button { router.push(.friend(friend.id)) } label: {
-                    HStack(spacing: 10) {
-                        Avatar(id: friend.id, size: 28)
-                        Text(friend.name).lineLimit(1)
-                        Spacer(minLength: 8)
-                        Text(places.map { Money.signed($0.amount, $0.currency) }.joined(separator: ", ")).monospacedDigit().foregroundStyle(Color.balance(places[0].amount))
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(Color.muted)
-                    }
-                    .font(.face(15, .medium)).padding(.horizontal, 16).frame(minHeight: 52)
-                }
-                .buttonStyle(.row)
+    /// The first group where one payment from you closes everything you owe there.
+    private var step: (to: String, group: String, title: String, text: String)? {
+        for group in store.groups {
+            for code in store.currencies(in: group.id) {
+                let mine = store.routes(group.id, code).filter { $0.from == Store.me || $0.to == Store.me }
+                guard mine.count == 1, let route = mine.first, route.from == Store.me else { continue }
+                let debts = store.ledger(group.id, code).originalRoutes.filter { $0.from == Store.me || $0.to == Store.me }.count
+                let count = debts == 2 ? "both debts" : "all \(debts) debts"
+                return (route.to, group.id, "Pay \(store.name(route.to)) \(Money.plain(route.amount, code))",
+                        group.simplify && debts > 1 ? "It settles \(count) in \(group.name)." : "It settles what you owe in \(group.name).")
             }
         }
+        return nil
+    }
+
+    /// Friends you share expenses with one to one. Counts everyone in the total, also people you blocked.
+    @ViewBuilder private func outside(_ purse: Purse) -> some View {
+        let friends = store.data.friends.map { friend in (friend, store.places(with: friend.id).filter { $0.group == nil }) }.filter { !$0.1.isEmpty }
+        Button { if friends.count == 1 { router.push(.friend(friends[0].0.id)) } else { router.select(.friends) } } label: {
+            ListRow(title: "Outside groups", detail: friends.isEmpty ? "Shared one to one" : "With \(friends.map(\.0.first).joined(separator: ", "))") { GroupIcon(group: nil) } trailing: { BalanceLabel(purse: purse, amountFirst: true) }
+        }
+        .buttonStyle(.row)
     }
 }
 
-/// Overall balance with the one action that changes it.
+/// Overall balance, then both directions behind it.
 struct OverallHeader: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
@@ -95,19 +101,34 @@ struct OverallHeader: View {
         let open = store.data.friends.filter { !store.balance(with: $0.id).isEmpty }.count
         let main = purse.main(home: store.home)
         let rest = purse.filter { $0.key != main }.sorted { $0.key < $1.key }
-        BalanceHeader(label: purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "You get back" : purse.values.allSatisfy { $0 < 0 } ? "You owe" : "Overall",
-                      purse: purse.filter { $0.key == main }, field: .mist, signed: Set(purse.values.map { $0 > 0 }).count > 1) {
-            CutArt(name: "pizza", size: 150, people: max(open, 2), open: !purse.isEmpty).padding(.top, 2).padding(.trailing, -8)
-        } below: {
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(rest, id: \.key) { code, amount in Text("\(Money.signed(amount, code)) in \(Currency.named(code).name)") }
-                if let sides = sides(purse) {
-                    Text("You owe \(Money.plain(sides.owe, sides.code)), you get back \(Money.plain(sides.back, sides.code))")
+        VStack(alignment: .leading, spacing: 4) {
+            BalanceHeader(label: purse[main] ?? 0 < 0 ? "You owe" : purse.isEmpty ? "Overall" : "You get back", purse: purse.filter { $0.key == main }, signed: false) {
+                CutArt(name: "pizza", size: 132, people: max(open, 2), open: !purse.isEmpty)
+            } below: {
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(rest, id: \.key) { code, amount in Text("\(amount < 0 ? "and you owe" : "and you get back") \(Money.plain(amount, code))") }
                 }
+                .font(.small).foregroundStyle(Color.muted).monospacedDigit()
             }
-            .font(.face(16, .medium)).monospacedDigit()
-            if !purse.isEmpty { Button("Settle up") { router.show(.settle(group: nil, friend: nil)) }.buttonStyle(.settle) }
+            if let sides = sides(purse) {
+                side("You owe", "arrow.up", sides.owe, sides.code)
+                side("You get back", "arrow.down", sides.back, sides.code)
+            }
         }
+    }
+
+    private func side(_ title: String, _ icon: String, _ amount: Int, _ code: String) -> some View {
+        Button { router.show(.settle(group: nil, friend: nil)) } label: {
+            HStack(spacing: 14) {
+                RoundIcon(icon)
+                Text(title).font(.strong)
+                Spacer(minLength: 8)
+                Text(Money.plain(amount, code)).font(.strong).monospacedDigit()
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
+            }
+            .padding(.horizontal, 20).frame(minHeight: 54)
+        }
+        .buttonStyle(.row).accessibilityHint("Shows who")
     }
 
     /// Both directions behind the total. Nil when there is only one, or when they would not add up to it.
@@ -119,70 +140,41 @@ struct OverallHeader: View {
     }
 }
 
-private struct CardRule: View { var body: some View { Color.line.opacity(0.7).frame(height: 1).padding(.horizontal, 16) } }
-
-/// Icon, name and one detail, with the balance level with the name.
-private struct CardHead<Balance: View>: View {
-    let group: Group?
+/// Picture, name and one detail, with a value at the end.
+struct ListRow<Lead: View, Trailing: View>: View {
     let title: String
-    let detail: String
-    @ViewBuilder var balance: Balance
+    var detail: String?
+    @ViewBuilder var lead: Lead
+    @ViewBuilder var trailing: Trailing
     var body: some View {
-        HStack(spacing: 12) {
-            GroupIcon(group: group, size: 48)
+        HStack(spacing: 14) {
+            lead
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.face(17, .semibold)).lineLimit(1)
-                Text(detail).font(.caption13).foregroundStyle(Color.muted).lineLimit(1)
+                Text(title).font(.strong).lineLimit(1)
+                if let detail { Text(detail).font(.small).foregroundStyle(Color.muted).lineLimit(1) }
             }
             Spacer(minLength: 8)
-            balance.layoutPriority(1)
+            trailing.layoutPriority(1)
         }
-        .padding(16)
+        .padding(.horizontal, 16).frame(minHeight: 74)
     }
 }
 
-/// The card opens the group. The pill goes straight to your next step in it.
-private struct GroupCard: View {
+/// The picture is cut into one piece per person while money is open in the group.
+private struct GroupRow: View {
     let group: Group
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     var body: some View {
-        let empty = store.entries(in: group.id).isEmpty
         let purse = store.balance(in: group.id)
         Button { router.push(.group(group.id)) } label: {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(group.name).font(.face(24, .bold)).lineLimit(1).padding(.trailing, 130)
-                Text(group.members.count == 1 ? "Only you" : "\(group.members.count) people").font(.small)
-                Spacer(minLength: 8)
-                if empty { Text("No expenses").font(.face(28, .bold)) } else if purse.isEmpty { Text("Settled up").font(.face(28, .bold)) }
-                if !purse.isEmpty { Text(purse.count > 1 ? "Your balance" : purse.values.contains { $0 < 0 } ? "You owe" : "You get back").font(.face(15, .semibold)) }
-                ForEach(purse.bySize, id: \.key) { code, amount in
-                    BigAmount(purse.count == 1 ? Money.plain(amount, code) : Money.signed(amount, code), size: purse.count == 1 ? 44 : 26).padding(.trailing, 130)
-                }
-                AvatarStack(ids: group.members, size: 30).frame(height: 44).padding(.top, 6)
+            ListRow(title: group.name, detail: group.members.count == 1 ? "Only you" : "\(group.members.count) people") {
+                GroupIcon(group: group, open: !purse.isEmpty)
+            } trailing: {
+                if store.entries(in: group.id).isEmpty { Text("No expenses").font(.small).foregroundStyle(Color.muted) } else { BalanceLabel(purse: purse, amountFirst: true) }
             }
-            .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 14).frame(maxWidth: .infinity, minHeight: 194, alignment: .leading)
-            .background(alignment: .topTrailing) {
-                CutArt(name: group.kind.art, size: 156, people: group.members.count, open: !purse.isEmpty).offset(x: 6, y: -4)
-            }
-            .background(group.kind.field)
         }
-        .buttonStyle(.plain)
-        .overlay(alignment: .bottomTrailing) {
-            if let step = next(empty: empty) { Button(step.title, action: step.action).buttonStyle(.pill).padding(.trailing, 14).padding(.bottom, 14) }
-        }
-        .clipShape(.rect(cornerRadius: 28))
-    }
-
-    /// The payment that would settle you here, or the first expense in a new group.
-    private func next(empty: Bool) -> (title: String, action: () -> Void)? {
-        if empty { return group.members.count == 1 ? nil : ("Add expense", { router.show(.addExpense(group: group.id, friend: nil)) }) }
-        let routes = store.currencies(in: group.id).flatMap { store.routes(group.id, $0) }.filter { $0.from == Store.me || $0.to == Store.me }
-        guard let first = routes.first else { return nil }
-        if routes.count == 1 {
-            return (first.from == Store.me ? "Pay \(store.name(first.to))" : "\(store.name(first.from)) pays you", { router.show(.pay(from: first.from, to: first.to, group: group.id)) })
-        }
-        return ("\(routes.count) payments", { router.show(.settle(group: group.id, friend: nil)) })
+        .buttonStyle(.row)
     }
 }
 
@@ -200,28 +192,29 @@ struct GroupView: View {
             let entries = store.entries(in: id)
             let purse = store.balance(in: id)
             let settled = purse.isEmpty && !entries.isEmpty
-            Screen(title: group.name, field: group.kind.field) {
-                BalanceHeader(label: purse.count == 1 && purse.values.first ?? 0 < 0 ? "You owe" : purse.count == 1 ? "You get back" : "Your balance", purse: purse, field: group.kind.field, empty: entries.isEmpty ? "No expenses" : "Settled up", signed: purse.count > 1) {
-                    CutArt(name: group.kind.art, size: 148, people: group.members.count, open: !purse.isEmpty).padding(.top, -8).padding(.trailing, -10)
+            Screen(title: group.name) {
+                BalanceHeader(label: purse.count == 1 && purse.values.first ?? 0 < 0 ? "You owe" : purse.count == 1 ? "You get back" : "Your balance", purse: purse, empty: entries.isEmpty ? "No expenses" : "Settled up", signed: purse.count > 1) {
+                    CutArt(name: group.kind.art, size: 136, people: group.members.count, open: !purse.isEmpty)
                 } below: {
                     if !purse.isEmpty { sum }
-                    if !entries.isEmpty { line(entries) }
+                    if !entries.isEmpty { line(entries).padding(.top, 8) }
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     actions.padding(.horizontal, 12)
+                    Color.line.frame(height: 1).padding(.top, 18)
                     if group.members.count == 1 { alone.padding(20) } else {
-                        Segments(options: [(0, "Expenses"), (1, "Everyone")], selection: $tab).padding(.horizontal, 20).padding(.top, 16)
+                        Segments(options: [(0, "Expenses"), (1, "Everyone")], selection: $tab).padding(.horizontal, 20)
                         if tab == 0 { list(entries, settled: settled, group: group) } else { everyone(group) }
                     }
                 }
-                .padding(.top, 20).sheetTop()
+                .padding(.top, 20)
             } trailing: {
                 IconButton("info.circle", "Group info") { router.push(.groupInfo(id)) }
             } bottom: {
                 Dock {
                     HStack(spacing: 12) {
                         if !purse.isEmpty || !store.currencies(in: id).allSatisfy({ store.routes(id, $0).isEmpty }) { Button("Settle up") { router.show(.settle(group: id, friend: nil)) }.buttonStyle(.settle) }
-                        Button("Add expense") { router.show(.addExpense(group: id, friend: nil)) }.buttonStyle(.main)
+                        Button("Add expense") { router.show(.addExpense(group: id, friend: nil)) }.buttonStyle(.tinted)
                     }
                 }
             }
@@ -239,12 +232,12 @@ struct GroupView: View {
         if totals.received > 0 { text += " − you received \(Money.plain(totals.received, code))" }
         return Button { router.push(.summary(id)) } label: {
             HStack(spacing: 6) {
-                Text(text).font(.face(15, .medium)).monospacedDigit().multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Text(text).font(.face(14, .semibold)).monospacedDigit().multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).accessibilityHidden(true)
             }
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(.rect)
+            .foregroundStyle(Color.brand).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).contentShape(.rect)
         }
-        .buttonStyle(.plain).padding(.vertical, -8).accessibilityHint("Opens the summary")
+        .buttonStyle(.plain).padding(.vertical, -10).accessibilityHint("Opens the summary")
     }
 
     @ViewBuilder private func line(_ entries: [Entry]) -> some View {
@@ -255,7 +248,7 @@ struct GroupView: View {
             HStack(spacing: 8) { ForEach(codes, id: \.self) { item in Chip(title: item, selected: false) { currency = item }.opacity(item == code ? 1 : 0.6) } }
         }
         if steps.count > 1 {
-            TripLine(steps: steps.suffix(12).map { .init(id: $0.id, label: "\($0.entry.date.day), \($0.entry.title)", art: $0.entry.isPayment ? "cat-payment" : "cat-" + Category.named($0.entry.category).id, change: $0.change, balance: $0.balance) }, currency: code, selected: $selected)
+            TripLine(steps: steps.suffix(12).map { .init(id: $0.id, label: "\($0.entry.date.day), \($0.entry.title)", change: $0.change, balance: $0.balance) }, currency: code, selected: $selected)
         }
     }
 
@@ -326,7 +319,7 @@ struct EntryDays: View {
         // Not lazy: a lazy stack guesses its height here and leaves a gap above the balance.
         VStack(alignment: .leading, spacing: 0) {
             ForEach(days.keys.sorted(by: >), id: \.self) { day in
-                SectionTitle(day.day)
+                Text(day.day).font(.face(14, .semibold)).foregroundStyle(Color.muted).accessibilityAddTraits(.isHeader).padding(.top, 16).padding(.bottom, 2)
                 Card {
                     ForEach(days[day] ?? []) { entry in
                         Button { router.push(.entry(entry.id)) } label: { EntryRow(entry: entry, after: after[entry.id]) }.buttonStyle(.row)
@@ -496,7 +489,7 @@ struct GroupEditor: View {
                     Button { withAnimation(.snappy(duration: 0.2)) { group.kind = kind } } label: {
                         VStack(spacing: 2) { Art(kind.art, size: 60); Text(kind.rawValue).font(.face(14, .semibold)) }
                             .frame(maxWidth: .infinity, minHeight: 100)
-                            .background(on ? Color.field : .card, in: .rect(cornerRadius: 20)).overlay { if on { RoundedRectangle(cornerRadius: 20).strokeBorder(Color.ink, lineWidth: 2.5) } }.contentShape(.rect)
+                            .background(on ? Color.tint : .soft, in: .rect(cornerRadius: 20)).overlay { if on { RoundedRectangle(cornerRadius: 20).strokeBorder(Color.brand, lineWidth: 2) } }.contentShape(.rect)
                     }
                     .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
                 }
@@ -559,7 +552,7 @@ private struct ReminderStep: View {
                     ForEach(1..<29, id: \.self) { day in
                         let on = reminder == .monthly(day)
                         Button { reminder = .monthly(day) } label: {
-                            Text("\(day)").font(.face(16, .medium)).frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(on ? Color.white : .ink).background(on ? Color.action : .card, in: .rect(cornerRadius: 10)).contentShape(.rect)
+                            Text("\(day)").font(.face(16, .medium)).frame(maxWidth: .infinity, minHeight: 44).foregroundStyle(on ? Color.white : .ink).background(on ? Color.action : .soft, in: .rect(cornerRadius: 10)).contentShape(.rect)
                         }
                         .buttonStyle(.plain).accessibilityLabel("Day \(day)").accessibilityAddTraits(on ? .isSelected : [])
                     }
@@ -607,7 +600,7 @@ struct AddMembersView: View {
             if open.isEmpty {
                 Callout(icon: "person.2", text: search.isEmpty ? "All your friends are already here." : "No friend matches “\(search)”.")
             } else {
-                Text("Friends").font(.face(18, .bold))
+                Text("Friends").font(.face(21, .bold))
                 Card {
                     ForEach(open) { friend in
                         CheckRow(title: friend.name, detail: friend.joined ? friend.email : "Invited", checked: picked.contains(friend.id)) { Avatar(id: friend.id) } action: {

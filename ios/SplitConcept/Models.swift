@@ -35,7 +35,7 @@ struct Group: Identifiable, Hashable, Codable {
             case .other: "square.stack.3d.up.fill"
             }
         }
-        /// The drawing for this kind, and the colour it sits on.
+        /// The picture for this kind.
         var art: String {
             switch self {
             case .trip: "trip"
@@ -44,7 +44,6 @@ struct Group: Identifiable, Hashable, Codable {
             case .other: "other"
             }
         }
-        var field: Color { self == .home || self == .other ? .mist : .field }
     }
     enum Reminder: Hashable, Codable {
         case monthly(Int), weekly(Int)

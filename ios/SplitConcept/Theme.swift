@@ -7,25 +7,30 @@ extension Color {
     init(hex: UInt32) {
         self.init(.sRGB, red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
-    /// Large surfaces, with `ink` text on them. These two are the greens of the icon.
+    /// The greens of the icon, for pictures and the dots of a chart.
     static let field = Color(hex: 0x1CC29F)
     static let mist = Color(hex: 0xACE4D6)
+    /// Grey surfaces on white: search, chips, quiet buttons and notes.
+    static let soft = Color(hex: 0xEEF2F1)
+    /// The second button of a pair.
+    static let tint = Color(hex: 0xD9F3EC)
+    static let onTint = Color(hex: 0x10604F)
     /// Links, bars and small green marks on white.
     static let brand = Color(hex: 0x147965)
     /// Main buttons and anything selected.
     static let action = ink
-    static let ground = Color(hex: 0xF1F6F4)
+    static let ground = Color.white
     static let card = Color.white
     /// Text, toasts and small badges.
     static let ink = Color(hex: 0x373B3F)
     static let muted = Color(hex: 0x5F6569)
-    static let line = Color(hex: 0xDDE1E5)
+    static let line = Color(hex: 0xE3E8E6)
     static let pressed = Color(hex: 0xE6F5F0)
-    /// Settle up, and the main button on a green or Pro screen. White on it needs large bold type.
+    /// Settle up. White on it needs large bold type.
     static let settle = Color(hex: 0xEC5600)
     static let danger = Color(hex: 0xB3261E)
     /// Behind every small drawing and initials.
-    static let tile = Color(hex: 0xDDF4EE)
+    static let tile = Color(hex: 0xE6F6F1)
     static let pro = Color(hex: 0x7B46B8)
 
     static let owed = Color(hex: 0x147965)
@@ -109,8 +114,9 @@ extension View {
         #endif
     }
 
-    func cardShape(_ radius: CGFloat = 24) -> some View {
-        background(Color.card, in: .rect(cornerRadius: radius)).clipShape(.rect(cornerRadius: radius))
+    /// A grey block for a note, a field or a small group of controls. Lists sit straight on the white screen.
+    func cardShape(_ radius: CGFloat = 22) -> some View {
+        background(Color.soft, in: .rect(cornerRadius: radius)).clipShape(.rect(cornerRadius: radius))
     }
 }
 

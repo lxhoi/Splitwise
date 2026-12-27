@@ -6,9 +6,9 @@ enum Tab: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var icon: String {
         switch self {
-        case .groups: "square.stack.3d.up"
+        case .groups: "square.3.layers.3d"
         case .friends: "person.2"
-        case .activity: "clock.arrow.circlepath"
+        case .activity: "list.bullet.rectangle.portrait"
         case .account: "person.crop.circle"
         }
     }

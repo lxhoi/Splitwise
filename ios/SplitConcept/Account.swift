@@ -5,19 +5,18 @@ struct AccountView: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     var body: some View {
-        Screen(title: "Account", field: .mist, root: true) {
-            SheetLead()
+        Screen(title: "Account", root: true) {
             VStack(alignment: .leading, spacing: 0) {
                 Button { router.push(.profile) } label: {
                     HStack(spacing: 14) {
-                        Avatar(id: Store.me, size: 72).overlay { Circle().stroke(Color.ink, lineWidth: 3) }
+                        Avatar(id: Store.me, size: 64)
                         VStack(alignment: .leading, spacing: 2) { Text(store.data.profile.name).font(.heading); Text(store.data.profile.email).font(.small) }
                         Spacer()
                         Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold))
                     }
-                    .padding(16)
+                    .padding(.horizontal, 20).padding(.vertical, 10)
                 }
-                .buttonStyle(.plain).background(Color.field, in: .rect(cornerRadius: 28))
+                .buttonStyle(.row).padding(.horizontal, -20)
                 VStack(alignment: .leading, spacing: 10) {
                     if let plan = store.data.plan {
                         Text("Pro").font(.heading)
@@ -29,7 +28,7 @@ struct AccountView: View {
                         Button("See Pro") { router.show(.pro("")) }.buttonStyle(.quiet)
                     }
                 }
-                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(alignment: .topTrailing) { Art("crown", size: 116).padding(.trailing, 8) }.background(Color.pro, in: .rect(cornerRadius: 28)).padding(.top, 12)
+                .foregroundStyle(.white).padding(16).frame(maxWidth: .infinity, alignment: .leading).background(alignment: .topTrailing) { Art("crown", size: 104).padding(.trailing, 10).padding(.top, 6) }.background(Color.pro, in: .rect(cornerRadius: 22)).padding(.top, 12)
 
                 SectionTitle("Settings")
                 Card {
@@ -57,7 +56,7 @@ struct AccountView: View {
                 }
                 .buttonStyle(.dangerous).padding(.top, 20)
             }
-            .padding(.horizontal, 20).padding(.top, 20).sheetTop()
+            .padding(.horizontal, 20).padding(.top, 4)
         }
     }
 }
@@ -386,7 +385,7 @@ struct ProView: View {
     @Environment(Router.self) private var router
     var body: some View {
         Panel(title: "Pro") {
-            Banner(art: "crown", field: .pro)
+            Banner(art: "crown", field: Color.pro.opacity(0.12))
             Text(reason.isEmpty ? "Less typing, clearer spending" : "\(reason) \(reason.hasSuffix("s") ? "are" : "is") part of Pro").font(.h1).fixedSize(horizontal: false, vertical: true)
             Benefits()
             HStack(spacing: 12) { option(true, "Yearly", "$39.99", "$3.33 a month"); option(false, "Monthly", "$4.99", "Cancel any time") }
@@ -446,8 +445,8 @@ struct PlanView: View {
                         Text("Pro").font(.h1); Text(plan.price).font(.strong)
                         Text(plan.cancelled ? "Cancelled. You keep Pro until \(plan.renews.day)." : "Renews \(plan.renews.day)").font(.small)
                     }
-                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 28))
-                    Text("Included").font(.face(18, .bold))
+                    .foregroundStyle(.white).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.pro, in: .rect(cornerRadius: 22))
+                    Text("Included").font(.face(21, .bold))
                     Benefits()
                     Button(plan.yearly ? "Switch to monthly, $4.99" : "Switch to yearly, $39.99") { store.subscribe(yearly: !plan.yearly); router.say("Plan changed") }.buttonStyle(.quiet)
                     if plan.cancelled {

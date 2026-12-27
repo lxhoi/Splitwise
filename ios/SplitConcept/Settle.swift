@@ -14,9 +14,19 @@ struct SettleView: View {
         } else {
             Panel(title: "Settle up") {
                 if let group, let details = store.group(group) { inGroup(details) } else { everyone }
-                Callout(icon: "info.circle", text: "The app keeps a record. It does not move money.")
+                Promo(title: "A record only", text: "The app does not move money.", art: "receipt").padding(.horizontal, -4)
+            } bottom: {
+                if let group, let (code, route) = mine(group) {
+                    Dock { Button("Pay \(store.name(route.to)) \(Money.plain(route.amount, code))") { router.show(.pay(from: route.from, to: route.to, group: group)) }.buttonStyle(.settle) }
+                } else { Color.clear.frame(height: 24) }
             }
         }
+    }
+
+    /// The first payment that is yours to make here.
+    private func mine(_ group: String) -> (String, Ledger.Route)? {
+        for code in store.currencies(in: group) { if let route = store.routes(group, code).first(where: { $0.from == Store.me }) { return (code, route) } }
+        return nil
     }
 
     private func direction(_ friend: String) -> (String, String) {
@@ -115,7 +125,8 @@ struct DebtSum: View {
         let total = debts.reduce(0) { $0 + $1.amount }
         if group.simplify, total != 0, Set(original) != Set(payments) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Why \(Money.plain(total, currency))?").font(.face(18, .bold))
+                Break().padding(.bottom, 12)
+                Text("Why \(Money.plain(total, currency))?").font(.face(21, .bold)).accessibilityAddTraits(.isHeader)
                 Card {
                     ForEach(debts, id: \.person) { person, amount in
                         row(person, amount)
@@ -227,13 +238,13 @@ struct PayView: View {
         Panel(title: "Record a payment") {
             VStack(spacing: 12) {
                 HStack(spacing: 14) {
-                    Avatar(id: from, size: 60).overlay { Circle().stroke(Color.ink, lineWidth: 3) }
-                    Art("cat-payment", size: 64)
-                    Avatar(id: to, size: 60).overlay { Circle().stroke(Color.ink, lineWidth: 3) }
+                    Avatar(id: from, size: 60)
+                    Art("cat-payment", size: 72)
+                    Avatar(id: to, size: 60)
                 }
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .trailing) {
-                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.background(Color.card, in: .circle)
+                    IconButton("arrow.left.arrow.right", "Switch direction") { withAnimation(.snappy) { swap(&from, &to) } }.background(Color.soft, in: .circle)
                 }
                 Text("\(store.name(from)) paid \(store.object(to))").font(.heading)
                 HStack(spacing: 6) {
@@ -253,7 +264,7 @@ struct PayView: View {
                     HStack(spacing: 8) { ForEach(codes, id: \.self) { code in Chip(title: code, selected: code == currency) { currency = code; amount = Money.editable(abs(owed), code) } } }
                 }
             }
-            .frame(maxWidth: .infinity).padding(16).padding(.vertical, 4).background(Color.mist, in: .rect(cornerRadius: 28))
+            .frame(maxWidth: .infinity).padding(.vertical, 4)
 
             if mine && !(places.count == 1 && places[0].amount == 0) || !elsewhere.isEmpty {
                 Card {
@@ -317,23 +328,24 @@ struct PaidView: View {
 
     var body: some View {
         let entries = ids.compactMap(store.entry)
-        Panel(title: "Payment recorded", field: .mist) {
+        Panel(title: "Payment recorded") {
             // A payment can cover a place where the debt ran the other way, so the direction comes from the sum.
             if let first = entries.first, case let .payment(a, b) = first.kind {
                 let sum = entries.reduce(0) { $0 + ($1.kind == .payment(from: a, to: b) ? $1.amount : -$1.amount) }
                 let from = sum < 0 ? b : a, to = sum < 0 ? a : b
                 VStack(spacing: 8) {
-                    Art("handoff", size: 280).padding(.vertical, -24)
-                    VStack(spacing: 0) {
-                        Text("\(store.name(from)) paid \(store.object(to))").font(.face(32, .bold)).tracking(-0.5)
-                        BigAmount(Money.plain(sum, first.currency), size: 72)
+                    Scenery("pay", height: 290).padding(.horizontal, -20).padding(.bottom, 14)
+                    VStack(spacing: 2) {
+                        Text("\(store.name(from)) paid \(store.object(to))").font(.face(24, .bold))
+                        BigAmount(Money.plain(sum, first.currency), size: 64)
                     }
-                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.face(15, .medium))
+                    Text(store.data.offline ? "Saved on this phone. Waiting to sync." : "\(first.date.day). A record only, no money was moved.").font(.small).foregroundStyle(Color.muted)
                 }
                 .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 8)
+                Break()
                 if from == Store.me || to == Store.me { left(with: from == Store.me ? to : from) }
                 if entries.count > 1 {
-                    Text("Where it counts").font(.face(18, .bold))
+                    Text("Where it counts").font(.face(21, .bold))
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             ForEach(entries) { entry in

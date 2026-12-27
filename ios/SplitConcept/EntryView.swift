@@ -63,7 +63,7 @@ struct EntryView: View {
                     Text("\(entry.date.day), \(store.place(entry.group))").font(.small)
                 }
             }
-            BigAmount(Money.plain(entry.amount, entry.currency), size: 60).strikethrough(entry.isDeleted)
+            BigAmount(Money.plain(entry.amount, entry.currency), size: 56).strikethrough(entry.isDeleted)
             if !entry.isDeleted && change != 0, let line = store.ledger(entry.group, entry.currency).lines(for: Store.me).first(where: { $0.id == id }) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Your balance \(entry.group == nil ? "outside groups" : "in \(store.place(entry.group))")").font(.small)
@@ -74,7 +74,7 @@ struct EntryView: View {
                     }
                     .font(.heading).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
                 }
-                .padding(12).frame(maxWidth: .infinity, alignment: .leading).background(.white.opacity(0.6), in: .rect(cornerRadius: 18))
+                .padding(.horizontal, 16).padding(.vertical, 12).frame(maxWidth: .infinity, alignment: .leading).cardShape(18)
                 .accessibilityElement(children: .combine)
             }
             HStack(spacing: 8) {
@@ -83,7 +83,7 @@ struct EntryView: View {
                 if !entry.history.isEmpty { Tag(text: "Edited", color: .ink) }
             }
         }
-        .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 28))
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func paymentTitle(_ entry: Entry) -> String {
@@ -209,7 +209,7 @@ struct EntryView: View {
 
     private func block(_ title: String, @ViewBuilder _ content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.face(18, .bold)).accessibilityAddTraits(.isHeader)
+            Text(title).font(.face(21, .bold)).accessibilityAddTraits(.isHeader)
             Card { content() }
         }
     }

@@ -38,23 +38,35 @@ struct WelcomeView: View {
     private func go(_ next: Step) { tried = false; step = next }
 
     private var start: some View {
+        intro(Text("Split it. See why. Stay friends."), "Split a trip, a home or a dinner. Every balance shows the expenses behind it.") {
+            Scenery("welcome", height: Self.band)
+        } above: {
+            Image(decorative: "Art/logo").resizable().frame(width: 44, height: 44).clipShape(.rect(cornerRadius: 11)).padding(.bottom, 10)
+        } actions: {
+            Button("Create account") { go(.signup) }.buttonStyle(.main)
+            Button("Log in") { go(.login) }.buttonStyle(.tinted)
+            Text("A redesign concept of Splitwise, not a real service.").font(.caption13).foregroundStyle(Color.muted).frame(maxWidth: .infinity)
+        }
+    }
+
+    private static let band: CGFloat = 430
+
+    /// A scene on top, then a title, a sentence and the actions at the bottom.
+    private func intro(_ title: Text, _ text: String, @ViewBuilder picture: () -> some View, @ViewBuilder above: () -> some View, @ViewBuilder actions: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Spacer(minLength: 0)
-            Text("Split it.\nSee why.\nStay friends.").font(.face(50, .bold)).tracking(-1.5).lineSpacing(-10).fixedSize(horizontal: false, vertical: true)
-            Text("Split a trip, a home or a dinner. Every balance shows the expenses behind it.").padding(.top, 10).padding(.bottom, 20)
-            VStack(spacing: 12) {
-                Button("Create account") { go(.signup) }.buttonStyle(.main)
-                Button("Log in") { go(.login) }.buttonStyle(.quiet)
-                Text("A redesign concept of Splitwise, not a real service.").font(.caption13).frame(maxWidth: .infinity)
+            // Gives way first, on a small phone or with large text.
+            picture().frame(minHeight: 160, maxHeight: Self.band, alignment: .top).clipped()
+            VStack(alignment: .leading, spacing: 0) {
+                above()
+                title.font(.face(38, .bold)).tracking(-0.8).lineSpacing(-4).accessibilityAddTraits(.isHeader)
+                Text(text).foregroundStyle(Color.muted).padding(.top, 8)
             }
+            .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 24).padding(.top, 24)
+            Spacer(minLength: 16)
+            VStack(spacing: 10) { actions() }.padding(.horizontal, 16)
         }
-        .padding(.horizontal, 24).padding(.bottom, phone.bottom + 4)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .background(alignment: .top) {
-            // Wider than the screen, so the arms come in from its edges.
-            Image(decorative: "Art/hero").resizable().scaledToFit().frame(width: 470).padding(.top, -6)
-        }
-        .background(Color.field).clipped()
+        .padding(.bottom, phone.bottom + 4)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading).background(Color.ground)
     }
 
     private func page(_ title: String, art: String? = nil, back: Step, @ViewBuilder _ content: @escaping () -> some View, action: String, run: @escaping () -> Void) -> some View {
@@ -129,23 +141,24 @@ struct WelcomeView: View {
 
     private var tour: some View {
         let pages = [("One piece for each person", "Start a group for a trip, a home or a dinner. Everyone in it sees the same expenses."),
-                     ("Every step is an expense", "White blocks are money you get back. Dark blocks are money you owe."),
+                     ("Every step is an expense", "Below the line is money you owe, above it is money you get back. Tap a step to see the expense."),
                      ("Settle up, whole again", "One payment can cover several groups. When you are even, the pieces close.")]
-        return VStack(alignment: .leading, spacing: 14) {
-            HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.textLink(.ink)) }
-            Spacer(minLength: 0)
+        return intro(Text(pages[page].0), pages[page].1) {
             ZStack {
-                if page == 1 { Art("stairs", size: 300).transition(.opacity) } else { CutArt(name: "trip", size: 300, people: 4, open: page == 0).transition(.opacity) }
+                switch page {
+                case 0:
+                    LinearGradient(colors: [Color(hex: 0xF1FBF7), Color(hex: 0xA5E3D3)], startPoint: .topTrailing, endPoint: .bottomLeading)
+                    CutArt(name: "trip", size: 300, people: 4, open: true).padding(.top, phone.top - 20)
+                case 1: Scenery("why", height: Self.band)
+                default: Scenery("done", height: Self.band)
+                }
             }
-            .frame(maxWidth: .infinity)
-            Spacer(minLength: 0)
-            Text(pages[page].0).font(.face(44, .bold)).tracking(-1).lineSpacing(-6).fixedSize(horizontal: false, vertical: true)
-            Text(pages[page].1).fixedSize(horizontal: false, vertical: true)
-            HStack(spacing: 8) { ForEach(0..<3, id: \.self) { index in Capsule().fill(Color.ink.opacity(index == page ? 1 : 0.3)).frame(width: index == page ? 24 : 8, height: 8) } }.padding(.vertical, 8).accessibilityElement().accessibilityLabel("Page \(page + 1) of 3")
+            .frame(height: Self.band).transition(.opacity)
+        } above: { EmptyView() } actions: {
+            HStack(spacing: 8) { ForEach(0..<3, id: \.self) { index in Capsule().fill(index == page ? Color.brand : .line).frame(width: index == page ? 24 : 8, height: 8) } }.padding(.bottom, 8).accessibilityElement().accessibilityLabel("Page \(page + 1) of 3")
             Button(page < 2 ? "Next" : "Start") { if page < 2 { withAnimation(.snappy) { page += 1 } } else { store.start(profile) } }.buttonStyle(.main)
+            Button("Skip") { store.start(profile) }.buttonStyle(.quiet).opacity(page < 2 ? 1 : 0).disabled(page == 2).accessibilityHidden(page == 2)
         }
-        .padding(.horizontal, 24).padding(.top, phone.top).padding(.bottom, phone.bottom + 12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading).background(page == 1 ? Color.mist : .field)
     }
 }
 
@@ -155,12 +168,12 @@ struct LockView: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Art("lock", size: 260)
-            Text("Locked").font(.face(50, .bold)).tracking(-1.5)
-            Text("Your balances are hidden until you unlock.")
+            Art("lock", size: 200)
+            Text("Locked").font(.face(40, .bold)).tracking(-1)
+            Text("Your balances are hidden until you unlock.").foregroundStyle(Color.muted)
             Spacer()
             Button("Unlock with Face ID") { store.locked = false }.buttonStyle(.main)
         }
-        .padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.field)
+        .padding(24).padding(.bottom, phone.bottom).frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.ground)
     }
 }

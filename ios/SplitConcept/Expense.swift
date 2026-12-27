@@ -131,7 +131,8 @@ struct ExpenseEditor: View {
     @State var draft: Draft
     @State private var step = Step.main
     @State private var tried = false
-    @FocusState private var amountFocused: Bool
+    @FocusState private var titleFocused: Bool
+    @Environment(\.phone) private var phone
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
 
@@ -158,59 +159,89 @@ struct ExpenseEditor: View {
             if let by = draft.original?.addedBy, by != Store.me {
                 Callout(icon: "bell", text: "\(store.name(by)) added this expense. \(store.name(by)) will be notified.")
             }
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .center, spacing: 10) {
-                    Button { step = .currency } label: {
-                        HStack(spacing: 4) {
-                            Text(Currency.named(draft.currency).symbol).font(.face(28, .bold))
-                            Image(systemName: "chevron.down").font(.system(size: 12, weight: .bold))
-                        }
-                        .padding(.horizontal, 12).frame(height: 56).background(Color.card, in: .capsule)
-                    }
-                    .buttonStyle(.plain).accessibilityLabel("Currency, \(draft.currency)")
-                    TextField("", text: $draft.amount, prompt: Text(Currency.named(draft.currency).zero).foregroundStyle(Color.ink.opacity(0.55)))
-                        .textFieldStyle(.plain).font(.face(64, .bold)).amountKeyboard().focused($amountFocused).accessibilityLabel("Amount")
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 10) {
+                    amount
+                    Spacer(minLength: 0)
+                    Button(splitText) { step = .split }.buttonStyle(.pill).accessibilityLabel("Split, \(splitText)")
                 }
                 if tried && draft.cents == nil { ErrorLine(draft.problem(store) ?? "") }
-                Color.ink.frame(height: 2)
-                HStack(spacing: 10) {
-                    Button { step = .category } label: { CategoryIcon(id: draft.category, size: 52) }
-                        .buttonStyle(.plain).accessibilityLabel("Category, \(Category.named(draft.category).name)")
-                    TextField("", text: $draft.title, prompt: Text("What was it for?").foregroundStyle(Color.ink.opacity(0.75)))
-                        .textFieldStyle(.plain).font(.face(18, .medium)).frame(minHeight: 44)
-                        .onChange(of: draft.title) { _, text in
-                            if !draft.pickedCategory { draft.category = Category.guess(text) ?? "general" }
-                        }
-                }
+                result
             }
-            .padding(16).background(Color.field, in: .rect(cornerRadius: 28))
-
-            Card {
-                // First in the card, so the shares stay visible above the keyboard.
-                if draft.people(store).count > 1 { faces; Rule() }
-                NavRow(icon: "person.2", title: draft.group == nil ? "With" : "Group", value: placeText) { step = .place }
-                Rule()
-                NavRow(icon: "creditcard", title: "Paid by", value: payerText) { step = .payer }
-                Rule()
-                NavRow(icon: "chart.pie", title: "Split", value: splitText) { step = .split }
-            }
+            if draft.people(store).count > 1 { faces.padding(.horizontal, -20) }
             if tried && draft.cents != nil, let problem = draft.problem(store) { ErrorLine(problem) }
-            result
             Card {
-                NavRow(icon: "calendar", title: "Date", value: Calendar.current.isDateInToday(draft.date) ? "Today" : draft.date.day) { step = .date }
+                HStack(spacing: 14) {
+                    Button { step = .category } label: { CategoryIcon(id: draft.category) }
+                        .buttonStyle(.plain).accessibilityLabel("Category, \(Category.named(draft.category).name)")
+                    VStack(alignment: .leading, spacing: 0) {
+                        TextField("", text: $draft.title, prompt: Text("What was it for?").foregroundStyle(Color.muted))
+                            .textFieldStyle(.plain).font(.strong).focused($titleFocused).submitLabel(.done).frame(minHeight: 30)
+                            .onChange(of: draft.title) { _, text in
+                                if !draft.pickedCategory { draft.category = Category.guess(text) ?? "general" }
+                            }
+                        Button { step = .date } label: {
+                            Text("\(Category.named(draft.category).name), \(Calendar.current.isDateInToday(draft.date) ? "today" : draft.date.day)").font(.small).foregroundStyle(Color.muted).frame(minHeight: 26).contentShape(.rect)
+                        }
+                        .buttonStyle(.plain).accessibilityHint("Changes the date")
+                    }
+                }
+                .padding(.horizontal, 16).frame(minHeight: 72)
+                Button { step = .payer } label: {
+                    HStack(spacing: 14) {
+                        Avatar(id: draft.payer, size: 44).frame(width: 56)
+                        Text("Paid by \(draft.paid.isEmpty ? store.object(draft.payer) : payerText)").font(.strong)
+                        Spacer(minLength: 8)
+                        if let cents = draft.cents { Text(Money.plain(cents, draft.currency)).font(.strong).monospacedDigit() }
+                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
+                    }
+                    .padding(.horizontal, 16).frame(minHeight: 60)
+                }
+                .buttonStyle(.row)
+                more(draft.group == nil ? "person.2" : "square.3.layers.3d", draft.group == nil ? "With" : "Group", placeText, .place)
                 Rule()
-                NavRow(icon: "repeat", title: "Repeat", value: draft.repeats.rawValue.capitalized) { step = .repeats }
-                Rule()
-                NavRow(icon: "note.text", title: "Notes", value: draft.notes.isEmpty ? "None" : draft.notes) { step = .notes }
-                Rule()
-                NavRow(icon: "doc.text.viewfinder", title: "Receipt", value: draft.receipt ? "Added" : "None") { step = .receipt }
+                more("calendar", "Date", Calendar.current.isDateInToday(draft.date) ? "Today" : draft.date.day, .date)
+                more("repeat", "Repeat", draft.repeats.rawValue.capitalized, .repeats)
+                more("doc.text.viewfinder", "Receipt", draft.receipt ? "Added" : "None", .receipt)
             }
         } bottom: {
-            Dock {
-                Button(draft.original == nil ? "Save expense" : "Save changes", action: save).buttonStyle(.main)
+            VStack(spacing: 0) {
+                Color.line.frame(height: 1)
+                HStack(spacing: 10) {
+                    Button(draft.notes.isEmpty ? "Add a note" : "Edit note") { step = .notes }.buttonStyle(.quiet)
+                    Button("Save", action: save).buttonStyle(.main).accessibilityLabel(draft.original == nil ? "Save expense" : "Save changes")
+                }
+                .padding(.horizontal, 16).padding(.vertical, 10)
+                // The system keyboard takes this place while you type the title.
+                if !titleFocused { NumberPad(text: $draft.amount, digits: Currency.named(draft.currency).digits) }
             }
+            .padding(.bottom, titleFocused ? 0 : phone.bottom).background(Color.ground)
         }
-        .onAppear { if draft.amount.isEmpty { amountFocused = true } }
+    }
+
+    /// The number fills from the pad below. A tap on the code changes the currency.
+    private var amount: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(draft.amount.isEmpty ? "0" : draft.amount).foregroundStyle(draft.amount.isEmpty ? Color.muted : .ink).contentTransition(.numericText())
+                .accessibilityLabel("Amount").accessibilityValue(draft.amount.isEmpty ? "Empty" : draft.amount)
+            Button { step = .currency } label: { Text(draft.currency).foregroundStyle(Color(hex: 0x8A9593)) }
+                .buttonStyle(.plain).accessibilityLabel("Currency, \(draft.currency)")
+        }
+        .font(.face(68, .bold)).tracking(-2).monospacedDigit().lineLimit(1).minimumScaleFactor(0.4)
+    }
+
+    private func more(_ icon: String, _ title: String, _ value: String, _ next: Step) -> some View {
+        Button { step = next } label: {
+            HStack(spacing: 14) {
+                RoundIcon(icon).frame(width: 56)
+                Text(title).font(.strong)
+                Spacer(minLength: 8)
+                Text(value).font(.small).foregroundStyle(Color.muted).lineLimit(1)
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.muted)
+            }
+            .padding(.horizontal, 16).frame(minHeight: 60)
+        }
+        .buttonStyle(.row)
     }
 
     /// Everyone in the expense with their share. In an equal split a tap leaves someone out.
@@ -226,19 +257,19 @@ struct ExpenseEditor: View {
                         withAnimation(.snappy(duration: 0.2)) { if draft.included.remove(person) == nil { draft.included.insert(person) } }
                     } label: {
                         VStack(spacing: 4) {
-                            Avatar(id: person, size: 44).opacity(on ? 1 : 0.35)
+                            Avatar(id: person, size: 48).opacity(on ? 1 : 0.35)
                                 .overlay(alignment: .bottomTrailing) {
                                     if on && draft.mode == .equal { Image(systemName: "checkmark.circle.fill").font(.system(size: 17)).foregroundStyle(.white, Color.brand).background(Color.card, in: .circle).offset(x: 4, y: 3) }
                                 }
-                            Text(store.name(person)).font(.face(13, .medium)).lineLimit(1)
+                            Text(store.name(person)).font(.face(13, .semibold)).lineLimit(1)
                             Text(share ?? " ").font(.caption13).monospacedDigit().foregroundStyle(Color.muted).lineLimit(1).contentTransition(.numericText())
                         }
-                        .frame(minWidth: 72).padding(.vertical, 4).contentShape(.rect)
+                        .frame(minWidth: 84).padding(.vertical, 4).contentShape(.rect)
                     }
                     .buttonStyle(.plain).accessibilityLabel("\(store.name(person)), \(share ?? "no amount yet")").accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, 8).padding(.vertical, 8)
+            .padding(.horizontal, 8)
         }
         .scrollIndicators(.never)
     }
@@ -265,18 +296,18 @@ struct ExpenseEditor: View {
             let now = store.ledger(draft.group, draft.currency).totals(for: Store.me).net
             let old = draft.original.map { $0.group == draft.group && $0.currency == draft.currency ? $0.change(for: Store.me) : 0 } ?? 0
             let next = now - old + entry.change(for: Store.me)
-            if draft.original == nil || now != next { VStack(alignment: .leading, spacing: 8) {
-                Text("Your balance \(draft.group == nil ? "outside groups" : "in \(store.place(draft.group))")").font(.small)
-                HStack(spacing: 10) {
-                    Text(Money.signed(now, draft.currency))
-                    Image(systemName: "arrow.right").font(.system(size: 14, weight: .bold))
-                    Text(Money.signed(next, draft.currency)).contentTransition(.numericText())
+            VStack(alignment: .leading, spacing: 2) {
+                if draft.original == nil || now != next {
+                    HStack(spacing: 6) {
+                        Text("Your balance \(Money.signed(now, draft.currency))")
+                        Image(systemName: "arrow.right").font(.system(size: 12, weight: .bold)).accessibilityLabel("to")
+                        Text(Money.signed(next, draft.currency)).contentTransition(.numericText())
+                    }
+                    .font(.strong).monospacedDigit().foregroundStyle(Color.brand).lineLimit(1).minimumScaleFactor(0.7)
                 }
-                .font(.heading).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-                if let odd = oddCent(entry) { Text(odd).font(.caption13) }
+                if let odd = oddCent(entry) { Text(odd).font(.caption13).foregroundStyle(Color.muted) }
             }
-            .padding(20).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.mist, in: .rect(cornerRadius: 24)).accessibilityElement(children: .combine) }
+            .accessibilityElement(children: .combine)
         }
     }
 
@@ -302,6 +333,52 @@ struct ExpenseEditor: View {
             router.close()
             router.say(store.data.offline ? "Saved. Waiting to sync." : "Expense saved", icon: store.data.offline ? "clock" : "checkmark") { store.forget([entry.id]) }
         }
+    }
+}
+
+/// Digits for the amount, so the split stays in view while you type.
+private struct NumberPad: View {
+    @Binding var text: String
+    /// Decimals of the currency. Yen and dong have none.
+    let digits: Int
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach([["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], [digits == 0 ? "" : ".", "0", "<"]], id: \.self) { keys in
+                HStack(spacing: 0) {
+                    ForEach(keys, id: \.self) { key in
+                        if key.isEmpty { Color.clear.frame(maxWidth: .infinity).frame(height: 52) } else {
+                            Button { press(key) } label: {
+                                ZStack { if key == "<" { Image(systemName: "delete.left").font(.system(size: 22, weight: .medium)) } else { Text(key).font(.face(27, .medium)) } }
+                                    .frame(maxWidth: .infinity).frame(height: 52).contentShape(.rect)
+                            }
+                            .buttonStyle(PadKey()).accessibilityLabel(key == "<" ? "Delete" : key == "." ? "Decimal point" : key)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 12)
+    }
+
+    private struct PadKey: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label.background(configuration.isPressed ? Color.soft : .clear, in: .rect(cornerRadius: 16))
+        }
+    }
+
+    private func press(_ key: String) {
+        var next = text
+        switch key {
+        case "<": next = String(next.dropLast())
+        case ".":
+            guard !next.contains(".") else { return }
+            next = next.isEmpty ? "0." : next + "."
+        default:
+            if let dot = next.firstIndex(of: "."), next.distance(from: dot, to: next.endIndex) > digits { return }
+            guard next.count < 10 else { return }
+            next = next == "0" ? key : next + key
+        }
+        withAnimation(.snappy(duration: 0.15)) { text = next }
     }
 }
 
@@ -471,7 +548,7 @@ struct CategoryStep: View {
             if found.isEmpty { Callout(icon: "magnifyingglass", text: "No category matches “\(search)”.") }
             ForEach(found.map(\.section).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { section in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(section).font(.face(18, .bold))
+                    Text(section).font(.face(21, .bold))
                     Card {
                         ForEach(found.filter { $0.section == section }) { category in
                             CheckRow(title: category.name, checked: category.id == selected) { CategoryIcon(id: category.id) } action: { pick(category.id) }
@@ -495,7 +572,7 @@ private struct PlaceStep: View {
             let groups = store.groups.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
             let friends = store.friends.filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
             if !groups.isEmpty {
-                Text("Groups").font(.face(18, .bold))
+                Text("Groups").font(.face(21, .bold))
                 Card {
                     ForEach(groups) { group in
                         CheckRow(title: group.name, detail: "\(group.members.count) people", checked: draft.group == group.id) { GroupIcon(group: group, size: 40) } action: {
@@ -506,7 +583,7 @@ private struct PlaceStep: View {
                 }
             }
             if !friends.isEmpty {
-                Text("People, outside any group").font(.face(18, .bold))
+                Text("People, outside any group").font(.face(21, .bold))
                 Card {
                     ForEach(friends) { friend in
                         CheckRow(title: friend.name, detail: friend.joined ? nil : "Invited", checked: draft.group == nil && draft.others.contains(friend.id)) { Avatar(id: friend.id) } action: {

@@ -7,10 +7,10 @@ import TripLedger
 /// A screen: a bar on top, content that scrolls, and a dock that never covers a row.
 struct Screen<Content: View, Trailing: View, Bottom: View>: View {
     var title: String
-    /// Colours the bar, so it continues into a header of the same colour.
-    var field: Color?
     /// Root screens have no back button and leave room for the tab bar.
     var root = false
+    /// Shows search in place of the title. The two main actions then sit above the tab bar.
+    var search = false
     @ViewBuilder var content: Content
     @ViewBuilder var trailing: Trailing
     @ViewBuilder var bottom: Bottom
@@ -20,21 +20,21 @@ struct Screen<Content: View, Trailing: View, Bottom: View>: View {
     var body: some View {
         VStack(spacing: 0) {
             ZStack {
-                if !root { Text(title).font(.strong).lineLimit(1).padding(.horizontal, 96) }
+                if !root { Text(title).font(.strong).lineLimit(1).padding(.horizontal, 96).accessibilityAddTraits(.isHeader) }
                 HStack(spacing: 4) {
-                    if root { Text(title).font(.h1) } else { IconButton("chevron.left", "Back") { router.pop() } }
-                    Spacer()
+                    if search { SearchPill() } else if root { Text(title).font(.h1).accessibilityAddTraits(.isHeader) } else { IconButton("arrow.left", "Back") { router.pop() } }
+                    if !search { Spacer() }
                     trailing
                 }
             }
-            .padding(.leading, root ? 20 : 8).padding(.trailing, 8)
+            .padding(.leading, search ? 16 : root ? 20 : 8).padding(.trailing, 8)
             .frame(height: 52)
             .padding(.top, phone.top)
-            .background(field ?? .ground)
+            .background(Color.ground)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) { content }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.bottom, root ? 32 + TabBar.height + phone.bottom : 32)
+                    .padding(.bottom, root ? 32 + TabBar.height + phone.bottom + (search ? MainActions.height : 0) : 32)
             }
             .scrollIndicators(.never)
             bottom
@@ -46,25 +46,24 @@ struct Screen<Content: View, Trailing: View, Bottom: View>: View {
 }
 
 extension Screen where Trailing == EmptyView {
-    init(title: String, field: Color? = nil, root: Bool = false, @ViewBuilder content: () -> Content, @ViewBuilder bottom: () -> Bottom) {
-        self.init(title: title, field: field, root: root, content: content, trailing: { EmptyView() }, bottom: bottom)
+    init(title: String, @ViewBuilder content: () -> Content, @ViewBuilder bottom: () -> Bottom) {
+        self.init(title: title, content: content, trailing: { EmptyView() }, bottom: bottom)
     }
 }
 extension Screen where Bottom == EmptyView {
-    init(title: String, field: Color? = nil, root: Bool = false, @ViewBuilder content: () -> Content, @ViewBuilder trailing: () -> Trailing) {
-        self.init(title: title, field: field, root: root, content: content, trailing: trailing, bottom: { EmptyView() })
+    init(title: String, root: Bool = false, search: Bool = false, @ViewBuilder content: () -> Content, @ViewBuilder trailing: () -> Trailing) {
+        self.init(title: title, root: root, search: search, content: content, trailing: trailing, bottom: { EmptyView() })
     }
 }
 extension Screen where Trailing == EmptyView, Bottom == EmptyView {
-    init(title: String, field: Color? = nil, root: Bool = false, @ViewBuilder content: () -> Content) {
-        self.init(title: title, field: field, root: root, content: content, trailing: { EmptyView() }, bottom: { EmptyView() })
+    init(title: String, root: Bool = false, search: Bool = false, @ViewBuilder content: () -> Content) {
+        self.init(title: title, root: root, search: search, content: content, trailing: { EmptyView() }, bottom: { EmptyView() })
     }
 }
 
 /// A sheet: close on the left, title, optional text action on the right.
 struct Panel<Content: View, Bottom: View>: View {
     var title: String
-    var field = Color.ground
     /// Replaces the close button with a back arrow for steps inside one sheet.
     var back: (() -> Void)?
     @ViewBuilder var content: Content
@@ -77,7 +76,7 @@ struct Panel<Content: View, Bottom: View>: View {
             ZStack {
                 Text(title).font(.strong).lineLimit(1).padding(.horizontal, 60)
                 HStack {
-                    if let back { IconButton("chevron.left", "Back", action: back) } else { IconButton("xmark", "Close") { router.close() } }
+                    if let back { IconButton("arrow.left", "Back", action: back) } else { IconButton("xmark", "Close") { router.close() } }
                     Spacer()
                 }
             }
@@ -90,7 +89,7 @@ struct Panel<Content: View, Bottom: View>: View {
             .scrollIndicators(.never)
             bottom
         }
-        .background(field)
+        .background(Color.ground)
         .foregroundStyle(Color.ink)
     }
 }
@@ -115,26 +114,36 @@ struct Dock<Content: View>: View {
 // MARK: Buttons
 
 struct BigButton: ButtonStyle {
-    enum Look { case main, settle, quiet, danger }
+    enum Look { case main, settle, tint, quiet, danger }
     var look = Look.main
     @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.face(19, .bold)).multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: 56)
+            .frame(maxWidth: .infinity, minHeight: 54)
             .padding(.horizontal, 12)
-            .foregroundStyle(!enabled ? Color.muted : look == .main || look == .settle ? .white : look == .danger ? .danger : .ink)
-            .background(!enabled ? Color.line.opacity(0.6) : look == .main ? .action : look == .settle ? .settle : .card, in: .capsule)
-            .overlay { if enabled && (look == .quiet || look == .danger) { Capsule().strokeBorder(Color.line, lineWidth: 1.5) } }
+            .foregroundStyle(enabled ? colors.text : .muted)
+            .background(enabled ? colors.back : .soft, in: .capsule)
             .contentShape(.rect)
             .opacity(configuration.isPressed ? 0.75 : 1)
+    }
+
+    private var colors: (text: Color, back: Color) {
+        switch look {
+        case .main: (.white, .action)
+        case .settle: (.white, .settle)
+        case .tint: (.onTint, .tint)
+        case .quiet: (.ink, .soft)
+        case .danger: (.danger, .soft)
+        }
     }
 }
 
 extension ButtonStyle where Self == BigButton {
     static var main: BigButton { BigButton() }
     static var settle: BigButton { BigButton(look: .settle) }
+    static var tinted: BigButton { BigButton(look: .tint) }
     static var quiet: BigButton { BigButton(look: .quiet) }
     static var dangerous: BigButton { BigButton(look: .danger) }
 }
@@ -189,8 +198,7 @@ struct Chip: View {
             }
             .padding(.horizontal, 14).frame(height: 36)
             .foregroundStyle(selected ? Color.white : .ink)
-            .background(selected ? Color.action : .card, in: .capsule)
-            .overlay { if !selected { Capsule().strokeBorder(Color.line) } }
+            .background(selected ? Color.action : .soft, in: .capsule)
             .frame(minHeight: 44).contentShape(.rect)
         }
         .buttonStyle(.plain)
@@ -198,23 +206,75 @@ struct Chip: View {
     }
 }
 
+/// Underlined tabs. They scroll when the words do not fit.
 struct Segments<Value: Hashable>: View {
     let options: [(Value, String)]
     @Binding var selection: Value
+    @Namespace private var space
     var body: some View {
-        HStack(spacing: 4) {
-            ForEach(options, id: \.0) { value, title in
-                Button { withAnimation(.snappy(duration: 0.2)) { selection = value } } label: {
-                    Text(title).font(.face(14, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, minHeight: 40)
-                        .foregroundStyle(selection == value ? Color.white : .ink)
-                        .background(selection == value ? Color.action : .clear, in: .capsule)
-                        .contentShape(.rect)
+        ScrollView(.horizontal) {
+            HStack(spacing: 28) {
+                ForEach(options, id: \.0) { value, title in
+                    let on = selection == value
+                    Button { withAnimation(.snappy(duration: 0.25)) { selection = value } } label: {
+                        Text(title).font(.strong).lineLimit(1).foregroundStyle(on ? Color.brand : .muted)
+                            .frame(minWidth: 28, minHeight: 46)
+                            .overlay(alignment: .bottom) { if on { Color.brand.frame(height: 3).matchedGeometryEffect(id: "line", in: space) } }
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
                 }
-                .buttonStyle(.plain).accessibilityAddTraits(selection == value ? .isSelected : [])
             }
+            .padding(.horizontal, 20)
         }
-        .padding(4).background(Color.card, in: .capsule)
+        .scrollIndicators(.never).scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+        .background(alignment: .bottom) { Color.line.frame(height: 1) }
+        .padding(.horizontal, -20)
+    }
+}
+
+/// A grey round behind a system symbol, for rows that have no picture.
+struct RoundIcon: View {
+    let icon: String
+    init(_ icon: String) { self.icon = icon }
+    var body: some View {
+        Image(systemName: icon).font(.system(size: 16, weight: .semibold)).frame(width: 40, height: 40).background(Color.soft, in: .circle).accessibilityHidden(true)
+    }
+}
+
+/// Opens search from the top of a root screen.
+struct SearchPill: View {
+    @Environment(Router.self) private var router
+    var body: some View {
+        Button { router.show(.search) } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").font(.system(size: 16, weight: .semibold))
+                Text("Search").font(.text)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(Color.muted).padding(.horizontal, 16).frame(height: 44).background(Color.soft, in: .capsule).contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// One suggestion with a small picture.
+struct Promo: View {
+    let title: String
+    let text: String
+    let art: String
+    var body: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.strong)
+                Text(text).font(.small).foregroundStyle(Color.muted)
+            }
+            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Art(art, size: 76)
+        }
+        .padding(.leading, 18).padding(.trailing, 10).padding(.vertical, 10).frame(maxWidth: .infinity, alignment: .leading).cardShape()
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -273,7 +333,7 @@ struct SearchField: View {
             if !text.isEmpty { IconButton("xmark.circle.fill", "Clear") { text = "" } }
         }
         .padding(.leading, 14).padding(.trailing, text.isEmpty ? 14 : 0).frame(height: 48)
-        .background(Color.card, in: .capsule).overlay { Capsule().stroke(Color.line) }
+        .background(Color.soft, in: .capsule)
     }
 }
 
@@ -288,14 +348,16 @@ struct ErrorLine: View {
 
 // MARK: Cards and rows
 
+/// Rows that sit straight on the white screen, level with the 20 pt margin.
 struct Card<Content: View>: View {
     var padded = false
     @ViewBuilder var content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 0) { content }
-            .padding(padded ? 16 : 0)
+            .padding(.horizontal, padded ? 16 : 0).padding(.vertical, padded ? 8 : 0)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .cardShape()
+            // Rows keep their own 16 pt, so the pressed colour reaches past the text.
+            .padding(.horizontal, -16)
     }
 }
 
@@ -303,12 +365,15 @@ struct SectionTitle: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(.face(18, .bold)).accessibilityAddTraits(.isHeader)
-            .padding(.top, 20).padding(.bottom, 8)
+        Text(text).font(.face(21, .bold)).accessibilityAddTraits(.isHeader)
+            .padding(.top, 24).padding(.bottom, 8)
     }
 }
 
-struct Rule: View { var body: some View { Color.line.opacity(0.7).frame(height: 1).padding(.leading, 16) } }
+struct Rule: View { var body: some View { Color.line.frame(height: 1).padding(.horizontal, 16).padding(.vertical, 4) } }
+
+/// Separates two parts of a screen, edge to edge.
+struct Break: View { var body: some View { Color.line.frame(height: 1).padding(.horizontal, -20) } }
 
 /// Icon, title, optional detail and a chevron.
 struct NavRow: View {
@@ -323,7 +388,7 @@ struct NavRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 12) {
-                if let icon { Image(systemName: icon).font(.system(size: 17, weight: .medium)).frame(width: 28) }
+                if let icon { RoundIcon(icon) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.face(16, .medium))
                     if let detail { Text(detail).font(.small).foregroundStyle(Color.muted).lineLimit(detailLines) }
@@ -424,22 +489,27 @@ struct Avatar: View {
 /// The one look for every small drawing in a row or a form.
 struct ArtTile: View {
     let art: String
-    var size: CGFloat = 48
+    var size: CGFloat = 56
+    /// Cuts the picture into this many pieces.
+    var cut: Int?
     var body: some View {
-        Art(art, size: size * 0.8).frame(width: size, height: size).background(Color.tile, in: .rect(cornerRadius: size * 0.34))
+        ZStack { if let cut { CutArt(name: art, size: size * 0.88, people: cut, open: true) } else { Art(art, size: size * 0.82) } }
+            .frame(width: size, height: size).background(Color.tile, in: .rect(cornerRadius: size * 0.29))
     }
 }
 
 struct GroupIcon: View {
     /// Nil stands for expenses outside groups.
     let group: Group?
-    var size: CGFloat = 48
-    var body: some View { ArtTile(art: group?.kind.art ?? "loose", size: size) }
+    var size: CGFloat = 56
+    /// True while money is open here, so the picture stays cut.
+    var open = false
+    var body: some View { ArtTile(art: group?.kind.art ?? "loose", size: size, cut: open ? group?.members.count : nil) }
 }
 
 struct CategoryIcon: View {
     let id: String
-    var size: CGFloat = 48
+    var size: CGFloat = 56
     var body: some View { ArtTile(art: "cat-" + Category.named(id).id, size: size) }
 }
 
@@ -447,7 +517,7 @@ struct CategoryIcon: View {
 struct PillStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.font(.face(14, .semibold)).lineLimit(1).foregroundStyle(Color.ink)
-            .padding(.horizontal, 14).frame(height: 36).background(Color.card, in: .capsule)
+            .padding(.horizontal, 14).frame(height: 36).background(Color.soft, in: .capsule)
             .frame(minHeight: 44).contentShape(.rect).opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
@@ -458,7 +528,7 @@ struct Tag: View {
     var color = Color.muted
     var body: some View {
         Text(text).font(.face(12, .semibold)).foregroundStyle(color)
-            .padding(.horizontal, 8).padding(.vertical, 3).background(color == .ink ? Color.white.opacity(0.6) : color.opacity(0.12), in: .capsule)
+            .padding(.horizontal, 8).padding(.vertical, 3).background(color == .ink ? Color.soft : color.opacity(0.12), in: .capsule)
     }
 }
 
@@ -501,7 +571,7 @@ struct QuickActions: View {
                 Button(action: item.action) {
                     VStack(spacing: 6) {
                         Image(systemName: item.icon).font(.system(size: 19, weight: .semibold))
-                            .frame(width: 52, height: 52).background(Color.card, in: .circle)
+                            .frame(width: 50, height: 50).background(Color.soft, in: .circle)
                         Text(item.title).font(.face(13, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity).contentShape(.rect)
@@ -527,7 +597,7 @@ struct BalanceLabel: View {
                 ForEach(purse.sorted { $0.key < $1.key }, id: \.key) { code, amount in
                     let direction = Text(amount > 0 ? (other ? "gets back" : "you get back") : (other ? "owes" : "you owe")).font(.caption13).foregroundStyle(Color.muted)
                     if !amountFirst { direction }
-                    Text(Money.signed(amount, code)).font(amountFirst ? .face(17, .bold) : .strong).monospacedDigit().foregroundStyle(Color.balance(amount))
+                    Text(amountFirst ? Money.plain(amount, code) : Money.signed(amount, code)).font(.strong).monospacedDigit().foregroundStyle(Color.balance(amount))
                     if amountFirst { direction }
                 }
             }
@@ -562,87 +632,85 @@ struct Callout: View {
             Spacer(minLength: 0)
         }
         .foregroundStyle(color).padding(14)
-        .background(color == .ink ? Color.card : color.opacity(0.1), in: .rect(cornerRadius: 18))
+        .background(color == .ink ? Color.soft : color.opacity(0.1), in: .rect(cornerRadius: 18))
     }
 }
 
 struct EmptyState<Actions: View>: View {
     let art: String
-    /// Drawing beside the text, so the buttons stay above the tab bar under a tall header.
-    var compact = false
+    /// Shows a wide scene in place of a small picture.
+    var scene = false
     let title: String
     let text: String
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 0) {
-            if compact {
-                HStack(spacing: 16) {
-                    Art(art, size: 104).padding(8).background(field, in: .rect(cornerRadius: 22))
-                    VStack(alignment: .leading, spacing: 4) { words(22) }.multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
-                }
-                .padding([.top, .leading], 6).padding(.trailing, 16)
-                VStack(spacing: 10) { actions }.padding(.horizontal, 16).padding(.vertical, 16)
-            } else {
-                Art(art, size: 140).frame(maxWidth: .infinity).padding(.vertical, 8).background(field, in: .rect(cornerRadius: 22)).padding(6)
-                VStack(spacing: 8) {
-                    words(26)
-                    VStack(spacing: 10) { actions }.padding(.top, 8)
-                }
-                .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 20)
+            if scene { Scenery(art, height: 230).clipShape(.rect(cornerRadius: 22)) } else { Art(art, size: 128) }
+            VStack(spacing: 6) {
+                Text(title).font(.face(24, .bold)).accessibilityAddTraits(.isHeader)
+                Text(text).font(.text).foregroundStyle(Color.muted)
             }
+            .padding(.top, 16)
+            VStack(spacing: 10) { actions }.padding(.top, 18)
         }
-        .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity).cardShape(28)
-    }
-
-    private var field: Color { art == "trip" ? .field : .mist }
-
-    @ViewBuilder private func words(_ size: CGFloat) -> some View {
-        Text(title).font(.face(size, .bold))
-        Text(text).font(.text).foregroundStyle(Color.muted)
+        .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity).padding(.vertical, 12)
     }
 }
 
-// MARK: Trip line
+// MARK: Balance
 
-/// Balance after each expense, built as blocks. White blocks above the ground are money you get back, dark blocks below it are money you owe.
+/// Your balance after each expense, as steps. The dotted area shows how far you are from even: below the dashed line you owe, above it you get back.
 struct TripLine: View {
-    struct Step: Identifiable { let id: UUID; let label: String; let art: String; let change: Int; let balance: Int }
+    struct Step: Identifiable { let id: UUID; let label: String; let change: Int; let balance: Int }
     let steps: [Step]
     var currency = "USD"
     @Binding var selected: UUID?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 6) {
             GeometryReader { box in
                 let values = steps.map(\.balance) + [0]
                 let high = CGFloat(values.max() ?? 0), low = CGFloat(values.min() ?? 0)
                 let width = box.size.width / CGFloat(max(steps.count, 1))
-                let icon = min(width - 2, 38)
-                let scale = (box.size.height - icon - 4) / max(high - low, 1)
-                let ground = icon + 4 + high * scale
+                let scale = (box.size.height - 16) / max(high - low, 1)
+                let level = { (balance: Int) -> CGFloat in 8 + (high - CGFloat(balance)) * scale }
+                let line = Path { path in
+                    path.move(to: CGPoint(x: 0, y: level(0)))
+                    for (index, step) in steps.enumerated() {
+                        path.addLine(to: CGPoint(x: CGFloat(index) * width, y: level(step.balance)))
+                        path.addLine(to: CGPoint(x: CGFloat(index + 1) * width, y: level(step.balance)))
+                    }
+                }
+                let area = Path { path in
+                    path.addPath(line)
+                    path.addLine(to: CGPoint(x: box.size.width, y: level(0)))
+                    path.closeSubpath()
+                }
                 ZStack(alignment: .topLeading) {
+                    Canvas { canvas, size in
+                        canvas.clip(to: area)
+                        var dots = Path()
+                        for x in stride(from: 2.5, to: size.width, by: 5) { for y in stride(from: 2.5, to: size.height, by: 5) { dots.addEllipse(in: CGRect(x: x - 0.95, y: y - 0.95, width: 1.9, height: 1.9)) } }
+                        canvas.fill(dots, with: .color(.field))
+                    }
+                    Path { path in path.move(to: CGPoint(x: 0, y: level(0))); path.addLine(to: CGPoint(x: box.size.width, y: level(0))) }
+                        .stroke(Color.ink, style: StrokeStyle(lineWidth: 1.5, dash: [2, 4]))
+                    line.stroke(Color.brand, style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                    if let index = steps.firstIndex(where: { $0.id == selected }) {
+                        Capsule().fill(Color.settle).frame(width: width, height: 5).offset(x: CGFloat(index) * width, y: level(steps[index].balance) - 2.5)
+                    } else if let last = steps.last {
+                        Circle().fill(Color.brand).stroke(.white, lineWidth: 3).frame(width: 14, height: 14).offset(x: box.size.width - 7, y: level(last.balance) - 7)
+                    }
                     ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
-                        let height = abs(CGFloat(step.balance)) * scale
-                        let top = step.balance > 0 ? ground - height : ground
                         Button { withAnimation(.snappy(duration: 0.2)) { selected = selected == step.id ? nil : step.id } } label: {
-                            ZStack(alignment: .topLeading) {
-                                // A little wider, so two blocks share one outline.
-                                Rectangle().fill(selected == step.id ? Color.settle : step.balance > 0 ? .white : .ink)
-                                    // The outline keeps white blocks clear on both greens.
-                                    .overlay { Rectangle().strokeBorder(Color.ink, lineWidth: 2.5) }
-                                    .frame(width: width + 1.25, height: height).offset(y: top)
-                                Art(step.art, size: icon).frame(width: width).offset(y: min(top, ground) - icon - 3)
-                            }
-                            .frame(width: width, height: box.size.height, alignment: .topLeading).contentShape(.rect)
+                            Color.clear.frame(width: width, height: box.size.height).contentShape(.rect)
                         }
                         .buttonStyle(.plain).offset(x: CGFloat(index) * width)
                         .accessibilityLabel("\(step.label), \(Money.signed(step.change, currency)), balance \(Money.signed(step.balance, currency))")
                     }
-                    Color.ink.frame(height: 3).padding(.horizontal, -20).offset(y: ground - 1.5).allowsHitTesting(false)
                 }
             }
-            .frame(height: 148)
+            .frame(height: 122)
             HStack {
                 if let step = steps.first(where: { $0.id == selected }) {
                     Text("\(step.label) \(Money.signed(step.change, currency))").lineLimit(1)
@@ -654,66 +722,50 @@ struct TripLine: View {
                     Text(steps.count > 1 ? steps.last?.label ?? "" : "").lineLimit(1)
                 }
             }
-            .font(.face(14, .medium)).monospacedDigit()
+            .font(.small).monospacedDigit().foregroundStyle(selected == nil ? Color.muted : .ink)
         }
     }
 }
 
-/// The coloured top of a screen: a drawing, what the balance means, and the balance itself.
+/// The top of a screen: what the balance means, the balance itself and a picture beside it.
 struct BalanceHeader<Picture: View, Below: View>: View {
     let label: String
     let purse: Purse
-    var field = Color.field
     var empty = "Settled up"
     /// False when the label already says which way the money goes.
     var signed = true
     @ViewBuilder var picture: Picture
     @ViewBuilder var below: Below
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .bottom, spacing: 0) {
-                    Text(label).font(.face(32, .bold)).tracking(-0.5).lineSpacing(-4).fixedSize(horizontal: false, vertical: true).padding(.bottom, 4)
-                    Spacer(minLength: 8)
-                    picture
-                }
-                if purse.isEmpty {
-                    Text(empty).font(.face(52, .bold)).tracking(-1.5).lineLimit(1).minimumScaleFactor(0.6)
-                } else {
-                    let sorted = purse.bySize
-                    ForEach(Array(sorted.enumerated()), id: \.element.key) { index, item in
-                        BigAmount(signed ? Money.signed(item.value, item.key) : Money.plain(item.value, item.key), size: index == 0 ? 76 : 32).contentTransition(.numericText())
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 4) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(label).font(.strong)
+                    if purse.isEmpty {
+                        Text(empty).font(.face(40, .bold)).tracking(-1).lineLimit(1).minimumScaleFactor(0.6)
+                    } else {
+                        ForEach(Array(purse.bySize.enumerated()), id: \.element.key) { index, item in
+                            BigAmount(signed ? Money.signed(item.value, item.key) : Money.plain(item.value, item.key), size: index == 0 ? 56 : 28).contentTransition(.numericText())
+                        }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+                picture
             }
-            .accessibilityElement(children: .combine)
+            .frame(minHeight: 128)
             below
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20).padding(.bottom, 24 + SheetTop.lap)
-        // Reaches above the content, so pulling down shows no gap under the bar.
-        .background { field.padding(.top, -900) }
+        .padding(.leading, 20).padding(.trailing, 20)
     }
 }
 
-/// Content that starts as a rounded sheet over a coloured header.
-struct SheetTop: ViewModifier {
-    static let lap: CGFloat = 28
-    func body(content: Content) -> some View {
-        content.frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.ground, in: .rect(topLeadingRadius: Self.lap, topTrailingRadius: Self.lap))
-            .padding(.top, -Self.lap)
-    }
-}
-/// The coloured strip a sheet starts over, on screens without a balance header.
-struct SheetLead: View { var body: some View { Color.mist.padding(.top, -900).frame(height: SheetTop.lap + 4) } }
-extension View { func sheetTop() -> some View { modifier(SheetTop()) } }
-
-/// A drawing on a coloured strip, for the top of a form.
+/// A picture on a quiet strip, for the top of a form.
 struct Banner: View {
     let art: String
-    var field = Color.mist
-    var body: some View { Art(art, size: 150).frame(maxWidth: .infinity).padding(.vertical, 10).background(field, in: .rect(cornerRadius: 28)) }
+    var field = Color.tile
+    var body: some View { Art(art, size: 132).frame(maxWidth: .infinity).padding(.vertical, 14).background(field, in: .rect(cornerRadius: 22)) }
 }
 
 /// One expense or payment, with what it did to your balance.

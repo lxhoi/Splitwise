@@ -47,7 +47,7 @@ struct RootView: View {
                     }
                 }
             }
-            .overlay(alignment: .bottom) { TabBar().accessibilityHidden(rootCovered) }
+            .overlay(alignment: .bottom) { RootBar().accessibilityHidden(rootCovered) }
             .transformPreference(DarkAreaKey.self) { if store.data.offline { $0 = .top } }
             ForEach(router.stack(router.tab)) { page in
                 destination(page.route)
@@ -158,39 +158,55 @@ struct OfflineBar: View {
     }
 }
 
-/// Floats over the root screens, so they leave `TabBar.height` free at the end.
-struct TabBar: View {
-    static let height: CGFloat = 68
+/// The two things you do most, above the tab bar on the screens that list balances.
+struct MainActions: View {
+    static let height: CGFloat = 74
+    @Environment(Store.self) private var store
+    @Environment(Router.self) private var router
+    var body: some View {
+        HStack(spacing: 10) {
+            if store.friends.contains(where: { !store.balance(with: $0.id).isEmpty }) { Button("Settle up") { router.show(.settle(group: nil, friend: nil)) }.buttonStyle(.settle) }
+            Button("Add expense") { router.show(.addExpense(group: nil, friend: nil)) }.buttonStyle(.tinted)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10).frame(height: Self.height)
+    }
+}
+
+/// Fixed over the end of the root screens, which leave room for it.
+private struct RootBar: View {
     @Environment(\.phone) private var phone
+    @Environment(Router.self) private var router
+    var body: some View {
+        VStack(spacing: 0) {
+            LinearGradient(colors: [.white.opacity(0), .white], startPoint: .top, endPoint: .bottom).frame(height: 24).allowsHitTesting(false)
+            VStack(spacing: 0) {
+                if router.tab != .account { MainActions() }
+                TabBar()
+            }
+            .padding(.bottom, phone.bottom).background(Color.ground)
+        }
+    }
+}
+
+struct TabBar: View {
+    static let height: CGFloat = 54
     @Environment(Router.self) private var router
     @Environment(Store.self) private var store
     var body: some View {
-        HStack(spacing: 0) {
-            item(.groups); item(.friends)
-            Button { router.show(.addExpense(group: nil, friend: nil)) } label: {
-                Image(systemName: "plus").font(.system(size: 23, weight: .heavy)).foregroundStyle(Color.ink)
-                    .frame(width: 60, height: 50).background(Color.field, in: .capsule)
-                    .frame(maxWidth: .infinity).contentShape(.rect)
-            }
-            .buttonStyle(.plain).accessibilityLabel("Add expense")
-            item(.activity); item(.account)
-        }
-        .padding(.horizontal, 10).frame(height: Self.height).background(Color.ink, in: .capsule)
-        .shadow(color: Color.ink.opacity(0.25), radius: 14, y: 6)
-        .padding(.horizontal, 16).padding(.bottom, max(phone.bottom - 8, 12))
+        HStack(spacing: 0) { ForEach(Tab.allCases) { item($0) } }.padding(.horizontal, 12).frame(height: Self.height)
     }
 
     private func item(_ tab: Tab) -> some View {
         let on = router.tab == tab
         return Button { router.select(tab) } label: {
-            VStack(spacing: 2) {
-                Image(systemName: tab.icon).font(.system(size: 19, weight: on ? .bold : .medium)).frame(height: 24)
+            VStack(spacing: 3) {
+                Image(systemName: tab.icon).font(.system(size: 20, weight: on ? .bold : .medium)).frame(height: 26)
                     .overlay(alignment: .topTrailing) {
-                        if tab == .activity && store.unread > 0 { Circle().fill(Color.settle).frame(width: 10, height: 10).overlay { Circle().stroke(Color.ink, lineWidth: 1.5) }.offset(x: 5, y: -1) }
+                        if tab == .activity && store.unread > 0 { Circle().fill(Color.settle).frame(width: 11, height: 11).overlay { Circle().stroke(.white, lineWidth: 2) }.offset(x: 5, y: 0) }
                     }
                 Text(tab.rawValue).font(.face(12, .semibold)).lineLimit(1).minimumScaleFactor(0.8)
             }
-            .foregroundStyle(on ? Color.mist : .white.opacity(0.85)).frame(maxWidth: .infinity, minHeight: 52).contentShape(.rect)
+            .foregroundStyle(on ? Color.brand : .muted).frame(maxWidth: .infinity, minHeight: 50).contentShape(.rect)
         }
         .buttonStyle(.plain).accessibilityAddTraits(on ? .isSelected : [])
         .accessibilityValue(tab == .activity && store.unread > 0 ? "\(store.unread) new" : "")
@@ -212,7 +228,7 @@ private struct ToastView: View {
         }
         .foregroundStyle(.white).padding(.horizontal, 16).frame(minHeight: 48)
         .background(Color.ink, in: .rect(cornerRadius: 24))
-        .padding(.horizontal, 20).padding(.bottom, phone.bottom + TabBar.height + 20)
+        .padding(.horizontal, 20).padding(.bottom, phone.bottom + TabBar.height + MainActions.height + 8)
         .frame(maxHeight: .infinity, alignment: .bottom)
         .id(toast.id)
     }
@@ -235,7 +251,7 @@ private struct DialogView: View {
                     if let cancel = dialog.cancel { Button(cancel) { router.dialog = nil }.buttonStyle(.quiet) }
                 }
             }
-            .padding(20).background(Color.card, in: .rect(cornerRadius: 20)).padding(.horizontal, 32)
+            .padding(20).background(Color.card, in: .rect(cornerRadius: 28)).padding(.horizontal, 32)
         }
         .accessibilityAddTraits(.isModal)
     }
@@ -271,7 +287,7 @@ private struct MenuView: View {
                 Button("Cancel") { router.menu = nil }.buttonStyle(.quiet)
             }
             .padding(20).padding(.bottom, phone.bottom)
-            .background(Color.ground, in: .rect(topLeadingRadius: 24, topTrailingRadius: 24))
+            .background(Color.ground, in: .rect(topLeadingRadius: 32, topTrailingRadius: 32))
         }
         .accessibilityAddTraits(.isModal)
     }

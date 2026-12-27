@@ -27,14 +27,14 @@ struct SummaryView: View {
                         BigAmount(Money.plain(spent, code), size: 56)
                         GeometryReader { box in
                             ZStack(alignment: .leading) {
-                                Capsule().fill(.white)
-                                Capsule().fill(Color.ink).frame(width: max(box.size.width * CGFloat(totals.share) / CGFloat(max(spent, 1)), 6))
+                                Capsule().fill(Color.tint)
+                                Capsule().fill(Color.brand).frame(width: max(box.size.width * CGFloat(totals.share) / CGFloat(max(spent, 1)), 6))
                             }
                         }
                         .frame(height: 18)
                         Text("Your share is \(Money.plain(totals.share, code)), \(Int((Double(totals.share) / Double(max(spent, 1)) * 100).rounded()))% of it").font(.small)
                     }
-                    .padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist, in: .rect(cornerRadius: 28))
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8)
                     Card(padded: true) {
                         VStack(spacing: 12) {
                             AmountLine(label: "You paid", value: Money.plain(totals.paid, code))
@@ -151,7 +151,7 @@ struct ChartsView: View {
                         Text("Charts are part of Pro").font(.heading)
                         Button("See Pro") { router.show(.pro("Charts")) }.buttonStyle(.main)
                     }
-                    .padding(20).background(Color.card, in: .rect(cornerRadius: 16)).padding(.horizontal, 24)
+                    .padding(20).background(Color.card, in: .rect(cornerRadius: 28)).padding(.horizontal, 24)
                 }
             }
         }
@@ -196,7 +196,7 @@ struct ChartsView: View {
                 .accessibilityElement(children: .combine)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading).padding(16).cardShape()
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func bars(_ entries: [Entry]) -> some View {
@@ -216,7 +216,7 @@ struct ChartsView: View {
             .frame(height: 180, alignment: .bottom).accessibilityHidden(true)
             ForEach(months.indices.reversed(), id: \.self) { index in AmountLine(label: months[index].month, value: Money.plain(sums[index], code)) }
         }
-        .padding(16).cardShape()
+        .padding(.vertical, 8)
     }
 }
 
@@ -275,7 +275,7 @@ struct SearchView: View {
                         Button { router.open(.entry(entry.id), in: router.tab) } label: { EntryRow(entry: entry, showDate: true) }.buttonStyle(.row)
                     }
                 }
-                .cardShape()
+                .padding(.horizontal, -16)
             }
         }
         .onAppear { focused = true }

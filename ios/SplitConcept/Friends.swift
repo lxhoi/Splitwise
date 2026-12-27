@@ -7,19 +7,19 @@ struct FriendsView: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     var body: some View {
-        Screen(title: "Friends", field: .mist, root: true) {
+        Screen(title: "Friends", root: true, search: true) {
             OverallHeader()
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
+                Break().padding(.top, 18).padding(.bottom, 8)
                 if store.friends.isEmpty {
-                    EmptyState(art: "cheers", compact: true, title: "Add your first friend", text: "Then you can split a bill in a few taps.") {
+                    EmptyState(art: "cheers", title: "Add your first friend", text: "Then you can split a bill in a few taps.") {
                         Button("Add friend") { router.show(.addFriend) }.buttonStyle(.main)
                         Button("Scan a code") { router.show(.scan) }.buttonStyle(.quiet)
                     }
-                    .padding(.horizontal, 20)
                 } else {
-                    FilterChips(filter: $filter)
+                    ListHead(title: "Friends", filter: $filter)
                     let shown = store.friends.filter { filter.keeps(store.balance(with: $0.id)) }
-                    VStack(spacing: 12) {
+                    VStack(spacing: 14) {
                         if shown.isEmpty {
                             EmptyState(art: "search", title: "Nobody here", text: "No friend matches “\(filter.rawValue)”.") { Button("Clear filter") { filter = .all }.buttonStyle(.quiet) }
                         } else {
@@ -27,12 +27,10 @@ struct FriendsView: View {
                         }
                         Button { router.show(.addFriend) } label: { Label("Add friend", systemImage: "plus") }.buttonStyle(.quiet)
                     }
-                    .padding(.horizontal, 20)
                 }
             }
-            .padding(.top, 20).sheetTop()
+            .padding(.horizontal, 20)
         } trailing: {
-            IconButton("magnifyingglass", "Search") { router.show(.search) }
             IconButton("person.badge.plus", "Add friend") { router.show(.addFriend) }
         }
     }
@@ -40,8 +38,8 @@ struct FriendsView: View {
     private func row(_ friend: Friend) -> some View {
         let places = store.places(with: friend.id)
         return Button { router.push(.friend(friend.id)) } label: {
-            HStack(alignment: .top, spacing: 12) {
-                Avatar(id: friend.id)
+            HStack(alignment: .top, spacing: 14) {
+                Avatar(id: friend.id, size: 48)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(friend.name).font(.strong)
                     if !friend.joined { Text("Invited").font(.small).foregroundStyle(Color.muted) }
@@ -54,7 +52,7 @@ struct FriendsView: View {
                     }
                 }
                 Spacer(minLength: 8)
-                BalanceLabel(purse: store.balance(with: friend.id))
+                BalanceLabel(purse: store.balance(with: friend.id), amountFirst: true)
             }
             .padding(.horizontal, 16).padding(.vertical, 12)
         }
@@ -71,9 +69,9 @@ struct FriendView: View {
             let places = store.places(with: id), purse = store.balance(with: id)
             let loose = store.entries(in: nil).filter { $0.people.contains(id) }
             let shared = store.groups.filter { $0.members.contains(id) }
-            Screen(title: friend.name, field: .field) {
+            Screen(title: friend.name) {
                 BalanceHeader(label: purse.count == 1 ? (purse.values.first ?? 0 > 0 ? "\(friend.first) owes you" : "You owe \(friend.first)") : "You and \(friend.first)", purse: purse, signed: purse.count > 1) {
-                    Avatar(id: id, size: 104).overlay { Circle().stroke(Color.ink, lineWidth: 4) }.padding(.top, 6).padding(.bottom, 8)
+                    Avatar(id: id, size: 104)
                 } below: {
                     if places.count > 1 {
                         VStack(spacing: 6) {
@@ -81,7 +79,7 @@ struct FriendView: View {
                                 HStack { Text(place.group == nil ? "Outside groups" : store.place(place.group)); Spacer(); Text(Money.signed(place.amount, place.currency)).monospacedDigit() }
                             }
                         }
-                        .font(.face(16, .medium))
+                        .font(.face(15, .medium)).foregroundStyle(Color.muted)
                     }
                 }
                 VStack(alignment: .leading, spacing: 0) {
@@ -120,19 +118,19 @@ struct FriendView: View {
                             }
                         }
                     }
-                    if !loose.isEmpty { SectionTitle("Outside groups").padding(.bottom, -20); EntryDays(entries: loose) }
+                    if !loose.isEmpty { SectionTitle("Outside groups").padding(.bottom, -14); EntryDays(entries: loose) }
                     if shared.isEmpty && loose.isEmpty { EmptyState(art: "receipt", title: "Nothing shared yet", text: "Add an expense with \(friend.first).") { EmptyView() }.padding(.top, 16) }
                 }
                 .padding(.horizontal, 20)
                 }
-                .padding(.top, 16).sheetTop()
+                .padding(.top, 12)
             } trailing: {
                 IconButton("gearshape", "Friend settings") { router.push(.friendSettings(id)) }
             } bottom: {
                 Dock {
                     HStack(spacing: 12) {
                         if !purse.isEmpty { Button("Settle up") { router.show(.settle(group: nil, friend: id)) }.buttonStyle(.settle) }
-                        Button("Add expense") { router.show(.addExpense(group: nil, friend: id)) }.buttonStyle(.main)
+                        Button("Add expense") { router.show(.addExpense(group: nil, friend: id)) }.buttonStyle(.tinted)
                     }
                 }
             }
@@ -272,7 +270,7 @@ struct AddFriendView: View {
     private var confirm: some View {
         Panel(title: "Send invite", back: { review = false }) {
             VStack(alignment: .leading, spacing: 4) { Text(name).font(.heading); Text(email).foregroundStyle(Color.muted) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
-            Text("They get this message").font(.face(18, .bold))
+            Text("They get this message").font(.face(21, .bold))
             Text("\(store.data.profile.name) wants to split expenses with you. Join to see your shared balance.").padding(16).frame(maxWidth: .infinity, alignment: .leading).cardShape()
             Callout(icon: "info.circle", text: "The prototype adds them as invited. No message is sent.")
         } bottom: {
@@ -343,7 +341,7 @@ struct ScanView: View {
                     QRCode(text: link).frame(width: 200, height: 200).padding(16).background(.white, in: .rect(cornerRadius: 16))
                     Text(link).font(.caption13)
                 }
-                .padding(24).frame(maxWidth: .infinity).background(Color.field, in: .rect(cornerRadius: 28))
+                .padding(24).frame(maxWidth: .infinity).background(Color.tint, in: .rect(cornerRadius: 28))
                 ShareLink(item: link) { Text("Share code") }.buttonStyle(.main)
                 Button("Copy link") { Clipboard.copy(link); router.say("Link copied") }.buttonStyle(.quiet)
                 Button("Change code") {
