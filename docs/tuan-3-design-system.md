@@ -33,7 +33,7 @@ Tuần 2 đã có IA và Sitemap đề xuất, 3 user flow dạng swimlane, benc
 | **Mã** | **Sản phẩm** | **Mô tả** | **Mục liên quan** |
 |---|---|---|---|
 | D3-01 | File Figma có tổ chức và DoD | Cấu trúc trang và section, quy ước đặt tên, 7 tiêu chí DoD, nhãn tiến độ | B.1, C.1 |
-| D3-02 | Design system | 77 variables, 13 text style, 2 effect style, 1 grid style, 41 component, 35 hình minh hoạ và 24 icon nét | B.2, C.2 |
+| D3-02 | Design system | 77 variables, 13 text style, 2 effect style, 1 grid style, 41 component, 35 hình minh hoạ và 23 icon nét | B.2, C.2 |
 | D3-03 | Wireframe 3 flow | Bản v1 do AI tạo (15 màn), bản v2 đã đánh giá và chỉnh (24 màn) | B.3, C.3 |
 | D3-04 | Tính năng “Kiểm tra số dư và sửa khoản sai” | 16 màn hình: 6 happy path, 10 trạng thái và edge case | B.4, C.4 |
 
@@ -159,7 +159,7 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 
 - **Màu:** 19 màu gốc và 39 màu theo vai trò. Component của app chỉ dùng màu theo vai trò.
 - **Hình minh hoạ:** 35 hình dùng chung năm màu, viền than, bóng khối đổ 30°. Hình của nhóm bị cắt thành số mảnh bằng số người; còn nợ thì hở, trả hết thì khép lại.
-- **Icon nét:** 24 icon, cùng một độ dày, chỉ dùng cho nút và thanh điều hướng.
+- **Icon nét:** 23 icon, cùng một độ dày, chỉ dùng cho nút và thanh điều hướng.
 - **Màu tiền trùng họ màu với thương hiệu:** được nhận dùng xanh lá, đang nợ dùng cam, như app gốc. Vì vậy số tiền luôn có dấu + hoặc −, hoặc có chữ “you owe”, “you get back” đi kèm.
 - **Kích thước:** 9 bước spacing, 7 mức bo góc, 3 chiều cao control.
 - **Chữ:** 13 style, từ Display 76 pt tới Caption 13 pt.
