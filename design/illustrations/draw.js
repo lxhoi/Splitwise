@@ -74,10 +74,10 @@ const big = {
 
   // MARK: Scenes
   stairs() {
-    const steps = path('M24 206 V166 H72 V130 H120 V96 H168 V206 Z', G);
+    const steps = path('M24 206 V166 H72 V130 H120 V96 H168 V206 Z', W);
     const flag = path('M146 92 V30', 'none', { 'stroke-width': 7 }) + path('M146 32 Q164 22 178 32 Q192 42 208 32 V66 Q192 76 178 66 Q164 56 146 66 Z', O);
     return solid(steps, 34) + line('M72 166 V206 M120 130 V206', 4) + flag
-      + g(solid(circle(0, 0, 19, W), 8) + dot(-3, -3, 3) + dot(8, -3, 3) + line('M-2 5 Q3 10 8 5', 3.5), 'translate(48 142)')
+      + g(solid(circle(0, 0, 19, G), 8) + dot(-3, -3, 3) + dot(8, -3, 3) + line('M-2 5 Q3 10 8 5', 3.5), 'translate(48 142)')
       + line('M34 112 L28 104 M50 106 V96 M66 112 L72 104', 4.5);
   },
   handoff() {
@@ -155,9 +155,9 @@ const hero = () => {
     return { block: g(block(shape, 22), `translate(${ox} ${oy})`), top: g(shape + cheese + circle(p, q, 9, O) + circle(s, t, 8, O) + dot(u, v, 3), `translate(${ox} ${oy})`) };
   };
   const parts = [[-150, -60], [-60, 30], [30, 120], [120, 210]].map(([a, b]) => slice(a, b, 13));
-  const reach = (deg, d, sleeve, len) => { const [x, y] = at(deg, d); return g(arm(sleeve, len), `translate(${x} ${y}) rotate(${deg})`); };
+  const reach = (deg, d, sleeve, len, turn = deg) => { const [x, y] = at(deg, d); return g(arm(sleeve, len), `translate(${x} ${y}) rotate(${turn})`); };
   return parts.map((p) => p.block).join('') + parts.map((p) => p.top).join('')
-    + reach(-105, 104, O, 150) + reach(-15, 104, K, 150) + reach(75, 104, W, 150) + reach(165, 104, M, 150);
+    + reach(-105, 104, O, 150) + reach(-15, 104, K, 150) + reach(64, 102, W, 190, 38) + reach(165, 104, M, 150);
 };
 
 // MARK: Categories. Drawn on a smaller sheet with a heavier line, for 44 point rows.

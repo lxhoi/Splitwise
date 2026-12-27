@@ -647,6 +647,8 @@ struct BalanceHeader<Picture: View, Below: View>: View {
     let purse: Purse
     var field = Color.field
     var empty = "Settled up"
+    /// False when the label already says which way the money goes.
+    var signed = true
     @ViewBuilder var picture: Picture
     @ViewBuilder var below: Below
     var body: some View {
@@ -662,7 +664,7 @@ struct BalanceHeader<Picture: View, Below: View>: View {
                 } else {
                     let sorted = purse.bySize
                     ForEach(Array(sorted.enumerated()), id: \.element.key) { index, item in
-                        BigAmount(Money.signed(item.value, item.key), size: index == 0 ? 76 : 32).contentTransition(.numericText())
+                        BigAmount(signed ? Money.signed(item.value, item.key) : Money.plain(item.value, item.key), size: index == 0 ? 76 : 32).contentTransition(.numericText())
                     }
                 }
             }

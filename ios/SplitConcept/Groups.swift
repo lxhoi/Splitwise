@@ -96,7 +96,7 @@ struct OverallHeader: View {
         let main = purse.main(home: store.home)
         let rest = purse.filter { $0.key != main }.sorted { $0.key < $1.key }
         BalanceHeader(label: purse.isEmpty ? "Overall" : purse.values.allSatisfy { $0 > 0 } ? "You get back" : purse.values.allSatisfy { $0 < 0 } ? "You owe" : "Overall",
-                      purse: purse.filter { $0.key == main }, field: .mist) {
+                      purse: purse.filter { $0.key == main }, field: .mist, signed: Set(purse.values.map { $0 > 0 }).count > 1) {
             CutArt(name: "other", size: 148, people: max(open, 2), open: !purse.isEmpty).padding(.top, -14).padding(.trailing, -8)
         } below: {
             VStack(alignment: .leading, spacing: 4) {
@@ -155,15 +155,15 @@ private struct GroupCard: View {
                 Text(group.members.count == 1 ? "Only you" : "\(group.members.count) people").font(.small)
                 Spacer(minLength: 8)
                 if empty { Text("No expenses").font(.face(28, .bold)) } else if purse.isEmpty { Text("Settled up").font(.face(28, .bold)) }
+                if !purse.isEmpty { Text(purse.count > 1 ? "Your balance" : purse.values.contains { $0 < 0 } ? "You owe" : "You get back").font(.face(15, .semibold)) }
                 ForEach(purse.bySize, id: \.key) { code, amount in
-                    BigAmount(Money.signed(amount, code), size: purse.count == 1 ? 40 : 26).padding(.trailing, 130)
+                    BigAmount(purse.count == 1 ? Money.plain(amount, code) : Money.signed(amount, code), size: purse.count == 1 ? 44 : 26).padding(.trailing, 130)
                 }
-                if !purse.isEmpty { Text(purse.values.allSatisfy { $0 < 0 } ? "you owe" : purse.values.allSatisfy { $0 > 0 } ? "you get back" : "your balance").font(.small) }
                 AvatarStack(ids: group.members, size: 30).frame(height: 44).padding(.top, 6)
             }
             .padding(.horizontal, 20).padding(.top, 18).padding(.bottom, 14).frame(maxWidth: .infinity, minHeight: 194, alignment: .leading)
             .background(alignment: .topTrailing) {
-                CutArt(name: group.kind.art, size: 172, people: group.members.count, open: !purse.isEmpty).offset(x: 14, y: -2)
+                CutArt(name: group.kind.art, size: 156, people: group.members.count, open: !purse.isEmpty).offset(x: 6, y: -4)
             }
             .background(group.kind.field)
         }
@@ -201,7 +201,7 @@ struct GroupView: View {
             let purse = store.balance(in: id)
             let settled = purse.isEmpty && !entries.isEmpty
             Screen(title: group.name, field: group.kind.field) {
-                BalanceHeader(label: purse.count == 1 && purse.values.first ?? 0 < 0 ? "You owe" : purse.count == 1 ? "You get back" : "Your balance", purse: purse, field: group.kind.field, empty: entries.isEmpty ? "No expenses" : "Settled up") {
+                BalanceHeader(label: purse.count == 1 && purse.values.first ?? 0 < 0 ? "You owe" : purse.count == 1 ? "You get back" : "Your balance", purse: purse, field: group.kind.field, empty: entries.isEmpty ? "No expenses" : "Settled up", signed: purse.count > 1) {
                     CutArt(name: group.kind.art, size: 148, people: group.members.count, open: !purse.isEmpty).padding(.top, -8).padding(.trailing, -10)
                 } below: {
                     if !purse.isEmpty { sum }

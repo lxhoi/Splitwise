@@ -39,7 +39,9 @@ struct CutArt: View {
 
     private func shift(_ index: Int, _ count: Int) -> CGSize {
         let step = CGFloat(index) - CGFloat(count - 1) / 2
-        return CGSize(width: (index.isMultiple(of: 2) ? -1 : 1) * size * 0.03, height: step * size * 0.045)
+        // Sideways moves follow the cut, so every gap stays the same width.
+        let slide = (index.isMultiple(of: 2) ? -1 : 1) * size * 0.03
+        return CGSize(width: slide, height: step * size * 0.055 - slide * tan(.pi / 6))
     }
 
     /// One band of the drawing. The cuts rise at 30°, like the facets in the Splitwise icon.
