@@ -2,6 +2,12 @@
 
 Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên, trong cùng commit với thay đổi đó.
 
+## 2026-12-27
+
+### Thêm
+
+- Icon cho app, theo yêu cầu của Hoi: đường bậc thang Trip line màu trắng trên nền xanh của app, chấm xanh nhạt ở cuối như màn Welcome. Có bản sáng, tối và đơn sắc theo cài đặt của iOS. File gốc: `docs/tuan-3/app-icon.svg`.
+
 ## 2026-12-26
 
 ### Sửa
