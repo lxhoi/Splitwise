@@ -61,7 +61,7 @@ const big = {
   },
   other() {
     const pie = path('M36 88 Q120 26 204 88 L120 212 Z', W);
-    return solid(pie, 24) + path('M50 92 Q120 44 190 92 L120 196 Z', M, { 'stroke-width': 4 })
+    return solid(pie, 24) + path('M50 92 Q120 44 190 92 L120 196 Z', W, { 'stroke-width': 4 })
       + path('M36 88 Q120 26 204 88 L194 104 Q120 48 46 104 Z', G)
       + circle(100, 112, 14, O) + circle(144, 116, 12, O) + circle(120, 154, 12, O)
       + dot(122, 100, 3.5) + dot(122, 130, 3.5) + dot(96, 138, 3.5) + dot(144, 142, 3.5);
@@ -70,6 +70,13 @@ const big = {
     const back = circle(150, 92, 50, M), front = circle(96, 136, 60, G);
     return solid(back, 18) + line('M150 66 V118', 5) + solid(front, 24) + circle(96, 136, 46, 'none', { 'stroke-width': 4 })
       + path('M112 120 Q110 110 96 110 Q80 110 80 122 Q80 133 96 135 Q114 138 114 150 Q114 163 96 163 Q80 163 78 152 M96 102 V110 M96 163 V171', 'none', { 'stroke-width': 7 });
+  },
+
+  // The overall balance: one piece for each person you still have something open with.
+  pizza() {
+    return solid(circle(112, 112, 84, G), 28) + circle(112, 112, 66, W, { 'stroke-width': 4 })
+      + circle(92, 78, 13, O) + circle(140, 90, 13, O) + circle(78, 122, 13, O) + circle(120, 134, 13, O) + circle(150, 142, 9, M) + circle(112, 104, 8, M) + circle(96, 158, 9, M)
+      + dot(120, 68, 3.5) + dot(66, 96, 3.5) + dot(160, 116, 3.5) + dot(126, 162, 3.5);
   },
 
   // MARK: Scenes

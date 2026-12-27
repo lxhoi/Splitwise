@@ -31,6 +31,8 @@ struct CutArt: View {
                     .clipShape(piece)
                     .offset(open ? shift(index, pieces) : .zero)
             }
+            // Covers the hairlines between closed pieces.
+            Art(name, size: size).opacity(open ? 0 : 1)
         }
         .frame(width: size, height: size)
         .animation(.bouncy(duration: 0.6), value: open)

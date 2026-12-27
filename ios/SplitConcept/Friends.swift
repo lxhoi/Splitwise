@@ -73,7 +73,7 @@ struct FriendView: View {
             let shared = store.groups.filter { $0.members.contains(id) }
             Screen(title: friend.name, field: .field) {
                 BalanceHeader(label: purse.count == 1 ? (purse.values.first ?? 0 > 0 ? "\(friend.first) owes you" : "You owe \(friend.first)") : "You and \(friend.first)", purse: purse, signed: purse.count > 1) {
-                    Avatar(id: id, size: 104).overlay { Circle().stroke(Color.ink, lineWidth: 4) }.padding(.bottom, 8)
+                    Avatar(id: id, size: 104).overlay { Circle().stroke(Color.ink, lineWidth: 4) }.padding(.top, 6).padding(.bottom, 8)
                 } below: {
                     if places.count > 1 {
                         VStack(spacing: 6) {
