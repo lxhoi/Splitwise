@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Bản xem trước 3: icon và hình minh hoạ theo hai ảnh mẫu Hoi gửi. Icon khối tròn nhìn chính diện, chuyển màu bằng hạt; tranh có chất liệu thật và kính mờ. Hình ở `design/proposals/giao-dien-3/`. App chưa đổi, chờ Hoi duyệt.
 - Bản xem trước 2: icon và hình minh hoạ 2.5D theo góp ý của Hoi, cùng góc isometric, ba sắc độ phẳng. Thêm tranh cho màn chưa có nhóm. Hình ở `design/proposals/giao-dien-3/`. App chưa đổi, chờ Hoi duyệt.
 - Bản xem trước giao diện mới, theo yêu cầu của Hoi: icon khối 3D và tranh phẳng học từ Grab, Uber Eats; UI học từ Coinbase. 16 icon, 2 tranh, 6 màn ở `design/proposals/giao-dien-3/`. App chưa đổi, chờ Hoi duyệt.
 - Thêm quy định vào `CLAUDE.md`: thay đổi giao diện phải được Hoi duyệt bản xem trước rồi mới làm vào app.

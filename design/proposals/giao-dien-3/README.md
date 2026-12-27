@@ -19,3 +19,13 @@ Hoi góp ý “icon + illustration 2.5D hơn” ngày 27/12/2026. Mọi hình c�
 - `icon-minh-hoa-2-5d.png`: 16 icon, vật bị cắt và khép lại, 3 tranh.
 - `man-hinh-2-5d.png`: 6 màn với bộ hình mới.
 - Mã dựng: `nguon/m2.js`. Bản 1 giữ lại để so sánh.
+
+## Bản 3: theo hai ảnh mẫu của Hoi
+
+Hoi gửi hai ảnh làm mẫu “style illustration và icon” ngày 27/12/2026. Ảnh mẫu không lưu trong repo; mọi vật dưới đây dựng mới.
+
+- **Icon:** nhìn chính diện, khối tròn mềm, màu chuyển bằng hạt, một hướng sáng từ trên trái.
+- **Tranh:** vật có chất liệu thật (giấy, nhựa, kim loại, kính mờ), nghiêng và xếp chồng lơ lửng trên nền chuyển màu.
+- Vẫn dùng chung bảng màu Splitwise và ý cắt 30°.
+- `icon-minh-hoa-ban-3.png`: 16 icon, vật bị cắt và khép lại, 3 tranh. `man-hinh-ban-3.png`: 6 màn.
+- Mã dựng bằng Blender (gói `bpy` 4.5): `nguon/lib.py`, `nguon/icons.py`, `nguon/scenes.py`.
