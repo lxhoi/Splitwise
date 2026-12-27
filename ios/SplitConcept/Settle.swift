@@ -41,7 +41,7 @@ struct SettleView: View {
             VStack(alignment: .leading, spacing: 0) {
                 PaymentPicture(people: group.members, before: before, after: after, simplified: group.simplify, currency: currencies[0])
                     .padding(16).padding(.vertical, 4).frame(maxWidth: .infinity, alignment: .leading).background(Color.mist)
-                ToggleRow(title: "Fewest payments", detail: before.count == after.count ? "This group already needs only \(after.count)." : "\(after.count) payments instead of \(before.count).", on: Binding { group.simplify } set: { on in
+                ToggleRow(title: "Fewest payments", detail: before.count == after.count ? "This group already needs only \(after.count)." : group.simplify ? "Saves \(before.count - after.count) payment\(before.count - after.count == 1 ? "" : "s")." : "Turn on to make \(after.count) instead of \(before.count).", on: Binding { group.simplify } set: { on in
                     var changed = group; changed.simplify = on; withAnimation(.snappy) { store.save(changed) }
                 })
                 .padding(.top, 8)
