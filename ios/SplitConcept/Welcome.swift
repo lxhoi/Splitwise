@@ -47,7 +47,7 @@ struct WelcomeView: View {
             VStack(spacing: 12) {
                 Button("Create account") { go(.signup) }.buttonStyle(.settle)
                 Button("Log in") { go(.login) }.buttonStyle(.quiet)
-                Text("Split Concept is a design study, not a real service.").font(.caption13).foregroundStyle(.white.opacity(0.92)).frame(maxWidth: .infinity)
+                Text("A redesign concept of Splitwise, not a real service.").font(.caption13).foregroundStyle(.white.opacity(0.92)).frame(maxWidth: .infinity)
             }
         }
         .foregroundStyle(.white).padding(.horizontal, 24).padding(.top, phone.top + 16).padding(.bottom, phone.bottom + 12)

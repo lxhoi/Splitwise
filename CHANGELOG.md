@@ -4,9 +4,14 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ## 2026-12-27
 
+### Sửa
+
+- Tên app trên màn hình Home đổi từ “Split Concept” về Splitwise. Màn Welcome và About vẫn ghi rõ đây là bản concept, không phải sản phẩm của Splitwise, Inc.
+
 ### Thêm
 
-- Icon cho app, theo yêu cầu của Hoi: đường bậc thang Trip line màu trắng trên nền xanh của app, chấm xanh nhạt ở cuối như màn Welcome. Có bản sáng, tối và đơn sắc theo cài đặt của iOS. File gốc: `docs/tuan-3/app-icon.svg`.
+- Icon cho app: dùng icon gốc của Splitwise, theo yêu cầu của Hoi.
+- Quy định mới trong `CLAUDE.md`: dự án chỉ làm mới giao diện, không đổi bộ nhận diện thương hiệu của Splitwise.
 
 ## 2026-12-26
 

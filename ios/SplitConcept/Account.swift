@@ -351,7 +351,7 @@ struct AboutView: View {
         Screen(title: "About this concept") {
             VStack(alignment: .leading, spacing: 16) {
                 Text("A redesign study").font(.heading)
-                Text("Split Concept is an independent study of how an expense splitting app could work. It is not made by, or connected to, Splitwise, Inc.")
+                Text("This is an independent redesign concept of the Splitwise app. It is not made by, or connected to, Splitwise, Inc.")
                 Text("People, banks, prices and exchange rates are invented. There is no server: sign-in, invites, reminders, payments and Pro are simulated, and data stays on this device.").foregroundStyle(Color.muted)
                 Text("Typeface: Plus Jakarta Sans, SIL Open Font License.").font(.small).foregroundStyle(Color.muted)
             }
