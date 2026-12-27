@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Bản xem trước 2: icon và hình minh hoạ 2.5D theo góp ý của Hoi, cùng góc isometric, ba sắc độ phẳng. Thêm tranh cho màn chưa có nhóm. Hình ở `design/proposals/giao-dien-3/`. App chưa đổi, chờ Hoi duyệt.
 - Bản xem trước giao diện mới, theo yêu cầu của Hoi: icon khối 3D và tranh phẳng học từ Grab, Uber Eats; UI học từ Coinbase. 16 icon, 2 tranh, 6 màn ở `design/proposals/giao-dien-3/`. App chưa đổi, chờ Hoi duyệt.
 - Thêm quy định vào `CLAUDE.md`: thay đổi giao diện phải được Hoi duyệt bản xem trước rồi mới làm vào app.
 - Trang case study trên bryan-le có animation như trang peopleDesk, theo yêu cầu của Hoi: ảnh bìa là video, ảnh thu nhỏ ở trang dự án là GIF, 3 clip có con trỏ chạm và phóng to vào chỗ đang nói. Máy bật giảm chuyển động thì chỉ thấy ảnh tĩnh.

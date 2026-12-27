@@ -11,3 +11,11 @@ Ngày: 27/12/2026. Trạng thái: chờ Hoi duyệt, app chưa đổi. Giữ log
 - `icon-minh-hoa.png`: 16 icon, vật bị cắt và khép lại, 2 tranh.
 - `man-hinh.png`: 6 màn Welcome, Groups, Group, Add expense, Settle up, Payment recorded. Dữ liệu mẫu.
 - `nguon/`: mã dựng icon (three.js), tranh và màn hình.
+
+## Bản 2: icon và hình minh hoạ 2.5D
+
+Hoi góp ý “icon + illustration 2.5D hơn” ngày 27/12/2026. Mọi hình cùng một góc isometric, mỗi màu chỉ có ba sắc độ phẳng (mặt trên sáng, mặt trái vừa, mặt phải tối), không bóng loáng, không viền. Tranh có người dựng cùng góc và cùng bảng màu.
+
+- `icon-minh-hoa-2-5d.png`: 16 icon, vật bị cắt và khép lại, 3 tranh.
+- `man-hinh-2-5d.png`: 6 màn với bộ hình mới.
+- Mã dựng: `nguon/m2.js`. Bản 1 giữ lại để so sánh.
