@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Trang case study trên bryan-le: clip, ảnh bìa và phần Thanh toán theo bản hai tab; giữ bản dải tiền làm phương án đã thử.
 - Settle up: thay sơ đồ và công tắc bằng hai tab “3 payments” và “6 payments” ngay trên danh sách, theo cách H mà Hoi chọn. Mọi khoản trả nằm trong một danh sách, khoản của bạn ở trên cùng.
 - Vẽ thêm 3 cách đơn giản hơn cho phần ai trả ai, theo yêu cầu của Hoi: một mũi tên, chỉ con số, đổi bằng tab. Hình ở `design/proposals/ai-tra-ai-3-cach-don-gian.png`. App chưa đổi, chờ Hoi chọn.
 - Vẽ 5 phương án khác cho phần ai trả ai ở Settle up vì Hoi thấy bản dải tiền còn xấu. Hình ở `design/proposals/ai-tra-ai-5-phuong-an.png`. App chưa đổi, chờ Hoi chọn.
