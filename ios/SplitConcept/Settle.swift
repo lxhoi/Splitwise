@@ -39,7 +39,6 @@ struct SettleView: View {
                     Segments(options: [(true, payments(after)), (false, payments(before))], selection: Binding { group.simplify } set: { fewest in
                         var changed = group; changed.simplify = fewest; store.save(changed)
                     })
-                    .accessibilityLabel("How the group pays")
                 }
                 list(mine + others, group.id)
                 if before != after {
