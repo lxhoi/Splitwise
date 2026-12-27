@@ -131,6 +131,8 @@ struct ExpenseEditor: View {
     @State var draft: Draft
     @State private var step = Step.main
     @State private var tried = false
+    /// The balance line as it was when you saved. The store already has the expense while the sheet slides away.
+    @State private var kept: (now: Int, next: Int)?
     @FocusState private var titleFocused: Bool
     @Environment(\.phone) private var phone
     @Environment(Store.self) private var store
@@ -290,12 +292,16 @@ struct ExpenseEditor: View {
         }
     }
 
+    private func balance(with entry: Entry) -> (now: Int, next: Int) {
+        let now = store.ledger(draft.group, draft.currency).totals(for: Store.me).net
+        let old = draft.original.map { $0.group == draft.group && $0.currency == draft.currency ? $0.change(for: Store.me) : 0 } ?? 0
+        return (now, now - old + entry.change(for: Store.me))
+    }
+
     /// What saving will do to your balance.
     @ViewBuilder private var result: some View {
         if let entry = draft.entry(store) {
-            let now = store.ledger(draft.group, draft.currency).totals(for: Store.me).net
-            let old = draft.original.map { $0.group == draft.group && $0.currency == draft.currency ? $0.change(for: Store.me) : 0 } ?? 0
-            let next = now - old + entry.change(for: Store.me)
+            let (now, next) = kept ?? balance(with: entry)
             VStack(alignment: .leading, spacing: 2) {
                 if draft.original == nil || now != next {
                     HStack(spacing: 6) {
@@ -324,6 +330,7 @@ struct ExpenseEditor: View {
             if draft.cents != nil { Keyboard.hide() }
             return
         }
+        kept = balance(with: entry)
         if let original = draft.original {
             let changed = store.update(entry)
             router.close()
