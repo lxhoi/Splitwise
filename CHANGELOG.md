@@ -8,6 +8,8 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 - App có giao diện bản 3, sau khi Hoi duyệt cả hình và UI: nền trắng, danh sách không có thẻ bao, tab gạch chân, ô tìm kiếm ở đầu trang, Settle up và Add expense ghim trên thanh tab, biểu đồ số dư dạng bậc trên nền chấm, Add expense có bàn phím số riêng. Tính năng và phép tính giữ nguyên.
 - Thay toàn bộ hình trong app: 32 icon và 6 cảnh dựng bằng Blender, mã ở `design/illustrations`. Bỏ `draw.js`.
+- App: vali chỉ khép lại sau khi đóng màn Payment recorded, nên nhìn thấy được; thông báo “Expense saved” không che khoản vừa thêm; dòng số dư ở Add expense đứng yên khi lưu xong.
+- Trang case study Splitwise trên bryan-le theo giao diện bản 3: video bìa, 3 clip, ảnh màn hình, phần giao diện và design system.
 - Thêm `docs/tuan-4-giao-dien-ban-3.md`, cập nhật hướng thị giác trong `CLAUDE.md`.
 
 ## 2026-12-27
