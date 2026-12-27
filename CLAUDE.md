@@ -30,7 +30,7 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 ## Hướng thị giác đã chốt
 
 - Chỉ làm mới giao diện, không đổi brand identity của Splitwise: giữ icon, tên app và màu gốc. (Hoi yêu cầu ngày 2026-12-27)
-- Giao diện của app: “Cắt ra, khép lại” (Hoi yêu cầu giao diện mới ngày 2026-12-27; Look B, Trip line trước đó còn dùng trong Figma và case study). Chi tiết trong `docs/tuan-4-giao-dien-moi.md`.
+- Giao diện của app: “Cắt ra, khép lại” (Hoi yêu cầu giao diện mới ngày 2026-12-27; Figma và case study đã đổi theo, thay cho Look B). Chi tiết trong `docs/tuan-4-giao-dien-moi.md`.
 - Có tính cách và nhiều hình minh hoạ, cùng vibe với Gojek, Coinbase, Cash App. (Hoi yêu cầu ngày 2026-12-27)
 - Hình của nhóm bị cắt thành số mảnh bằng số người, góc 30° như icon Splitwise. Còn nợ thì hở, trả hết thì khép lại.
 - Font: Bricolage Grotesque ExtraBold cho tiêu đề, số tiền và nút; Hanken Grotesk cho phần để đọc.
@@ -39,7 +39,7 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 
 ## Design system
 
-- Nền là Ant Design System v6 của mentor, tùy biến theo Look B. Màn hình mới dùng component, variables và styles ở section “Tuần 3” trong Figma; component phát sinh thì thêm vào đó.
+- Nền là Ant Design System v6 của mentor, tùy biến theo “Cắt ra, khép lại”. Màn hình mới dùng component, variables và styles ở section “Tuần 3” trong Figma; component phát sinh thì thêm vào đó.
 - Tên màn hình: Mã chức năng / Màn hình / Trạng thái, ví dụ `GR-04 / Group / Empty`.
 - Mỗi section có nhãn tiến độ. Chỉ gắn Done khi đạt đủ DoD và mentor đã review.
 - Wireframe do AI tạo: giữ bản đầu, đánh giá theo checklist, ghi lại lỗi đã sửa.

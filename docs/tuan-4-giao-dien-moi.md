@@ -58,4 +58,5 @@ Tương phản đã tính (WCAG 2.2): chữ than trên `field` 4,98:1, trên `mi
 ## 6. Còn lại
 
 - Chưa thử với người dùng. Việc mọi người có hiểu “số mảnh là số người” hay không: Cần kiểm chứng.
-- Figma, case study và ảnh prototype vẫn theo Look B.
+- Figma: design system, 45 màn hình, case study và slide đã theo giao diện mới từ 27/12/2026. Bản Look B còn trong lịch sử phiên bản của file.
+- Ảnh chụp app trong Figma: có 31 màn của giao diện mới; 174 ảnh cũ chưa chụp lại.

@@ -1,6 +1,6 @@
 # Tuần 3 – Dự án Splitwise Redesign (iOS)
 
-> Cập nhật 26/12/2026: design system trong Figma đã đổi sang font Plus Jakarta Sans, bảng màu lấy từ app Splitwise gốc và icon một màu, giống prototype. Lý do và nguồn nằm trong `docs/tuan-3-font-va-mau.md` và `docs/tuan-3-the-nhom-va-icon.md`.
+> Cập nhật 27/12/2026: design system và 16 màn hình của tuần này đã chuyển sang giao diện mới “Cắt ra, khép lại”, giống app. Bản Look B trước đó còn trong lịch sử phiên bản của file Figma. Lý do và nguồn nằm trong `docs/tuan-4-giao-dien-moi.md`.
 
 ## Design: Design System và thiết kế tính năng
 
@@ -13,7 +13,7 @@ Tuần 2 đã có IA và Sitemap đề xuất, 3 user flow dạng swimlane, benc
 ### 2. Mục tiêu tuần
 
 - Có Definition of Done (DoD) và cách tổ chức file dùng chung cho cả dự án.
-- Xây design system trên nền Ant Design System v6 do mentor cung cấp, tùy biến theo Look B.
+- Xây design system trên nền Ant Design System v6 do mentor cung cấp, tùy biến theo Look B. Từ 27/12/2026, phần nhìn theo hướng “Cắt ra, khép lại”.
 - Dùng AI lên wireframe cho 3 flow, tự đánh giá rồi chỉnh lại.
 - Hoàn thiện 1 tính năng trọng tâm bằng component của design system; 2 tính năng còn lại làm ở tuần 4.
 
@@ -33,7 +33,7 @@ Tuần 2 đã có IA và Sitemap đề xuất, 3 user flow dạng swimlane, benc
 | **Mã** | **Sản phẩm** | **Mô tả** | **Mục liên quan** |
 |---|---|---|---|
 | D3-01 | File Figma có tổ chức và DoD | Cấu trúc trang và section, quy ước đặt tên, 7 tiêu chí DoD, nhãn tiến độ | B.1, C.1 |
-| D3-02 | Design system | 77 variables, 9 text style, 2 effect style, 1 grid style, 23 icon nét, 18 icon đặc và 37 component (14 component thêm ở tuần 4) | B.2, C.2 |
+| D3-02 | Design system | 77 variables, 13 text style, 2 effect style, 1 grid style, 41 component, 35 hình minh hoạ và 24 icon nét | B.2, C.2 |
 | D3-03 | Wireframe 3 flow | Bản v1 do AI tạo (15 màn), bản v2 đã đánh giá và chỉnh (24 màn) | B.3, C.3 |
 | D3-04 | Tính năng “Kiểm tra số dư và sửa khoản sai” | 16 màn hình: 6 happy path, 10 trạng thái và edge case | B.4, C.4 |
 
@@ -146,64 +146,65 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 |---|---|---|---|
 | Bước spacing | 4, 8, 12, 16, 20, 24, 32, 48 | Như Ant, thêm 2 | Giữ |
 | Vai trò màu | Primary, success, warning, error, info; text, bg, border | Cùng vai trò, đổi tên ngắn hơn | Giữ cấu trúc |
-| Màu chính | #1677FF | #1D856B cho nút, #147965 cho khối số dư và link, #EC5600 cho Settle up | Chỉnh theo yêu cầu ngày 26/12/2026 |
+| Màu chính | #1677FF | #373B3F cho nút, #1CC29F và #ACE4D6 cho mảng lớn, #147965 cho link, #EC5600 cho Settle up | Lấy từ icon và app Splitwise |
 | Màu lỗi | #FF4D4F | #B3261E | Chỉnh để đạt AA và khác màu nợ |
-| Font | System font, 14 px | Plus Jakarta Sans, 16 pt | Chỉnh theo Look B và iOS |
-| Chiều cao nút | 32, lớn 40 | 52, vùng chạm nhỏ nhất 44 | Chỉnh cho ngón tay |
-| Bo góc | 6, lớn 8 | 8, 12, 16; nút bo 12, nhãn và chip bo tròn hết | Chỉnh theo Look B |
+| Font | System font, 14 px | Bricolage Grotesque ExtraBold cho tiêu đề, số tiền và nút; Hanken Grotesk 16 pt cho phần để đọc | Chỉnh theo hướng mới và iOS |
+| Chiều cao nút | 32, lớn 40 | 56, vùng chạm nhỏ nhất 44 | Chỉnh cho ngón tay |
+| Bo góc | 6, lớn 8 | 8, 12, 16, 24, 28; nút, nhãn và chip bo tròn hết | Chỉnh theo hướng mới |
 | Button, Input, Segmented, Checkbox, Avatar, Alert, Message, Skeleton, Tag | Có | Có, đủ trạng thái cho cảm ứng (không có hover) | Tùy biến |
-| Màu số tiền | Không có | amount/owe, amount/owed, có cặp riêng cho nền tối | Thêm |
-| Trip line, Balance header, Expense row, Split detail, Person row, Earlier row, History row, Balance change, Dock | Không có | Có | Thêm |
+| Màu số tiền | Không có | amount/owe, amount/owed cho nền trắng; trên mảng xanh số tiền dùng màu than, kèm chữ “You owe”, “You get back” | Thêm |
+| Cut art, Art tile, Trip line, Balance header, Expense row, Split detail, Person row, Earlier row, History row, Balance change, Dock | Không có | Có | Thêm |
 
 **Foundation**
 
-- **Màu:** 20 màu gốc và 40 màu theo vai trò. Component của app chỉ dùng màu theo vai trò.
-- **Icon:** mọi ô icon dùng chung icon đặc #147965 trên nền #CCF0E8.
+- **Màu:** 19 màu gốc và 39 màu theo vai trò. Component của app chỉ dùng màu theo vai trò.
+- **Hình minh hoạ:** 35 hình dùng chung năm màu, viền than, bóng khối đổ 30°. Hình của nhóm bị cắt thành số mảnh bằng số người; còn nợ thì hở, trả hết thì khép lại.
+- **Icon nét:** 24 icon, cùng một độ dày, chỉ dùng cho nút và thanh điều hướng.
 - **Màu tiền trùng họ màu với thương hiệu:** được nhận dùng xanh lá, đang nợ dùng cam, như app gốc. Vì vậy số tiền luôn có dấu + hoặc −, hoặc có chữ “you owe”, “you get back” đi kèm.
-- **Kích thước:** 9 bước spacing, 5 mức bo góc, 3 chiều cao control.
-- **Chữ:** 9 style, từ Display 60/64 tới Caption 13/18.
+- **Kích thước:** 9 bước spacing, 7 mức bo góc, 3 chiều cao control.
+- **Chữ:** 13 style, từ Display 76 pt tới Caption 13 pt.
 - **Đổ bóng và grid:** Raised, Floating; grid 4 cột, lề 20, khoảng cách 16.
 
 **Tương phản đã tính theo WCAG 2.2**
 
 | **Cặp màu** | **Tỷ lệ** | **Đạt AA** |
 |---|---|---|
-| Chữ chính trên thẻ trắng | 11,30:1 | Đạt |
-| Chữ phụ trên nền màn hình | 5,42:1 | Đạt |
+| Chữ chính trên thẻ trắng | 11,29:1 | Đạt |
+| Chữ phụ trên thẻ trắng | 5,91:1 | Đạt |
+| Chữ phụ trên nền màn hình | 5,41:1 | Đạt |
+| Chữ than trên khối xanh | 4,98:1 | Đạt |
+| Chữ than trên khối xanh nhạt | 7,97:1 | Đạt |
+| Link trên nền màn hình | 4,86:1 | Đạt |
 | Số đang nợ trên thẻ trắng | 5,10:1 | Đạt |
 | Số được nhận trên thẻ trắng | 5,31:1 | Đạt |
-| Số đang nợ trên dòng đang nhấn | 4,64:1 | Đạt |
-| Chữ trắng trên khối xanh | 5,31:1 | Đạt |
-| Số nhỏ đang nợ trên khối xanh | 4,52:1 | Đạt |
-| Số nhỏ được nhận trên khối xanh | 4,68:1 | Đạt |
-| Số lớn đang nợ trên khối xanh | 3,41:1 | Đạt (cần 3:1) |
-| Số lớn được nhận trên khối xanh | 3,74:1 | Đạt (cần 3:1) |
-| Icon trên ô icon | 4,35:1 | Đạt (cần 3:1) |
-| Chữ trên nút chính | 4,55:1 | Đạt |
-| Chữ 19 pt Bold trên nút cam | 3,56:1 | Đạt (cần 3:1) |
+| Số đang nợ trên dòng đang nhấn | 4,53:1 | Đạt |
+| Chữ trắng trên nút than | 11,29:1 | Đạt |
+| Chữ 19 pt đậm trên nút cam | 3,56:1 | Đạt (cần 3:1) |
+| Chữ trắng trên nền tím của gói Pro | 6,16:1 | Đạt |
 | Chữ trên nút bị khóa | 4,50:1 | Đạt |
 | Chữ lỗi trên nền lỗi | 5,74:1 | Đạt |
 | Chữ cảnh báo trên nền cảnh báo | 6,78:1 | Đạt |
-| Chữ thông tin và thành công trên nền của chúng | 4,84:1 | Đạt |
-| Viền ô nhập trên nền trắng | 3,69:1 | Đạt (cần 3:1) |
+| Chữ thành công trên nền thành công | 4,73:1 | Đạt |
+| Viền ô nhập trên nền trắng | 3,23:1 | Đạt (cần 3:1) |
 
 **Component**
 
 | **Nhóm** | **Component** | **Trạng thái hoặc variant** |
 |---|---|---|
 | Khung | Status bar, Nav bar, Dock | Nền tối, nền sáng; 4 nội dung của Dock |
-| Hành động | Button, Icon button, Chip, Segmented | Default, Pressed, Disabled, Loading, Selected |
+| Hình minh hoạ | Cut art, Art tile | Mở, khép; 35 hình |
+| Hành động | Button, Pill, Icon button, Chip, Segmented, Quick actions, Tab bar | Default, Pressed, Disabled, Loading, Selected |
 | Nhập liệu | Input, Check row | Default, Focused, Filled, Error, Disabled; On, Off |
 | Số dư | Balance header, Trip line, Balance change | Owe, Owed, Settled, Empty, Loading |
-| Danh sách | Day header, Expense row, Split detail, Person row, Earlier row, History row, Group card, Icon tile | Owe, Owed, Zero; Default, Pressed |
+| Danh sách | Day header, Expense row, Split detail, Person row, Earlier row, History row, Group card | Owe, Owed, Zero; Default, Pressed |
 | Thêm khoản chi (tuần 4) | Amount card, Share chip, Balance preview, Person amount, Nav row, Tag | Empty, Filled, Error; On, Off |
 | Thanh toán (tuần 4) | Amount line, Pay card, Payment map, Toggle row, Receipt card, Dialog | Owe, Owed, Total; Fewest, Original |
-| Phản hồi | Alert, Toast, Skeleton row | Info, Success, Warning, Error; có hoặc không có Undo |
+| Phản hồi | Alert, Toast, Empty state, Skeleton row | Info, Success, Warning, Error, Offline; có hoặc không có Undo |
 | Khác | Avatar, Progress Tag, icon | 4 người và bản chưa có ảnh, 2 cỡ; 5 nhãn tiến độ |
 
 **Cách dùng**
 
-- Mỗi màn hình chỉ có một hành động chính. Nút cam dành cho Settle, Remind và ghi nhận thanh toán.
+- Mỗi màn hình chỉ có một hành động chính. Nút cam dành cho Settle up, Remind và ghi nhận thanh toán.
 - Số tiền luôn có dấu + hoặc − đi cùng màu, để người khó phân biệt màu vẫn đọc được.
 - Trip line rõ nhất với 3 đến 12 bậc. Nhóm có nhiều khoản hơn thì gộp theo ngày hoặc tuần.
 - Lỗi luôn có biểu tượng và câu nói cách sửa.
@@ -247,7 +248,7 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 
 | **Màn hình** | **Mã** | **Giải quyết** |
 |---|---|---|
-| 1. Đọc số dư | GR-04, GR-05 | UX-01: số dư đi kèm phép tính, đường Trip line và số dư sau mỗi khoản |
+| 1. Đọc số dư | GR-04, GR-05 | UX-01: số dư đi kèm phép tính, Trip line và số dư sau mỗi khoản |
 | 2. Mở cách chia tại chỗ | GR-06 | Tìm khoản sai mà không rời màn hình |
 | 3. Sửa khoản sai | EX-11 | Báo trước ai sẽ biết, thấy −$95 thành −$85 trước khi lưu |
 | 4. Đã sửa | EX-13 | Nhãn Edited và Undo trong 6 giây |
@@ -262,7 +263,7 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 | Đang tải | Skeleton giữ nguyên bố cục, không hiện $0.00 giả |
 | Lỗi tải | Nói lỗi, có nút Try again |
 | Mất mạng | Xem được dữ liệu đã lưu, ghi rõ của lúc nào |
-| Được nợ | Đường nằm trên mốc 0, nút cam đổi thành Remind |
+| Được nợ | Bậc nằm trên mốc 0, nút cam đổi thành Remind |
 | Đã thanh toán hết | Số 0, vẫn xem được phép tính |
 | Có khoản của tháng trước | Dòng Earlier giữ cho danh sách cộng ra đúng số ở đầu trang |
 | Thiếu số tiền | Lỗi ngay dưới ô nhập, khóa nút lưu |
@@ -285,7 +286,7 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 
 ### 2. Design system
 
-- [x] Dựa trên Ant Design v6, đã tùy biến theo Look B.
+- [x] Dựa trên Ant Design v6, đã tùy biến theo hướng thị giác của dự án.
 - [x] Foundation dùng variables và styles.
 - [x] Có màu semantic, contrast đạt AA ở các cặp đã tính.
 - [x] Thang spacing và typography nhất quán.
@@ -300,7 +301,7 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 - [x] Phân cấp thông tin rõ, hành động chính nổi bật.
 - [x] Có trạng thái empty, error, loading.
 - [x] Nội dung tiếng Anh, số liệu cộng khớp, ngày dạng “Nov 3”.
-- [x] Khung 393 × 852 pt, dùng Auto Layout.
+- [x] Khung rộng 393 pt, dùng Auto Layout. Màn nhóm kéo hết chiều dài nội dung để xem được cả danh sách.
 - [x] Chữ dễ đọc, contrast đủ.
 - [x] Component phát sinh đã được thêm vào design system.
 - [ ] Đáp ứng DoD của dự án. **Chưa:** còn thiếu review của mentor.
@@ -319,5 +320,5 @@ Các section của tuần 3 đang ở nhãn Ready for Review, vì chưa có revi
 - DoD và cách tổ chức file: [UX-UI Working Ground](https://www.figma.com/design/fulJc039kSdhsdyWlKGzgQ/UX-UI-Working-Ground?node-id=82487-26872).
 - Giới hạn của gói Starter: [Create and manage pages, Figma Help Center](https://help.figma.com/hc/en-us/articles/360038511293-Create-and-manage-pages).
 - Tương phản: [WCAG 2.2, 1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum).
-- Icon: [Lucide](https://lucide.dev), giấy phép ISC. Icon đặc: [Phosphor](https://phosphoricons.com), giấy phép MIT. Font: [Plus Jakarta Sans](https://github.com/google/fonts/tree/main/ofl/plusjakartasans), giấy phép OFL. Ảnh chân dung: Unsplash, nguồn từng ảnh trong `ios/SplitConcept/Photos/CREDITS.md`.
+- Icon: [Lucide](https://lucide.dev), giấy phép ISC. Hình minh hoạ: vẽ riêng cho dự án, mã nguồn ở `design/illustrations/draw.js`. Font: [Bricolage Grotesque](https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque) và [Hanken Grotesk](https://github.com/google/fonts/tree/main/ofl/hankengrotesk), giấy phép OFL. Ảnh chân dung: Unsplash, nguồn từng ảnh trong `ios/SplitConcept/Photos/CREDITS.md`.
 - Tham khảo pattern: [Buddy](https://mobbin.com/flows/9a6f51d4-b8c6-4863-889c-c55c418a19c5) (App Store 4,71) cho phép tính số dư, [Monzo](https://mobbin.com/flows/5c11b2f5-4b3c-4f24-98cc-b94a86f5d84f) (4,86) cho khối màu đầu trang, [Starling](https://mobbin.com/screens/5f00713b-a76e-45eb-8ca6-694eb41fd744) (4,87) cho thẻ theo ngày, [Venmo](https://mobbin.com/flows/0e623600-cf40-4591-b6a4-608a08e6c888) (4,85) cho form một màn hình, [Vipps](https://mobbin.com/flows/91de0fd0-fc41-4b48-9b2c-a0d359f8a81b) (4,72) cho lời giải thích lúc trả. Điểm App Store tra ngày 25/12/2026 trong tuần 2.

@@ -6,6 +6,8 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Figma và case study theo giao diện mới “Cắt ra, khép lại”, theo yêu cầu của Hoi. Design system có 41 component, 77 variables, 13 text style, 35 hình minh hoạ và 24 icon nét; dựng lại 45 màn hình của tuần 3 và tuần 4, khung case study và 12 slide. Case study có mục mới kể vì sao đổi giao diện và học từ Gojek, Coinbase, Cash App. Tài liệu tuần 3, tuần 4, kịch bản và `CLAUDE.md` cập nhật theo.
+- Figma, trang “Màn hình app prototype”: thêm 31 ảnh của giao diện mới ở phần đầu, 174 ảnh cũ ghi rõ là giao diện cũ, chưa chụp lại.
 - App: khi chưa có nhóm hoặc chưa có bạn bè, thẻ hướng dẫn gọn lại để nút tạo nhóm, thêm bạn không bị thanh tab che.
 - App có giao diện mới, “Cắt ra, khép lại”, theo yêu cầu của Hoi: chỉ giữ logo và màu thương hiệu Splitwise. Hình của mỗi nhóm bị cắt thành số mảnh bằng số người và khép lại khi trả hết. Đổi font, khối màu, thẻ nhóm, thanh tab, nút, màn trống, màn chào, màn trả tiền; Trip line vẽ thành bậc khối có hình của từng khoản chi. Thêm 35 hình minh hoạ vẽ riêng cho app. Reference và lý do ở `docs/tuan-4-giao-dien-moi.md`; quy định về hướng thị giác trong `CLAUDE.md` cập nhật theo.
 - Figma: thay 14 ảnh prototype theo bản app có hai phép tính mới, phóng to 4 màn edge case trong case study. Bảng khác biệt giữa Figma và prototype ở `docs/tuan-4-tinh-nang-va-case-study.md` cập nhật theo app hiện tại.

@@ -10,7 +10,7 @@ Splitwise nói bạn nợ bao nhiêu, nhưng không cho bạn cách tự kiểm 
 | Vai trò | Người thiết kế duy nhất, có mentor hướng dẫn |
 | Thời gian | 4 tuần theo chương trình học |
 | Công cụ | Figma, Mobbin, SwiftUI, Claude |
-| Phạm vi | iOS; ba việc: xem số dư, thêm khoản chi, thanh toán. Chỉ làm mới giao diện, giữ tên, icon và màu của Splitwise |
+| Phạm vi | iOS; ba việc: xem số dư, thêm khoản chi, thanh toán. Giữ tên, logo và màu của Splitwise, làm mới phần còn lại của giao diện |
 | Trạng thái | Có thiết kế và prototype chạy được. Chưa có người dùng thử |
 
 ## 1. Cộng cả màn hình chỉ được $90
@@ -53,9 +53,9 @@ Từ đó dự án chỉ theo một nguyên tắc: **mọi con số về tiền 
 
 **Vấn đề.** Số dư là lý do người dùng mở app, nhưng cũng là con số khó kiểm tra nhất (UX-01).
 
-**Lựa chọn.** Đầu trang là một phép trừ: đã trả $114, trừ phần của mình $209, nên nợ $95. Bên dưới là Trip line, mỗi bậc là số dư sau một khoản chi. Từng dòng trong danh sách cũng ghi số dư sau khoản đó, nên dòng trên cùng luôn khớp với đầu trang.
+**Lựa chọn.** Đầu trang là một phép trừ: đã trả $114, trừ phần của mình $209, nên nợ $95. Bên dưới là Trip line: mỗi khối là số dư sau một khoản chi, có hình của khoản đó ở trên. Chọn một khoản thì khối của nó chuyển sang cam. Từng dòng trong danh sách cũng ghi số dư sau khoản đó, nên dòng trên cùng luôn khớp với đầu trang.
 
-**Đã loại.** Look A, trình bày như một tờ sao kê. Đây từng là đề xuất đầu tiên, vì dò từng dòng dễ hơn khi nhóm có nhiều khoản. Hướng được chọn là Look B, vì đường bậc thang cho thấy số dư lên xuống mà không phải đọc từng dòng. Điều này vẫn cần thử với người dùng.
+**Đã loại.** Look A, trình bày như một tờ sao kê. Đây từng là đề xuất đầu tiên, vì dò từng dòng dễ hơn khi nhóm có nhiều khoản. Hướng được chọn là Look B, vì các bậc cho thấy số dư lên xuống mà không phải đọc từng dòng. Điều này vẫn cần thử với người dùng.
 
 **Cái giá.** Trip line rõ nhất với 3 đến 12 bậc. Nhóm nhiều khoản hơn phải gộp theo ngày.
 
@@ -65,7 +65,7 @@ Từ đó dự án chỉ theo một nguyên tắc: **mọi con số về tiền 
 
 **Lựa chọn.** Màn Settle up cộng ra kết quả bằng nợ thật: nợ Khoa $106, trừ $8 Mai nợ bạn, trừ $3 Linh nợ bạn. Mở thêm một bước là thấy hai cách trả cạnh nhau: 3 lần chuyển hoặc 6 lần, tổng của mỗi người không đổi.
 
-Câu “This records a payment. Send the money first” nằm ngay trên nút, thay vì hiện sau khi đã lưu (UX-04).
+Câu “This only records a payment. No money moves.” nằm ngay trên nút, thay vì hiện sau khi đã lưu (UX-04).
 
 **Đã loại.** Bỏ hẳn việc gộp nợ. Cách này không cần giải thích, nhưng nhóm mẫu phải chuyển tiền gấp đôi số lần.
 
@@ -81,11 +81,27 @@ Câu “This records a payment. Send the money first” nằm ngay trên nút, t
 
 **Cái giá.** Chia theo phần trăm, theo suất và điều chỉnh có trong prototype nhưng chưa có trong bản thiết kế Figma.
 
-## 7. Design system chỉ giữ ba luật
+## 7. Giao diện cũng kể chuyện chia tiền
 
-- **Số tiền không dựa vào màu.** Bản mới giữ màu của Splitwise, nên xanh lá vừa là màu thương hiệu, vừa là tiền được nhận. Vì vậy số tiền luôn đi cùng dấu + hoặc −, hoặc câu “you owe”, “you get back”.
-- **Mọi icon cùng một màu.** Bản đầu cho mỗi danh mục một màu, và danh sách nhìn rối. Bản sau dùng icon đặc xanh lá trên ô xanh nhạt, phân biệt bằng hình.
-- **Nút cam dành cho việc trả nợ.** Trong ba tính năng này, chỉ Settle, Remind và Record có màu cam. Chữ trên nút này lớn hơn, 19 pt Bold, để đủ tương phản mà vẫn giữ đúng màu cam của Splitwise.
+**Vấn đề.** Bản giao diện đầu tiên đọc được và đủ tương phản, nhưng trông giống nhiều app tài chính khác.
+
+**Lựa chọn.** Splitwise chia tiền, nên mỗi vật trong app cũng bị chia. Vali của chuyến đi 4 người bị cắt làm 4 mảnh. Còn nợ thì các mảnh rời nhau, trả hết thì vali khép lại. Góc cắt 30° lấy từ các mảng màu trong icon Splitwise. Logo và màu thương hiệu giữ nguyên.
+
+| **Học được** | **Từ** | **Áp dụng** |
+|---|---|---|
+| Màn trống có tranh lớn trên mảng màu | [Gojek](https://mobbin.com/screens/7d23e380-6b36-4ce9-bb70-b038cf5cef53), 4,7 sao | Màn trống có hình lớn trên nền xanh nhạt |
+| Bảng màu rất ít, một màu nhấn | [Coinbase](https://mobbin.com/screens/aeac3492-7cd3-4648-8819-17472a8704ca), 4,7 sao | 35 hình dùng chung năm màu |
+| Số tiền rất lớn trên nền xanh kín | [Cash App](https://mobbin.com/screens/f8759514-a3c9-49df-a0d8-02439b6ad357), 4,8 sao | Khối xanh đầu trang, số 76 pt |
+
+Ba luật giữ cho phần nhìn không lấn phần số:
+
+- **Số tiền không dựa vào màu.** Số luôn đi cùng dấu + hoặc −, hoặc câu “You owe”, “You get back”.
+- **Hình không thay chữ.** Số mảnh là số người, nhưng số người và số nợ vẫn được viết ra.
+- **Nút cam dành cho việc trả nợ.** Trong ba tính năng này, chỉ Settle up, Remind và Record có màu cam. Các nút khác màu than.
+
+**Đã loại.** Cho mỗi danh mục một màu, vì danh sách nhìn rối.
+
+**Cái giá.** Hình chỉ cắt tới 6 mảnh, nên nhóm đông hơn không còn đếm được. Chưa thử xem người dùng có hiểu ý này không.
 
 Nền tảng là Ant Design v6, chỉnh lại cho cảm ứng và cho số tiền. Mọi cặp màu chữ đã tính đều đạt WCAG AA.
 
@@ -101,19 +117,20 @@ Wireframe v1 của AI có 13 lỗi. Ba lỗi đáng kể nhất:
 | Nút “Pay $95.00”, rồi “Payment sent” | App không chuyển tiền | “Record $95.00”, rồi “Payment recorded” |
 | Công tắc gộp nợ ở màn riêng | Lặp lại lỗi của bản cũ | Đưa vào Settle up |
 
-Giao diện cũng không đạt ngay từ lần đầu. Tôi trả lại bản đầu của thẻ nhóm và icon, vì mỗi icon một màu và thẻ chưa đẹp.
+Giao diện cũng không đạt ngay từ lần đầu. Tôi trả lại thẻ nhóm và icon vì mỗi icon một màu, rồi yêu cầu làm lại cả giao diện vì bản đó đúng nhưng chưa có tính cách.
 
 ## 9. Có gì trong tay, và chưa biết gì
 
 **Đã có**
 
 - 45 màn hình trong Figma cho ba tính năng, gồm 28 trạng thái và edge case.
-- 37 component và 77 variables.
+- 41 component, 77 variables và 35 hình minh hoạ vẽ riêng.
 - Prototype SwiftUI chạy được trên iPhone giả lập.
 - Phần tính tiền có test tự động: 300 nhóm ngẫu nhiên, thanh toán theo cả hai cách, mọi người đều về 0.
 
 **Chưa biết**
 
+- Chưa rõ mọi người có tự hiểu “số mảnh là số người” hay không.
 - Chưa có ai ngoài dự án dùng thử. Chưa thể nói bản mới dễ hiểu hơn hay giúp trả tiền sớm hơn.
 - Card sorting mới có danh sách thẻ và nhóm dự kiến, nên IA vẫn là giả thuyết.
 - Audit dựa trên ảnh của bản 25.10.1. App Store đã lên bản 26.12.2.
@@ -122,7 +139,7 @@ Giao diện cũng không đạt ngay từ lần đầu. Tôi trả lại bản �
 
 ## 10. Điều tôi sẽ làm khác
 
-- **Thử với người dùng trước khi làm đẹp.** Màu đã đổi ba lần, icon đã làm lại một lần, còn câu hỏi quan trọng nhất vẫn chưa có người trả lời.
+- **Thử với người dùng trước khi làm đẹp.** Phần nhìn đã làm lại bốn lần, từ font, màu, icon tới cả bộ hình minh hoạ, còn câu hỏi quan trọng nhất vẫn chưa có người trả lời.
 - **Kiểm tra số trong wireframe trước khi xem bố cục.** Lỗi $5 thay vì $3 của AI trông hoàn toàn hợp lý cho tới khi cộng lại.
 - **Xem đủ nguồn rồi mới xếp ưu tiên.** Lần audit đầu chỉ xem 53 trên 65 flow. Xem hết thì có thêm 4 vấn đề, trong đó UX-08 lên thứ ba.
 
