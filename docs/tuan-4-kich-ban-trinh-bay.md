@@ -46,7 +46,7 @@ Quyết định đầu tiên. Đầu trang là một phép trừ: đã trả $11
 
 **Slide 9. Vì sao $106 thành $95 (1 phút)**
 
-Bạn nợ Khoa $106, nhưng chỉ phải trả $95. Bản cũ giải thích bằng video. Bản mới dùng chính các khoản nợ của bạn: trừ $8 Mai nợ bạn, trừ $3 Linh nợ bạn. Muốn hiểu sâu hơn thì so sánh hai cách trả: 3 lần hoặc 6 lần.
+Bạn nợ Khoa $106, nhưng chỉ phải trả $95. Bản cũ giải thích bằng video. Bản mới dùng chính các khoản nợ của bạn: trừ $8 Mai nợ bạn, trừ $3 Linh nợ bạn. Muốn so sánh thì bấm tab: 3 lần trả hoặc 6 lần. Tôi từng vẽ sơ đồ cho phần này, hai bản đều rối nên bỏ.
 
 **Slide 10. Thấy số dư mới trước khi lưu (1 phút)**
 
@@ -70,7 +70,7 @@ Tôi có 45 màn hình, design system và prototype. Phần tính tiền đã qu
 | Chưa có người dùng thử thì kết luận được gì? | Chỉ kết luận được là phép tính đúng và giao diện đủ trường hợp. Bước tiếp theo: 5 người dùng cả hai bản, hỏi “vì sao bạn nợ số này?”, mục tiêu ít nhất 4 người trả lời đúng. |
 | Vì sao không chọn bản giống sao kê? | Sao kê dò từng dòng dễ hơn với nhóm nhiều khoản. Trip line cho thấy số dư lên xuống ngay từ đầu trang. Danh sách bên dưới vẫn ghi số dư sau mỗi khoản, nên vẫn dò được. |
 | Nhóm có 200 khoản chi thì Trip line ra sao? | Gộp theo ngày hoặc tuần, giữ tối đa khoảng 12 bậc. Danh sách có dòng Earlier để tổng luôn khớp. Phần gộp theo tuần chưa thiết kế. |
-| Thêm nhiều chữ thế này có làm chậm người chỉ muốn trả nhanh? | Đó là cái giá tôi chấp nhận. Nút trả luôn cố định ở đáy, bấm ngay được mà không cần đọc. Cần đo thời gian khi thử. |
+| Thêm nhiều chữ thế này có làm chậm người chỉ muốn trả nhanh? | Đó là cái giá tôi chấp nhận. Khoản của bạn luôn ở đầu danh sách, bấm ngay được mà không cần đọc. Cần đo thời gian khi thử. |
 | Vì sao không để app chuyển tiền luôn? | Ngoài phạm vi: cần ngân hàng và khác nhau theo quốc gia. Tôi giữ mô hình hiện tại và sửa chỗ gây hiểu nhầm. |
 | AI làm bao nhiêu phần? | AI hỗ trợ audit, wireframe, dựng Figma và viết code. Phần của tôi là chọn hướng, đặt quy định, đánh giá và yêu cầu làm lại. Ví dụ: 13 lỗi của wireframe v1, và cả giao diện phải làm lại vì chưa có tính cách. |
 | Vì sao giữ màu của Splitwise mà không làm mới? | Dự án giữ nhận diện thương hiệu để người dùng cũ vẫn nhận ra app. Tôi đã thử bảng xanh dương rồi quay lại màu gốc. Cái giá là xanh lá có hai nghĩa, nên số tiền luôn có dấu hoặc chữ đi kèm. |

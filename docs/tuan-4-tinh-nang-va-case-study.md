@@ -35,7 +35,7 @@ Personas và User Journey Map chưa có, vì dự án chưa phỏng vấn ngư�
 
 | **Mã** | **Sản phẩm** | **Mô tả** | **Mục liên quan** |
 |---|---|---|---|
-| D4-01 | Thiết kế các tính năng phức tạp | 29 màn hình: 13 màn cho Thêm khoản chi, 16 màn cho Thanh toán; 12 component mới | B.1, C.1 |
+| D4-01 | Thiết kế các tính năng phức tạp | 29 màn hình: 13 màn cho Thêm khoản chi, 16 màn cho Thanh toán; 11 component mới | B.1, C.1 |
 | D4-02 | Case study | Bản dựng trong Figma và bản chữ [tuan-4-case-study.md](tuan-4-case-study.md) | B.2, C.2 |
 | D4-03 | Bài trình bày mock interview | 12 slide trong Figma và [kịch bản 15 phút kèm hỏi đáp](tuan-4-kich-ban-trinh-bay.md). Chưa tập và chưa mock interview | B.3, C.3 |
 
@@ -59,7 +59,7 @@ Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
 | UF-01 | Đưa design system về giao diện mới | Font, 19 màu gốc và 39 màu theo vai trò lấy từ icon và app Splitwise, 35 hình minh hoạ, ảnh chân dung; 16 màn của tuần 3 dựng lại theo | Mentee | Xong |
 | UF-02 | UI Thêm khoản chi | 5 màn happy path, 8 trạng thái và edge case | Mentee | Xong |
 | UF-03 | UI Thanh toán | 6 màn happy path, 10 trạng thái và edge case | Mentee | Xong |
-| UF-04 | Bổ sung component | 12 component, thêm vào mục 2 của tuần 3 | Mentee | Xong |
+| UF-04 | Bổ sung component | 11 component, thêm vào mục 2 của tuần 3 | Mentee | Xong |
 | UF-05 | Tự kiểm tra | Checklist mục C.4 | Mentee | Xong |
 | UF-06 | Review thiết kế | Tính nhất quán, logic, dùng đúng design system | Mentor | Chờ mentor |
 
@@ -77,7 +77,7 @@ Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
 | CS-01 | Hướng dẫn cấu trúc và cách kể | Bối cảnh, vấn đề, quá trình, kết quả, bài học | Mentor | Dùng gợi ý trong template |
 | CS-02 | Chọn nội dung | Một nguyên tắc và ba quyết định; bỏ phần đăng nhập, cài đặt và danh sách đầy đủ của tuần 1, 2 | Mentee | Xong |
 | CS-03 | Viết nội dung | Mỗi quyết định có vấn đề, lựa chọn, phương án đã loại và cái giá | Mentee | Xong |
-| CS-04 | Chuẩn bị hình ảnh | 3 cặp trước và sau, sơ đồ hai cách trả, màn hình chính, design system chọn lọc | Mentee | Xong |
+| CS-04 | Chuẩn bị hình ảnh | 3 cặp trước và sau, hai cách trả, màn hình chính, design system chọn lọc | Mentee | Xong |
 | CS-05 | Dựng case study | Khung 1440 trong Figma, dùng màu và component của dự án | Mentee | Xong |
 | CS-06 | Tự kiểm tra | Checklist mục C.5 | Mentee | Xong |
 | CS-07 | Review case study | Mạch kể, tính trung thực, cách nêu quyết định | Mentor | Chờ mentor |
@@ -136,16 +136,16 @@ Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
 | **Màn hình** | **Mã** | **Giải quyết** |
 |---|---|---|
 | 1. Trả ai, vì sao | BL-01, BL-02 | UX-02: −$106 + $8 + $3 = −$95, mỗi dòng có khoản chi đứng sau |
-| 2. So sánh hai cách trả | BL-03 | UX-02: 3 lần chuyển so với 6 lần, tổng của mỗi người không đổi |
+| 2. So sánh hai cách trả | BL-03 | UX-02: hai tab, 3 lần trả so với 6 lần, tổng của mỗi người không đổi |
 | 3. Ghi nhận | BL-04 | UX-04: câu “This only records a payment. No money moves.” nằm trên nút |
 | 4. Đã ghi | BL-05 | Chữ recorded, có Undo |
 | 5. Khoa kiểm tra tiền | BL-07 | Người nhận báo được là chưa nhận tiền |
-| So sánh: nợ gốc | BL-03 | Cùng tổng $95 dù phải trả $106 trước |
 
 **Thanh toán, trạng thái và edge case**
 
 | **Màn hình** | **Cách xử lý** |
 |---|---|
+| Hai cách trả bằng nhau | Không có gì để so sánh, nên không hiện tab |
 | Phải trả nhiều người | Chọn từng khoản, mỗi lần ghi một người |
 | Trả một phần | Trả $50, thấy còn $45 |
 | Trả nhiều hơn số nợ | Vẫn cho ghi, nói rõ Khoa sẽ nợ lại $5 |
@@ -164,7 +164,7 @@ Hai trường hợp “có khoản mới khi đang xem” và “mình là ngư�
 | **Nhóm** | **Component** |
 |---|---|
 | Thêm khoản chi | Amount card, Share chip, Balance preview, Person amount, Nav row, Tag |
-| Thanh toán | Amount line, Pay card, Payment map, Toggle row, Receipt card, Dialog |
+| Thanh toán | Amount line, Pay card, Toggle row, Receipt card, Dialog |
 
 **Khác với prototype.** Figma và prototype SwiftUI dùng cùng font, màu, hình minh hoạ và component, nhưng chưa giống nhau hoàn toàn:
 
@@ -172,7 +172,6 @@ Hai trường hợp “có khoản mới khi đang xem” và “mình là ngư�
 |---|---|---|
 | Có khoản mới khi đang xem Settle up | Có cảnh báo | Chưa có |
 | Xem cách chia của một khoản | Mở ngay trong danh sách | Mở màn chi tiết của khoản đó |
-| So sánh hai cách trả | Màn riêng “Who pays whom” | Sơ đồ và công tắc nằm ngay ở Settle up |
 
 ### 2. D4-02: Case study
 
@@ -204,7 +203,7 @@ Lời nói cho từng slide và phần hỏi đáp nằm ở [tuan-4-kich-ban-tr
 | Hiển thị đúng theo phân quyền | Đạt | Có góc nhìn của người nợ, người nhận và người được mời |
 | Các edge case đã nêu trong flow đều được thiết kế | Đạt | Thêm 5 trường hợp ngoài flow: đang lưu, lưu lỗi, trả nhiều hơn số nợ, ghi thanh toán khi mất mạng, không còn gì để trả |
 | Nội dung tiếng Anh, dữ liệu hợp lý, ngày “Nov 14” | Đạt | Số tiền cộng khớp với phần tính tiền của prototype |
-| Khung rộng 393 pt, dùng Auto Layout | Đạt | Màn dài thì kéo hết nội dung. Riêng Payment map đặt vị trí tự do vì là sơ đồ |
+| Khung rộng 393 pt, dùng Auto Layout | Đạt | Màn dài thì kéo hết nội dung. |
 | Đáp ứng DoD; component phát sinh đã thêm vào design system | Có vấn đề | Đã thêm component. DoD còn thiếu review của mentor |
 
 ### 5. Checklist case study

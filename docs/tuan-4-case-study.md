@@ -63,13 +63,13 @@ Từ đó dự án chỉ theo một nguyên tắc: **mọi con số về tiền 
 
 **Vấn đề.** Bạn nợ Khoa $106, nhưng app bảo trả $95. Splitwise giải thích việc gộp nợ bằng một video (UX-02).
 
-**Lựa chọn.** Màn Settle up cộng ra kết quả bằng nợ thật: nợ Khoa $106, trừ $8 Mai nợ bạn, trừ $3 Linh nợ bạn. Mở thêm một bước là thấy hai cách trả cạnh nhau: 3 lần chuyển hoặc 6 lần, tổng của mỗi người không đổi.
+**Lựa chọn.** Màn Settle up cộng ra kết quả bằng nợ thật: nợ Khoa $106, trừ $8 Mai nợ bạn, trừ $3 Linh nợ bạn. Hai tab ngay trên danh sách so sánh 3 lần trả với 6 lần. Bấm tab nào thì danh sách đổi theo, còn tổng của mỗi người không đổi.
 
 Câu “This only records a payment. No money moves.” nằm ngay trên nút, thay vì hiện sau khi đã lưu (UX-04).
 
-**Đã loại.** Bỏ hẳn việc gộp nợ. Cách này không cần giải thích, nhưng nhóm mẫu phải chuyển tiền gấp đôi số lần.
+**Đã loại.** Bỏ hẳn việc gộp nợ. Cách này không cần giải thích, nhưng nhóm mẫu phải chuyển tiền gấp đôi số lần. Tôi cũng bỏ sơ đồ ai trả ai sau hai bản vẽ, một bản mũi tên và một bản dải tiền: nhìn rối, mà danh sách đã nói đủ.
 
-**Cái giá.** Phải đọc nhiều hơn trước khi trả. Nút trả luôn nằm cố định ở đáy cho người đã tin con số.
+**Cái giá.** Phải đọc nhiều hơn trước khi trả. Khoản của bạn luôn ở đầu danh sách, nên người đã tin con số bấm vào là trả được ngay.
 
 ## 6. Quyết định 3: Thấy số dư mới trước khi lưu
 
@@ -123,8 +123,8 @@ Giao diện cũng không đạt ngay từ lần đầu. Tôi trả lại thẻ n
 
 **Đã có**
 
-- 45 màn hình trong Figma cho ba tính năng, gồm 28 trạng thái và edge case.
-- 41 component, 77 variables và 35 hình minh hoạ vẽ riêng.
+- 45 màn hình trong Figma cho ba tính năng, gồm 29 trạng thái và edge case.
+- 40 component, 77 variables và 35 hình minh hoạ vẽ riêng.
 - Prototype SwiftUI chạy được trên iPhone giả lập.
 - Phần tính tiền có test tự động: 300 nhóm ngẫu nhiên, thanh toán theo cả hai cách, mọi người đều về 0.
 

@@ -77,4 +77,5 @@ Hoi chọn cách H ngày 27/12/2026: bỏ hình, đổi bằng tab.
 
 - Chưa thử với người dùng. Việc mọi người có hiểu “số mảnh là số người” hay không: Cần kiểm chứng.
 - Figma: design system, 45 màn hình, case study và slide đã theo giao diện mới từ 27/12/2026. Bản Look B còn trong lịch sử phiên bản của file.
-- Ảnh chụp app trong Figma: có 31 màn của giao diện mới; 174 ảnh cũ chưa chụp lại.
+- Settle up hai tab đã có trong Figma: màn BL-02, BL-03, case study và slide. Component Payment map đã bỏ.
+- Ảnh chụp app trong Figma: có 33 màn của giao diện mới; 174 ảnh cũ chưa chụp lại.
