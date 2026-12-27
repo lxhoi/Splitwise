@@ -609,9 +609,11 @@ struct TripLine: View {
                         let top = step.balance > 0 ? ground - height : ground
                         Button { withAnimation(.snappy(duration: 0.2)) { selected = selected == step.id ? nil : step.id } } label: {
                             ZStack(alignment: .topLeading) {
-                                // Half a point wider, so no seam shows between two blocks.
+                                // A little wider, so two blocks share one outline.
                                 Rectangle().fill(selected == step.id ? Color.settle : step.balance > 0 ? .white : .ink)
-                                    .frame(width: width + 0.5, height: height).offset(y: top)
+                                    // The outline keeps white blocks clear on both greens.
+                                    .overlay { Rectangle().strokeBorder(Color.ink, lineWidth: 2.5) }
+                                    .frame(width: width + 1.25, height: height).offset(y: top)
                                 Art(step.art, size: icon).frame(width: width).offset(y: min(top, ground) - icon - 3)
                             }
                             .frame(width: width, height: box.size.height, alignment: .topLeading).contentShape(.rect)

@@ -30,9 +30,12 @@ Quy định Hoi đã đặt và quy ước rút từ tài liệu mẫu của d�
 ## Hướng thị giác đã chốt
 
 - Chỉ làm mới giao diện, không đổi brand identity của Splitwise: giữ icon, tên app và màu gốc. (Hoi yêu cầu ngày 2026-12-27)
-- Look B, Trip line (chốt ngày 2026-12-25): khối đậm có số dư lớn và biểu đồ bậc thang, thẻ khoản chi theo ngày.
-- Font: Plus Jakarta Sans. Màu: đúng màu thương hiệu của app Splitwise gốc (Hoi yêu cầu ngày 2026-12-26): khối số dư, link và icon #147965; nút chính và mục đang chọn #1D856B; Settle up màu cam #EC5600, chữ trắng 19 pt Bold; chữ màu than #373B3E; tím #7B46B8 chỉ dùng cho Pro. Token trong `docs/tuan-3-font-va-mau.md`.
-- Icon: không để mỗi icon một màu. Mọi ô icon (nhóm, danh mục, thanh toán) dùng chung icon đặc màu #147965 trên ô #CCF0E8. (Hoi yêu cầu ngày 2026-12-26)
+- Giao diện của app: “Cắt ra, khép lại” (Hoi yêu cầu giao diện mới ngày 2026-12-27; Look B, Trip line trước đó còn dùng trong Figma và case study). Chi tiết trong `docs/tuan-4-giao-dien-moi.md`.
+- Có tính cách và nhiều hình minh hoạ, cùng vibe với Gojek, Coinbase, Cash App. (Hoi yêu cầu ngày 2026-12-27)
+- Hình của nhóm bị cắt thành số mảnh bằng số người, góc 30° như icon Splitwise. Còn nợ thì hở, trả hết thì khép lại.
+- Font: Bricolage Grotesque ExtraBold cho tiêu đề, số tiền và nút; Hanken Grotesk cho phần để đọc.
+- Màu: lấy từ icon và app Splitwise gốc. Mảng lớn #1CC29F và #ACE4D6, chữ và nút chính #373B3F, Settle up cam #EC5600 với chữ trắng 19 pt đậm, link #147965, tím #7B46B8 chỉ dùng cho Pro.
+- Không để mỗi icon một màu (Hoi yêu cầu ngày 2026-12-26): mọi hình minh hoạ dùng chung năm màu, viền than, bóng 30°. Hình mới vẽ thêm trong `design/illustrations/draw.js`.
 
 ## Design system
 
