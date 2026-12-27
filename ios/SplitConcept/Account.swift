@@ -5,7 +5,8 @@ struct AccountView: View {
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     var body: some View {
-        Screen(title: "Account", root: true) {
+        Screen(title: "Account", field: .mist, root: true) {
+            SheetLead()
             VStack(alignment: .leading, spacing: 0) {
                 Button { router.push(.profile) } label: {
                     HStack(spacing: 14) {
@@ -56,7 +57,7 @@ struct AccountView: View {
                 }
                 .buttonStyle(.dangerous).padding(.top, 20)
             }
-            .padding(.horizontal, 20).padding(.top, 4)
+            .padding(.horizontal, 20).padding(.top, 20).sheetTop()
         }
     }
 }

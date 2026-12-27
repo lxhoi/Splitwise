@@ -129,7 +129,7 @@ struct WelcomeView: View {
 
     private var tour: some View {
         let pages = [("One piece for each person", "Start a group for a trip, a home or a dinner. Everyone in it sees the same expenses."),
-                     ("Every step is an expense", "See what each one did to your balance. White blocks are money you get back, dark ones are money you owe."),
+                     ("Every step is an expense", "White blocks are money you get back. Dark blocks are money you owe."),
                      ("Settle up, whole again", "One payment can cover several groups. When you are even, the pieces close.")]
         return VStack(alignment: .leading, spacing: 14) {
             HStack { Spacer(); Button("Skip") { store.start(profile) }.buttonStyle(.textLink(.ink)) }

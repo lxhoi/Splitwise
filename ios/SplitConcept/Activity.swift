@@ -7,7 +7,8 @@ struct ActivityView: View {
     @Environment(Router.self) private var router
     var body: some View {
         let events = store.data.events.filter { event in event.group == nil || store.groups.contains { $0.id == event.group } }.sorted { $0.date > $1.date }
-        Screen(title: "Activity", root: true) {
+        Screen(title: "Activity", field: .mist, root: true) {
+            SheetLead()
             VStack(alignment: .leading, spacing: 0) {
                 purchases
                 if events.isEmpty {
@@ -27,7 +28,7 @@ struct ActivityView: View {
                     if events.count > 10 && !all { Button("Show all \(events.count)") { withAnimation { all = true } }.buttonStyle(.quiet).padding(.top, 12) }
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 20).sheetTop()
         } trailing: {
             IconButton("magnifyingglass", "Search") { router.show(.search) }
         }

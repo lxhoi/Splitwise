@@ -573,13 +573,13 @@ struct EmptyState<Actions: View>: View {
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 0) {
-            Art(art, size: 156).frame(maxWidth: .infinity).padding(.vertical, 14).background(Color.mist)
+            Art(art, size: 156).frame(maxWidth: .infinity).padding(.vertical, 14).background(Color.mist, in: .rect(cornerRadius: 22)).padding(6)
             VStack(spacing: 8) {
                 Text(title).font(.face(26, .bold))
                 Text(text).font(.text).foregroundStyle(Color.muted)
                 VStack(spacing: 10) { actions }.padding(.top, 8)
             }
-            .padding(.horizontal, 20).padding(.vertical, 20)
+            .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 20)
         }
         .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity).cardShape(28)
     }
@@ -687,6 +687,8 @@ struct SheetTop: ViewModifier {
             .padding(.top, -Self.lap)
     }
 }
+/// The coloured strip a sheet starts over, on screens without a balance header.
+struct SheetLead: View { var body: some View { Color.mist.padding(.top, -900).frame(height: SheetTop.lap + 4) } }
 extension View { func sheetTop() -> some View { modifier(SheetTop()) } }
 
 /// A drawing on a coloured strip, for the top of a form.

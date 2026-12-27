@@ -144,6 +144,8 @@ private struct SheetHost<Content: View>: View {
             .background(Color.ground)
             .clipShape(.rect(topLeadingRadius: 32, topTrailingRadius: 32))
             .padding(.top, phone.top + 8)
+            // The keyboard is see-through, so the sheet has to continue under it.
+            .background { Color.ground.padding(.top, phone.top + 60).ignoresSafeArea(.keyboard, edges: .bottom) }
     }
 }
 
