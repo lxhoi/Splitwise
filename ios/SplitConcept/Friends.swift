@@ -11,7 +11,7 @@ struct FriendsView: View {
             OverallHeader()
             VStack(alignment: .leading, spacing: 16) {
                 if store.friends.isEmpty {
-                    EmptyState(art: "cheers", title: "Add your first friend", text: "Then you can split a bill in a few taps.") {
+                    EmptyState(art: "cheers", compact: true, title: "Add your first friend", text: "Then you can split a bill in a few taps.") {
                         Button("Add friend") { router.show(.addFriend) }.buttonStyle(.main)
                         Button("Scan a code") { router.show(.scan) }.buttonStyle(.quiet)
                     }

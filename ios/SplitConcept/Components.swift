@@ -568,20 +568,38 @@ struct Callout: View {
 
 struct EmptyState<Actions: View>: View {
     let art: String
+    /// Drawing beside the text, so the buttons stay above the tab bar under a tall header.
+    var compact = false
     let title: String
     let text: String
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 0) {
-            Art(art, size: 140).frame(maxWidth: .infinity).padding(.vertical, 8).background(art == "trip" ? Color.field : .mist, in: .rect(cornerRadius: 22)).padding(6)
-            VStack(spacing: 8) {
-                Text(title).font(.face(26, .bold))
-                Text(text).font(.text).foregroundStyle(Color.muted)
-                VStack(spacing: 10) { actions }.padding(.top, 8)
+            if compact {
+                HStack(spacing: 16) {
+                    Art(art, size: 104).padding(8).background(field, in: .rect(cornerRadius: 22))
+                    VStack(alignment: .leading, spacing: 4) { words(22) }.multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                .padding([.top, .leading], 6).padding(.trailing, 16)
+                VStack(spacing: 10) { actions }.padding(.horizontal, 16).padding(.vertical, 16)
+            } else {
+                Art(art, size: 140).frame(maxWidth: .infinity).padding(.vertical, 8).background(field, in: .rect(cornerRadius: 22)).padding(6)
+                VStack(spacing: 8) {
+                    words(26)
+                    VStack(spacing: 10) { actions }.padding(.top, 8)
+                }
+                .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 20)
             }
-            .padding(.horizontal, 20).padding(.top, 14).padding(.bottom, 20)
         }
         .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity).cardShape(28)
+    }
+
+    private var field: Color { art == "trip" ? .field : .mist }
+
+    @ViewBuilder private func words(_ size: CGFloat) -> some View {
+        Text(title).font(.face(size, .bold))
+        Text(text).font(.text).foregroundStyle(Color.muted)
     }
 }
 

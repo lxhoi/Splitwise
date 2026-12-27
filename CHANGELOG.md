@@ -6,6 +6,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- App: khi chưa có nhóm hoặc chưa có bạn bè, thẻ hướng dẫn gọn lại để nút tạo nhóm, thêm bạn không bị thanh tab che.
 - App có giao diện mới, “Cắt ra, khép lại”, theo yêu cầu của Hoi: chỉ giữ logo và màu thương hiệu Splitwise. Hình của mỗi nhóm bị cắt thành số mảnh bằng số người và khép lại khi trả hết. Đổi font, khối màu, thẻ nhóm, thanh tab, nút, màn trống, màn chào, màn trả tiền; Trip line vẽ thành bậc khối có hình của từng khoản chi. Thêm 35 hình minh hoạ vẽ riêng cho app. Reference và lý do ở `docs/tuan-4-giao-dien-moi.md`; quy định về hướng thị giác trong `CLAUDE.md` cập nhật theo.
 - Figma: thay 14 ảnh prototype theo bản app có hai phép tính mới, phóng to 4 màn edge case trong case study. Bảng khác biệt giữa Figma và prototype ở `docs/tuan-4-tinh-nang-va-case-study.md` cập nhật theo app hiện tại.
 - Màn nhóm có phép tính ngay dưới số dư, ví dụ “You paid $114.00 − your share $209.00”; bấm vào mở Summary. Settle up và màn ghi thanh toán có thẻ “Why $95.00?”: từng khoản nợ gốc cộng ra số phải trả, mỗi dòng mở ra các khoản chi tạo nên nó. Thẻ ẩn khi tắt Fewest payments. Có thêm test với 300 nhóm ngẫu nhiên.

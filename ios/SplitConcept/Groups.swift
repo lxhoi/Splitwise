@@ -33,7 +33,7 @@ struct GroupsView: View {
             OverallHeader()
             VStack(alignment: .leading, spacing: 16) {
                 if store.groups.isEmpty {
-                    EmptyState(art: "trip", title: "Start your first group", text: "Use a group for a trip, a home or anything you share.") {
+                    EmptyState(art: "trip", compact: true, title: "Start your first group", text: "Use a group for a trip, a home or anything you share.") {
                         Button("Create group") { router.show(.createGroup) }.buttonStyle(.main)
                     }
                     .padding(.horizontal, 20)
