@@ -25,7 +25,7 @@ Tuần 4 hoàn thiện hai tính năng phức tạp còn lại là Thêm khoản
 | IA đề xuất, audit đối thủ, insight và benchmarking ([tuần 2](tuan-2-define-look-feel.md)) | 2 | Lý do cho các quyết định |
 | User flow F1, F2 và Look B, Trip line | 2 | Đưa wireframe sang UI |
 | DoD và design system ([tuần 3](tuan-3-design-system.md)) | 3 | Dựng UI và chuẩn kiểm tra |
-| Giao diện mới [“Cắt ra, khép lại”](tuan-4-giao-dien-moi.md): font, mảng màu và 35 hình minh hoạ | 4 | Giao diện của mọi màn hình tuần 4 |
+| [Giao diện bản 3](tuan-4-giao-dien-ban-3.md), Hoi duyệt ngày 28/12/2026: nền trắng, 32 icon và 6 cảnh | 4 | Giao diện của mọi màn hình tuần 4 |
 | Wireframe AI v2 cho F1, F2 | 3 | Đầu vào để thiết kế UI |
 | Tính năng “Kiểm tra số dư và sửa khoản sai” | 3 | Phần giải pháp của case study |
 
@@ -35,7 +35,7 @@ Personas và User Journey Map chưa có, vì dự án chưa phỏng vấn ngư�
 
 | **Mã** | **Sản phẩm** | **Mô tả** | **Mục liên quan** |
 |---|---|---|---|
-| D4-01 | Thiết kế các tính năng phức tạp | 29 màn hình: 13 màn cho Thêm khoản chi, 16 màn cho Thanh toán; 11 component mới | B.1, C.1 |
+| D4-01 | Thiết kế các tính năng phức tạp | 29 màn hình: 13 màn cho Thêm khoản chi, 16 màn cho Thanh toán; 16 component mới | B.1, C.1 |
 | D4-02 | Case study | Bản dựng trong Figma và bản chữ [tuan-4-case-study.md](tuan-4-case-study.md) | B.2, C.2 |
 | D4-03 | Bài trình bày mock interview | 12 slide trong Figma và [kịch bản 15 phút kèm hỏi đáp](tuan-4-kich-ban-trinh-bay.md). Chưa tập và chưa mock interview | B.3, C.3 |
 
@@ -50,16 +50,16 @@ Personas và User Journey Map chưa có, vì dự án chưa phỏng vấn ngư�
 
 ## B. Task list
 
-Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
+Cột Trạng thái ghi đúng tình hình ngày 28/12/2026.
 
 ### 1. Hoàn thiện thiết kế các tính năng phức tạp
 
 | **Mã** | **Công việc** | **Mô tả** | **Thực hiện** | **Trạng thái** |
 |---|---|---|---|---|
-| UF-01 | Đưa design system về giao diện mới | Font, 19 màu gốc và 39 màu theo vai trò lấy từ icon và app Splitwise, 35 hình minh hoạ, ảnh chân dung; 16 màn của tuần 3 dựng lại theo | Mentee | Xong |
+| UF-01 | Đưa design system về giao diện mới | Font, 22 màu gốc và 42 màu theo vai trò, 32 icon và 6 cảnh, ảnh chân dung; 16 màn của tuần 3 dựng lại theo | Mentee | Xong |
 | UF-02 | UI Thêm khoản chi | 5 màn happy path, 8 trạng thái và edge case | Mentee | Xong |
 | UF-03 | UI Thanh toán | 6 màn happy path, 10 trạng thái và edge case | Mentee | Xong |
-| UF-04 | Bổ sung component | 11 component, thêm vào mục 2 của tuần 3 | Mentee | Xong |
+| UF-04 | Bổ sung component | 16 component, thêm vào mục 2 của tuần 3 | Mentee | Xong |
 | UF-05 | Tự kiểm tra | Checklist mục C.4 | Mentee | Xong |
 | UF-06 | Review thiết kế | Tính nhất quán, logic, dùng đúng design system | Mentor | Chờ mentor |
 
@@ -112,11 +112,11 @@ Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
 
 | **Màn hình** | **Mã** | **Giải quyết** |
 |---|---|---|
-| 1. Mở form | EX-01 | UX-03: số tiền, người trả và người chia ở cùng một màn hình |
+| 1. Mở form | EX-01 | UX-03: số tiền, người trả, người chia và bàn phím số ở cùng một màn hình |
 | 2. Chia đều, thấy kết quả | EX-02, EX-04 | Thấy phần từng người và số dư −$95 thành −$59 trước khi lưu |
 | 3. Đổi người trả | EX-03 | Chọn xong quay lại form; có lối cho khoản do nhiều người trả |
-| 4. Chia theo số tiền | EX-05 | Cách chia có tên bằng chữ, báo khi đã cộng đủ |
-| 5. Đã lưu | EX-13 | Trip line có thêm một khối, Undo trong 6 giây |
+| 4. Chia theo số tiền | EX-05 | Một câu dưới tab nói cách chia nghĩa là gì, báo khi đã cộng đủ |
+| 5. Đã lưu | EX-13 | Trip line có thêm một bậc, Undo trong 6 giây |
 
 **Thêm khoản chi, trạng thái và edge case**
 
@@ -135,7 +135,7 @@ Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
 
 | **Màn hình** | **Mã** | **Giải quyết** |
 |---|---|---|
-| 1. Trả ai, vì sao | BL-01, BL-02 | UX-02: −$106 + $8 + $3 = −$95, mỗi dòng có khoản chi đứng sau |
+| 1. Trả ai, vì sao | BL-01, BL-02 | UX-02: −$106 + $8 + $3 = −$95, bấm từng dòng để xem khoản chi đứng sau |
 | 2. So sánh hai cách trả | BL-03 | UX-02: hai tab, 3 lần trả so với 6 lần, tổng của mỗi người không đổi |
 | 3. Ghi nhận | BL-04 | UX-04: câu “This only records a payment. No money moves.” nằm trên nút |
 | 4. Đã ghi | BL-05 | Chữ recorded, có Undo |
@@ -152,7 +152,7 @@ Cột Trạng thái ghi đúng tình hình ngày 26/12/2026.
 | Nợ cả trong và ngoài nhóm | $200 − $20 = $180, ghi thành một dòng (UX-08) |
 | Hai người cùng ghi | Hỏi có phải cùng một lần trả không; nút an toàn nằm trên |
 | Có khoản mới khi đang xem | Báo số đổi từ $95 thành $100 và vì sao, trước khi cho bấm |
-| Mình là người được nợ | Không có nút trả; có Remind và Record received (UX-10) |
+| Mình là người được nợ | Không có nút trả; có Record money và Remind (UX-10) |
 | Ghi khi mất mạng | Lưu trên máy, nói rõ người nhận chưa thấy |
 | Chưa nhận được tiền | Nói số dư sẽ quay lại bao nhiêu trước khi xóa |
 | Không còn gì để trả | Không hiện nút trả tiền |
@@ -163,8 +163,8 @@ Hai trường hợp “có khoản mới khi đang xem” và “mình là ngư�
 
 | **Nhóm** | **Component** |
 |---|---|
-| Thêm khoản chi | Amount card, Share chip, Balance preview, Person amount, Nav row, Tag |
-| Thanh toán | Amount line, Pay card, Toggle row, Receipt card, Dialog |
+| Thêm khoản chi | Amount entry, Balance line, Share chip, Item row, Split tabs, Person amount, Number pad, Nav row, Tag |
+| Thanh toán | Amount line, Pay head, Receipt, Entry head, Promo, Toggle row, Dialog |
 
 **Khác với prototype.** Figma và prototype SwiftUI dùng cùng font, màu, hình minh hoạ và component, nhưng chưa giống nhau hoàn toàn:
 
@@ -172,6 +172,7 @@ Hai trường hợp “có khoản mới khi đang xem” và “mình là ngư�
 |---|---|---|
 | Có khoản mới khi đang xem Settle up | Có cảnh báo | Chưa có |
 | Xem cách chia của một khoản | Mở ngay trong danh sách | Mở màn chi tiết của khoản đó |
+| Nút Save khi còn thiếu thông tin | Bị khóa, có câu nói còn thiếu gì | Vẫn bấm được, bấm rồi mới báo lỗi |
 
 ### 2. D4-02: Case study
 

@@ -42,7 +42,7 @@ Tôi dùng AI vẽ wireframe rồi tự chấm theo checklist, ra 13 lỗi. Lỗ
 
 **Slide 8. Mỗi khoản chi là một bậc (1 phút 15 giây)**
 
-Quyết định đầu tiên. Đầu trang là một phép trừ: đã trả $114, trừ phần của mình $209. Mỗi khối bên dưới là số dư sau một khoản chi, có hình của khoản đó. Đề xuất đầu của dự án là một bản giống sao kê, dò từng dòng dễ hơn. Hướng được chọn là các bậc. Chiếc vali cũng kể chuyện này: 4 người thì cắt làm 4, trả hết thì khép lại. Cái giá là nhóm nhiều hơn 12 khoản phải gộp theo ngày.
+Quyết định đầu tiên. Đầu trang là một phép trừ: đã trả $114, trừ phần của mình $209. Mỗi bậc bên dưới là số dư sau một khoản chi; dưới vạch chấm là đang nợ. Đề xuất đầu của dự án là một bản giống sao kê, dò từng dòng dễ hơn. Hướng được chọn là các bậc. Chiếc vali cũng kể chuyện này: 4 người thì cắt làm 4, trả hết thì khép lại. Cái giá là nhóm nhiều hơn 12 khoản phải gộp theo ngày.
 
 **Slide 9. Vì sao $106 thành $95 (1 phút)**
 
@@ -70,11 +70,11 @@ Tôi có 45 màn hình, design system và prototype. Phần tính tiền đã qu
 | Chưa có người dùng thử thì kết luận được gì? | Chỉ kết luận được là phép tính đúng và giao diện đủ trường hợp. Bước tiếp theo: 5 người dùng cả hai bản, hỏi “vì sao bạn nợ số này?”, mục tiêu ít nhất 4 người trả lời đúng. |
 | Vì sao không chọn bản giống sao kê? | Sao kê dò từng dòng dễ hơn với nhóm nhiều khoản. Trip line cho thấy số dư lên xuống ngay từ đầu trang. Danh sách bên dưới vẫn ghi số dư sau mỗi khoản, nên vẫn dò được. |
 | Nhóm có 200 khoản chi thì Trip line ra sao? | Gộp theo ngày hoặc tuần, giữ tối đa khoảng 12 bậc. Danh sách có dòng Earlier để tổng luôn khớp. Phần gộp theo tuần chưa thiết kế. |
-| Thêm nhiều chữ thế này có làm chậm người chỉ muốn trả nhanh? | Đó là cái giá tôi chấp nhận. Khoản của bạn luôn ở đầu danh sách, bấm ngay được mà không cần đọc. Cần đo thời gian khi thử. |
+| Thêm nhiều chữ thế này có làm chậm người chỉ muốn trả nhanh? | Nút “Pay Khoa $95.00” luôn ghim ở đáy, bấm ngay được mà không cần đọc phần giải thích. Cần đo thời gian khi thử. |
 | Vì sao không để app chuyển tiền luôn? | Ngoài phạm vi: cần ngân hàng và khác nhau theo quốc gia. Tôi giữ mô hình hiện tại và sửa chỗ gây hiểu nhầm. |
 | AI làm bao nhiêu phần? | AI hỗ trợ audit, wireframe, dựng Figma và viết code. Phần của tôi là chọn hướng, đặt quy định, đánh giá và yêu cầu làm lại. Ví dụ: 13 lỗi của wireframe v1, và cả giao diện phải làm lại vì chưa có tính cách. |
 | Vì sao giữ màu của Splitwise mà không làm mới? | Dự án giữ nhận diện thương hiệu để người dùng cũ vẫn nhận ra app. Tôi đã thử bảng xanh dương rồi quay lại màu gốc. Cái giá là xanh lá có hai nghĩa, nên số tiền luôn có dấu hoặc chữ đi kèm. |
-| Hình minh hoạ nhiều thế có làm rối phần số không? | Hình mang thông tin: số mảnh là số người, khe hở là còn nợ. Cả bộ dùng chung năm màu, và chữ, số vẫn nói đủ. Tôi chưa biết người dùng có tự hiểu ý này không, nên sẽ hỏi khi thử. |
+| Hình minh hoạ nhiều thế có làm rối phần số không? | Hình mang thông tin: số mảnh là số người, khe hở là còn nợ. Bản trước đúng là lấn phần số, nên bản này bỏ khối màu và viền đậm, chỉ giữ hình trên nền trắng. Chữ và số vẫn nói đủ. Tôi chưa biết người dùng có tự hiểu ý này không, nên sẽ hỏi khi thử. |
 | Có thêm hai tuần thì bạn làm gì? | Thử với 5 người, chạy card sorting 15 người, rồi mới thiết kế chia theo phần trăm và nhiều loại tiền. |
 
 ## 3. Trước buổi mock interview
