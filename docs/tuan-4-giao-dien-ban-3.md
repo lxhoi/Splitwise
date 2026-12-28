@@ -53,4 +53,4 @@ Bản “Cắt ra, khép lại” có khối màu lớn, thẻ và viền than d
 ## 6. Còn lại
 
 - Người dùng có hiểu “số mảnh là số người” hay không: Cần kiểm chứng.
-- Case study trên bryan-le đã theo bản này. Figma: chưa cập nhật.
+- Case study trên bryan-le đã theo bản này. File Figma cũng vậy, cập nhật ngày 28/12/2026.

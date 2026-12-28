@@ -11,6 +11,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 - App: vali chỉ khép lại sau khi đóng màn Payment recorded, nên nhìn thấy được; thông báo “Expense saved” không che khoản vừa thêm; dòng số dư ở Add expense đứng yên khi lưu xong.
 - Trang case study Splitwise trên bryan-le theo giao diện bản 3: video bìa, 3 clip, ảnh màn hình, phần giao diện và design system.
 - Thêm `docs/tuan-4-giao-dien-ban-3.md`, cập nhật hướng thị giác trong `CLAUDE.md`.
+- Figma theo giao diện bản 3, theo yêu cầu của Hoi: design system có 48 component, 85 variables, 18 text style cho app, 32 icon và 6 cảnh, 33 icon đường; dựng lại 45 màn hình của tuần 3 và tuần 4, khung case study và 12 slide; trang “Màn hình app prototype” có 38 ảnh mới ở phần đầu. Tài liệu tuần 3, tuần 4, case study và kịch bản trình bày cập nhật theo.
 
 ## 2026-12-27
 
