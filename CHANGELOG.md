@@ -14,6 +14,7 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Sửa
 
+- Tuần 2, card sorting: “Tìm khoản chi cũ” (ST-04) chuyển từ Tổng kết sang Khoản chi, “Cách chia mặc định” (SE-G4) chuyển từ Khoản chi sang Nhóm, trong Group info. Hoi đã duyệt. Nhóm có 14 thẻ, Tổng kết còn 5, Khoản chi vẫn 20. Đây là bản xếp nội bộ, chưa kiểm chứng với người dùng.
 - App có giao diện bản 3, sau khi Hoi duyệt cả hình và UI: nền trắng, danh sách không có thẻ bao, tab gạch chân, ô tìm kiếm ở đầu trang, Settle up và Add expense ghim trên thanh tab, biểu đồ số dư dạng bậc trên nền chấm, Add expense có bàn phím số riêng. Tính năng và phép tính giữ nguyên.
 - Thay toàn bộ hình trong app: 32 icon và 6 cảnh dựng bằng Blender, mã ở `design/illustrations`. Bỏ `draw.js`.
 - App: vali chỉ khép lại sau khi đóng màn Payment recorded, nên nhìn thấy được; thông báo “Expense saved” không che khoản vừa thêm; dòng số dư ở Add expense đứng yên khi lưu xong.
