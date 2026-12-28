@@ -635,14 +635,14 @@ struct Callout: View {
 
 struct EmptyState<Actions: View>: View {
     let art: String
-    /// Shows a wide scene in place of a small picture.
+    /// Shows the wide scene of floating things in place of a small picture.
     var scene = false
     let title: String
     let text: String
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 0) {
-            if scene { Scenery(art, height: 230).clipShape(.rect(cornerRadius: 22)) } else { Art(art, size: 128) }
+            if scene { FloatingScene(height: 230).clipShape(.rect(cornerRadius: 22)) } else { Art(art, size: 128) }
             VStack(spacing: 6) {
                 Text(title).font(.face(24, .bold)).accessibilityAddTraits(.isHeader)
                 Text(text).font(.text).foregroundStyle(Color.muted)

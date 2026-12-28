@@ -30,6 +30,11 @@ struct CutArt: View {
     /// How many people share it. More than six pieces would be too thin to read.
     let people: Int
     let open: Bool
+    /// Set on the overall balance: the picture is whole when this tab opens, then gets cut in front of you.
+    var tab: Tab?
+    /// How far the cut has run, and whether its line still shows.
+    @State private var cut: CGFloat = 0
+    @State private var line = true
     /// What is on screen. It waits behind a sheet, so you see the pieces close when the sheet is gone.
     @State private var shown: Bool?
     @Environment(Router.self) private var router
@@ -38,7 +43,7 @@ struct CutArt: View {
     private static let gap: CGFloat = 0.07, side: CGFloat = 0.022
 
     var body: some View {
-        let pieces = min(max(people, 1), 6), open = shown ?? open
+        let pieces = min(max(people, 1), 6), open = shown ?? (cutsLive ? false : open)
         ZStack {
             ForEach(0..<pieces, id: \.self) { index in
                 ZStack {
@@ -48,14 +53,18 @@ struct CutArt: View {
                 }
                 .offset(open ? shift(index, pieces) : .zero)
             }
-            // Covers the hairlines between closed pieces.
-            Art(name, size: size).opacity(open ? 0 : 1)
+            // Covers the hairlines between closed pieces. It goes at once on opening, or a whole picture would linger over the pieces.
+            Art(name, size: size).opacity(open ? 0 : 1).animation(still || open ? nil : .bouncy(duration: 0.6), value: open)
         }
         .scaleEffect(open ? 1 / (1 + CGFloat(pieces - 1) * Self.gap) : 1)
         .frame(width: size, height: size)
-        .animation(still ? nil : .bouncy(duration: 0.6), value: open)
+        .animation(still ? nil : cutsLive ? .spring(duration: 0.55, bounce: 0.22) : .bouncy(duration: 0.6), value: open)
+        .overlay {
+            if cutsLive { CutLines(count: pieces).trim(from: 0, to: cut).stroke(Color.ground, style: .init(lineWidth: 2.5, lineCap: .round)).opacity(line ? 1 : 0) }
+        }
         .accessibilityHidden(true)
-        .onAppear { shown = self.open }
+        .onAppear { if !cutsLive { shown = self.open } }
+        .task(id: Cue(here: tab == router.tab, still: still)) { await play() }
         .onChange(of: self.open) { if router.covers.isEmpty { shown = self.open } }
         .onChange(of: router.covers.isEmpty) { _, clear in
             guard clear, shown != self.open else { return }
@@ -63,11 +72,45 @@ struct CutArt: View {
         }
     }
 
+    private struct Cue: Equatable { let here: Bool, still: Bool }
+    private var cutsLive: Bool { tab != nil && !still }
+
+    /// Whole, then the cut runs across, then the pieces come apart.
+    private func play() async {
+        guard let tab else { return }
+        guard !still else { shown = open; return }
+        var reset = Transaction(); reset.disablesAnimations = true
+        withTransaction(reset) { shown = false; cut = 0; line = true }
+        guard tab == router.tab, open else { return }
+        do {
+            try await Task.sleep(for: .seconds(0.55))
+            withAnimation(.easeInOut(duration: 0.3)) { cut = 1 }
+            try await Task.sleep(for: .seconds(0.3))
+        } catch { return }
+        shown = open
+        withAnimation(.easeOut(duration: 0.2)) { line = false }
+    }
+
     private func shift(_ index: Int, _ count: Int) -> CGSize {
         let step = CGFloat(index) - CGFloat(count - 1) / 2
         // Sideways moves follow the cut, so every gap stays the same width.
         let slide = (index.isMultiple(of: 2) ? -1 : 1) * size * 0.03
         return CGSize(width: slide, height: step * size * Self.gap - slide * tan(.pi / 6))
+    }
+
+    /// Where the cuts run, from lower left to upper right.
+    private struct CutLines: Shape {
+        let count: Int
+        func path(in rect: CGRect) -> Path {
+            let half = rect.width * 0.48, rise = half * tan(.pi / 6)
+            return Path { path in
+                for cut in 1..<max(count, 2) {
+                    let y = rect.midY + (CGFloat(cut) - CGFloat(count) / 2) * rect.height * 0.8 / CGFloat(count)
+                    path.move(to: CGPoint(x: rect.midX - half, y: y + rise))
+                    path.addLine(to: CGPoint(x: rect.midX + half, y: y - rise))
+                }
+            }
+        }
     }
 
     /// One band of the picture. The cuts rise at 30°, like the facets in the Splitwise icon.
@@ -91,6 +134,175 @@ struct CutArt: View {
                 path.addLine(to: CGPoint(x: left, y: bottom + rise / 2))
                 path.closeSubpath()
             }
+        }
+    }
+}
+
+/// The things you share, floating in the air. They drift gently on their own, and harder while the page is being scrolled.
+struct FloatingScene: View {
+    let height: CGFloat
+    @State private var drift = Drift()
+    @Environment(Router.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    private struct Thing: Identifiable {
+        let id: String
+        /// The middle of the thing in the picture, so it turns around itself.
+        let middle: UnitPoint
+        /// Things closer to you move more.
+        let depth: Double
+        let period: Double
+        let start: Double
+    }
+    /// From back to front.
+    private static let things = [
+        Thing(id: "suitcase", middle: UnitPoint(x: 0.48, y: 0.46), depth: 0.7, period: 5.6, start: 0),
+        Thing(id: "coin", middle: UnitPoint(x: 0.77, y: 0.24), depth: 1.15, period: 3.7, start: 2.1),
+        Thing(id: "pin", middle: UnitPoint(x: 0.17, y: 0.33), depth: 1, period: 4.6, start: 4),
+        Thing(id: "cup", middle: UnitPoint(x: 0.20, y: 0.74), depth: 0.95, period: 4.1, start: 1.2),
+        Thing(id: "ticket", middle: UnitPoint(x: 0.72, y: 0.69), depth: 1.1, period: 5, start: 5.2),
+    ]
+
+    var body: some View {
+        let paused = still || router.tab != .groups || !router.covers.isEmpty || !router.stack(.groups).isEmpty
+        Color.clear.frame(maxWidth: .infinity).frame(height: height)
+            .overlay {
+                TimelineView(.animation(paused: paused)) { context in
+                    let _ = drift.step(to: context.date, still: still)
+                    ZStack {
+                        layer("back")
+                        ForEach(Self.things) { thing in
+                            let turn = drift.phase / thing.period * 2 * .pi + thing.start
+                            layer(thing.id)
+                                .rotationEffect(.degrees(still ? 0 : cos(turn * 0.8) * drift.tilt * thing.depth), anchor: thing.middle)
+                                .offset(x: still ? 0 : cos(turn * 0.6) * drift.reach * 0.35 * thing.depth, y: still ? 0 : sin(turn) * drift.reach * thing.depth + drift.trail * thing.depth)
+                        }
+                    }
+                }
+            }
+            .clipped()
+            .accessibilityHidden(true)
+            .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { old, new in drift.moved(by: new - old) }
+    }
+
+    private func layer(_ name: String) -> some View { Image(decorative: "Art/start-" + name).resizable().scaledToFill() }
+
+    /// Keeps the motion continuous: scrolling speeds the drift up and widens it, then both ease back.
+    private final class Drift {
+        private(set) var phase = 0.0
+        /// How far the things trail behind the page, in points.
+        private(set) var trail = 0.0
+        private var stir = 0.0, target = 0.0, speed = 0.0
+        private var last: Date?, moved: Date?
+
+        var reach: Double { 4 + 9 * stir }
+        var tilt: Double { 1.2 + 3.8 * stir }
+
+        func moved(by distance: CGFloat) {
+            let now = Date.now
+            defer { moved = now }
+            // The first move after a rest has no time to measure against.
+            guard let moved, now.timeIntervalSince(moved) < 0.1 else { return }
+            speed += (Double(distance) / max(now.timeIntervalSince(moved), 1 / 120) - speed) * 0.4
+            target = max(target, min(abs(speed) / 1200, 1))
+        }
+
+        func step(to now: Date, still: Bool) {
+            defer { last = now }
+            guard !still, let last else { return }
+            let time = min(max(now.timeIntervalSince(last), 0), 1 / 20)
+            target *= exp(-time / 0.9)
+            speed *= exp(-time / 0.12)
+            stir += (target - stir) * (1 - exp(-time / 0.12))
+            trail += (min(max(-speed * 0.014, -16), 16) - trail) * (1 - exp(-time / 0.13))
+            phase += time * (1 + 1.4 * stir)
+        }
+    }
+}
+
+/// The picture of a group type. Each tap plays a short move that suits the thing, once.
+struct KindArt: View {
+    let kind: Group.Kind
+    let size: CGFloat
+    /// Goes up by one with each tap.
+    let plays: Int
+    @Environment(\.accessibilityReduceMotion) private var still
+
+    /// Moves are parts of the size, turns are degrees.
+    private struct Pose { var lift = 0.0, slide = 0.0, turn = 0.0, stretch = 1.0 }
+
+    var body: some View {
+        ZStack {
+            switch kind {
+            case .trip: trip
+            case .home: home
+            case .couple: couple
+            case .other: other
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+
+    private var trigger: Int { still ? 0 : plays }
+    private func part(_ name: String) -> some View { Art(kind.art + "-" + name, size: size) }
+
+    /// The handle comes out, the case is tipped onto its wheels and pulled, then it stands up again.
+    private var trip: some View {
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+            ZStack {
+                part("handle").offset(y: -pose.lift * size)
+                part("body")
+            }
+            .rotationEffect(.degrees(pose.turn), anchor: UnitPoint(x: 0.68, y: 0.94)).offset(x: pose.slide * size)
+        } keyframes: { _ in
+            KeyframeTrack(\.lift) { CubicKeyframe(0.1, duration: 0.22); LinearKeyframe(0.1, duration: 0.62); CubicKeyframe(0, duration: 0.24) }
+            KeyframeTrack(\.turn) { LinearKeyframe(0, duration: 0.16); CubicKeyframe(11, duration: 0.24); LinearKeyframe(11, duration: 0.26); SpringKeyframe(0, duration: 0.5, spring: .init(duration: 0.4, bounce: 0.2)) }
+            KeyframeTrack(\.slide) { LinearKeyframe(0, duration: 0.24); CubicKeyframe(0.09, duration: 0.34); CubicKeyframe(0, duration: 0.44) }
+        }
+    }
+
+    /// The roof lifts, then settles back on the walls.
+    private var home: some View {
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+            ZStack {
+                part("base").scaleEffect(y: pose.stretch, anchor: .bottom)
+                part("roof").rotationEffect(.degrees(pose.turn)).offset(y: -pose.lift * size)
+            }
+        } keyframes: { _ in
+            KeyframeTrack(\.lift) { CubicKeyframe(0.13, duration: 0.28); LinearKeyframe(0.13, duration: 0.1); CubicKeyframe(-0.025, duration: 0.2); SpringKeyframe(0, duration: 0.35, spring: .init(duration: 0.3, bounce: 0.15)) }
+            KeyframeTrack(\.turn) { CubicKeyframe(-5, duration: 0.28); LinearKeyframe(-5, duration: 0.1); CubicKeyframe(0, duration: 0.2) }
+            KeyframeTrack(\.stretch) { LinearKeyframe(1, duration: 0.54); CubicKeyframe(0.955, duration: 0.07); SpringKeyframe(1, duration: 0.35, spring: .init(duration: 0.3, bounce: 0.15)) }
+        }
+    }
+
+    /// The two hearts come together and beat twice.
+    private var couple: some View {
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+            ZStack {
+                part("green").scaleEffect(pose.stretch, anchor: UnitPoint(x: 0.34, y: 0.42)).offset(x: pose.slide * size, y: pose.lift * size)
+                part("orange").scaleEffect(pose.stretch, anchor: UnitPoint(x: 0.71, y: 0.65)).offset(x: -pose.slide * size, y: -pose.lift * size)
+            }
+        } keyframes: { _ in
+            KeyframeTrack(\.slide) { CubicKeyframe(0.055, duration: 0.24); LinearKeyframe(0.055, duration: 0.56); CubicKeyframe(0, duration: 0.3) }
+            KeyframeTrack(\.lift) { CubicKeyframe(0.03, duration: 0.24); LinearKeyframe(0.03, duration: 0.56); CubicKeyframe(0, duration: 0.3) }
+            KeyframeTrack(\.stretch) { LinearKeyframe(1, duration: 0.2); CubicKeyframe(1.09, duration: 0.13); CubicKeyframe(1, duration: 0.17); CubicKeyframe(1.07, duration: 0.13); CubicKeyframe(1, duration: 0.2) }
+        }
+    }
+
+    /// A gust: the flag swings around its pole and the tent gives a little.
+    private var other: some View {
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+            ZStack {
+                part("body")
+                part("flag").rotation3DEffect(.degrees(pose.turn), axis: (x: 0, y: 1, z: 0), anchor: UnitPoint(x: 0.467, y: 0.16), perspective: 0.3)
+            }
+            .scaleEffect(x: 1, y: pose.stretch, anchor: UnitPoint(x: 0.5, y: 0.88))
+            .transformEffect(CGAffineTransform(a: 1, b: 0, c: -pose.slide, d: 1, tx: pose.slide * size * 0.88, ty: 0))
+        } keyframes: { _ in
+            KeyframeTrack(\.turn) { CubicKeyframe(62, duration: 0.18); CubicKeyframe(-28, duration: 0.2); CubicKeyframe(48, duration: 0.2); CubicKeyframe(-16, duration: 0.22); CubicKeyframe(0, duration: 0.25) }
+            KeyframeTrack(\.slide) { CubicKeyframe(0.07, duration: 0.24); CubicKeyframe(-0.03, duration: 0.26); CubicKeyframe(0.02, duration: 0.24); CubicKeyframe(0, duration: 0.26) }
+            KeyframeTrack(\.stretch) { CubicKeyframe(0.965, duration: 0.24); CubicKeyframe(1.015, duration: 0.26); CubicKeyframe(1, duration: 0.3) }
         }
     }
 }

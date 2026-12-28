@@ -37,7 +37,7 @@ struct GroupsView: View {
 
     var body: some View {
         Screen(title: "Groups", root: true, search: true) {
-            OverallHeader()
+            OverallHeader(tab: .groups)
             VStack(alignment: .leading, spacing: 0) {
                 if let step { Button { router.show(.pay(from: Store.me, to: step.to, group: step.group)) } label: { Promo(title: step.title, text: step.text, art: "cat-payment") }.buttonStyle(.plain).padding(.horizontal, -4).padding(.top, 12) }
                 Break().padding(.top, 18).padding(.bottom, 8)
@@ -94,6 +94,8 @@ struct GroupsView: View {
 
 /// Overall balance, then both directions behind it.
 struct OverallHeader: View {
+    /// The tab it sits on. Its pizza is cut each time you open that tab.
+    let tab: Tab
     @Environment(Store.self) private var store
     @Environment(Router.self) private var router
     var body: some View {
@@ -104,7 +106,7 @@ struct OverallHeader: View {
         VStack(alignment: .leading, spacing: 4) {
             BalanceHeader(label: purse[main] ?? 0 < 0 ? "You owe" : purse.isEmpty ? "Overall" : "You get back", purse: purse.filter { $0.key == main }, signed: false,
                           notes: rest.map { "\($0.value < 0 ? "and you owe" : "and you get back") \(Money.plain($0.value, $0.key))" }) {
-                CutArt(name: "pizza", size: 132, people: max(open, 2), open: !purse.isEmpty)
+                CutArt(name: "pizza", size: 132, people: max(open, 2), open: !purse.isEmpty, tab: tab)
             } below: { EmptyView() }
             if let sides = sides(purse) {
                 side("You owe", "arrow.up", sides.owe, sides.code)
@@ -451,6 +453,8 @@ struct GroupEditor: View {
     let original: Group?
     @State private var group: Group
     @State private var dates: Bool
+    /// How many times each type was tapped. Each tap plays that picture once.
+    @State private var plays: [Group.Kind: Int] = [:]
     @State private var alert: String
     @State private var tried = false
     @State private var picking = 0
@@ -482,8 +486,8 @@ struct GroupEditor: View {
             HStack(spacing: 8) {
                 ForEach(Group.Kind.allCases, id: \.self) { kind in
                     let on = group.kind == kind
-                    Button { withAnimation(.snappy(duration: 0.2)) { group.kind = kind } } label: {
-                        VStack(spacing: 2) { Art(kind.art, size: 60); Text(kind.rawValue).font(.face(14, .semibold)) }
+                    Button { withAnimation(.snappy(duration: 0.2)) { group.kind = kind }; plays[kind, default: 0] += 1 } label: {
+                        VStack(spacing: 2) { KindArt(kind: kind, size: 60, plays: plays[kind, default: 0]); Text(kind.rawValue).font(.face(14, .semibold)) }
                             .frame(maxWidth: .infinity, minHeight: 100)
                             .background(on ? Color.tint : .soft, in: .rect(cornerRadius: 20)).overlay { if on { RoundedRectangle(cornerRadius: 20).strokeBorder(Color.brand, lineWidth: 2) } }.contentShape(.rect)
                     }

@@ -4,6 +4,11 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ## 2026-12-28
 
+### Thêm
+
+- Ba animation theo yêu cầu của Hoi: pizza ở số dư tổng bị cắt rồi tách ra khi mở tab Groups hoặc Friends; năm vật ở khung “Start your first group” bay lơ lửng, vuốt càng nhanh bay càng mạnh; icon Type nào được chọn thì icon đó chuyển động. Bật Reduce Motion thì hiện hình tĩnh. Mới build và xem qua video mô phỏng, chưa xem trên Simulator.
+- `design/illustrations/parts.py` xuất từng lớp hình để app cho chuyển động. Bỏ `start.jpg`, thay bằng các lớp `start-*`.
+
 ### Sửa
 
 - App có giao diện bản 3, sau khi Hoi duyệt cả hình và UI: nền trắng, danh sách không có thẻ bao, tab gạch chân, ô tìm kiếm ở đầu trang, Settle up và Add expense ghim trên thanh tab, biểu đồ số dư dạng bậc trên nền chấm, Add expense có bàn phím số riêng. Tính năng và phép tính giữ nguyên.

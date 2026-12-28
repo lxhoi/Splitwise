@@ -50,7 +50,17 @@ Bản “Cắt ra, khép lại” có khối màu lớn, thẻ và viền than d
 - App tự cắt hình nguyên thành mảnh, nên không cần xuất riêng từng số người.
 - Máy bật giảm chuyển động thì hình đổi trạng thái ngay, không chạy.
 
-## 6. Còn lại
+## 6. Chuyển động
+
+| Chỗ | Chuyển động | Chạy khi nào |
+|---|---|---|
+| Pizza ở số dư tổng | Bánh nguyên, đường cắt 30° chạy qua, các miếng tách ra | Mở tab Groups hoặc Friends |
+| Khung Start your first group | Năm vật lơ lửng lệch nhịp, vuốt nhanh thì mạnh hơn rồi êm dần | Luôn chạy khi khung đang hiện |
+| Icon Type | Vali kéo tay cầm rồi nghiêng, mái nhà nhấc lên, hai trái tim đập, cờ lều bay | Chạm vào ô đó |
+
+Reduce Motion: mọi hình đứng yên ở trạng thái cuối. Cần kiểm chứng: chưa xem ba chuyển động này trên Simulator.
+
+## 7. Còn lại
 
 - Người dùng có hiểu “số mảnh là số người” hay không: Cần kiểm chứng.
 - Case study trên bryan-le đã theo bản này. Figma: chưa cập nhật.

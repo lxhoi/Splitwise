@@ -8,7 +8,7 @@ struct FriendsView: View {
     @Environment(Router.self) private var router
     var body: some View {
         Screen(title: "Friends", root: true, search: true) {
-            OverallHeader()
+            OverallHeader(tab: .friends)
             VStack(alignment: .leading, spacing: 0) {
                 Break().padding(.top, 18).padding(.bottom, 8)
                 if store.friends.isEmpty {
