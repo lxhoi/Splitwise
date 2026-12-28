@@ -4,7 +4,7 @@ import SwiftUI
 struct Art: View {
     let name: String
     let size: CGFloat
-    init(_ name: String, size: CGFloat) { self.name = name; self.size = size }
+    nonisolated init(_ name: String, size: CGFloat) { self.name = name; self.size = size }
     var body: some View {
         Image(decorative: "Art/" + name).resizable().scaledToFit().frame(width: size, height: size)
     }
@@ -274,16 +274,15 @@ struct KindArt: View {
     }
 
     private var trigger: Int { still ? 0 : plays }
-    /// Made outside the keyframe closures, which don't run on the main actor.
-    private func part(_ name: String) -> some View { Art(kind.art + "-" + name, size: size) }
+    /// Used inside keyframe closures, which don't run on the main actor.
+    nonisolated private func part(_ name: String) -> Art { Art(kind.art + "-" + name, size: size) }
 
     /// The handle comes out, the case is tipped onto its wheels and pulled, then it stands up again.
     private var trip: some View {
-        let handlePart = part("handle"), bodyPart = part("body")
-        return Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
             ZStack {
-                handlePart.offset(y: -pose.lift * size)
-                bodyPart
+                part("handle").offset(y: -pose.lift * size)
+                part("body")
             }
             .rotationEffect(.degrees(pose.turn), anchor: UnitPoint(x: 0.68, y: 0.94)).offset(x: pose.slide * size)
         } keyframes: { _ in
@@ -295,11 +294,10 @@ struct KindArt: View {
 
     /// The roof lifts, then settles back on the walls.
     private var home: some View {
-        let basePart = part("base"), roofPart = part("roof")
-        return Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
             ZStack {
-                basePart.scaleEffect(y: pose.stretch, anchor: .bottom)
-                roofPart.rotationEffect(.degrees(pose.turn)).offset(y: -pose.lift * size)
+                part("base").scaleEffect(y: pose.stretch, anchor: .bottom)
+                part("roof").rotationEffect(.degrees(pose.turn)).offset(y: -pose.lift * size)
             }
         } keyframes: { _ in
             KeyframeTrack(\.lift) { CubicKeyframe(0.13, duration: 0.28); LinearKeyframe(0.13, duration: 0.1); CubicKeyframe(-0.025, duration: 0.2); SpringKeyframe(0, duration: 0.35, spring: .init(duration: 0.3, bounce: 0.15)) }
@@ -310,11 +308,10 @@ struct KindArt: View {
 
     /// The two hearts come together and beat twice.
     private var couple: some View {
-        let greenPart = part("green"), orangePart = part("orange")
-        return Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
             ZStack {
-                greenPart.scaleEffect(pose.stretch, anchor: UnitPoint(x: 0.34, y: 0.42)).offset(x: pose.slide * size, y: pose.lift * size)
-                orangePart.scaleEffect(pose.stretch, anchor: UnitPoint(x: 0.71, y: 0.65)).offset(x: -pose.slide * size, y: -pose.lift * size)
+                part("green").scaleEffect(pose.stretch, anchor: UnitPoint(x: 0.34, y: 0.42)).offset(x: pose.slide * size, y: pose.lift * size)
+                part("orange").scaleEffect(pose.stretch, anchor: UnitPoint(x: 0.71, y: 0.65)).offset(x: -pose.slide * size, y: -pose.lift * size)
             }
         } keyframes: { _ in
             KeyframeTrack(\.slide) { CubicKeyframe(0.055, duration: 0.24); LinearKeyframe(0.055, duration: 0.56); CubicKeyframe(0, duration: 0.3) }
@@ -325,11 +322,10 @@ struct KindArt: View {
 
     /// A gust: the flag swings around its pole and the tent gives a little.
     private var other: some View {
-        let bodyPart = part("body"), flagPart = part("flag")
-        return Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
+        Color.clear.keyframeAnimator(initialValue: Pose(), trigger: trigger) { _, pose in
             ZStack {
-                bodyPart
-                flagPart.rotation3DEffect(.degrees(pose.turn), axis: (x: 0, y: 1, z: 0), anchor: UnitPoint(x: 0.467, y: 0.16), perspective: 0.3)
+                part("body")
+                part("flag").rotation3DEffect(.degrees(pose.turn), axis: (x: 0, y: 1, z: 0), anchor: UnitPoint(x: 0.467, y: 0.16), perspective: 0.3)
             }
             .scaleEffect(x: 1, y: pose.stretch, anchor: UnitPoint(x: 0.5, y: 0.88))
             .transformEffect(CGAffineTransform(a: 1, b: 0, c: -pose.slide, d: 1, tx: pose.slide * size * 0.88, ty: 0))
