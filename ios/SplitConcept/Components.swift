@@ -642,7 +642,7 @@ struct EmptyState<Actions: View>: View {
     @ViewBuilder var actions: Actions
     var body: some View {
         VStack(spacing: 0) {
-            if scene { FloatingScene(height: 230).clipShape(.rect(cornerRadius: 22)) } else { Art(art, size: 128) }
+            if scene { FloatingScene(height: 260).clipShape(.rect(cornerRadius: 22)) } else { Art(art, size: 128) }
             VStack(spacing: 6) {
                 Text(title).font(.face(24, .bold)).accessibilityAddTraits(.isHeader)
                 Text(text).font(.text).foregroundStyle(Color.muted)

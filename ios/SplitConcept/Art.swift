@@ -170,6 +170,10 @@ struct FloatingScene: View {
         let id: String
         /// The middle of the thing in the picture, so it turns around itself.
         let middle: UnitPoint
+        /// Where that middle stands: x as a part of the width, y in points.
+        let place: CGPoint
+        /// Side of its square picture, and the height of the thing itself, in points.
+        let side: CGFloat, tall: CGFloat
         /// Things closer to you drift more.
         let depth: Double
         /// How far it moves against the page as you scroll. Near things run ahead, far things stay behind.
@@ -179,11 +183,11 @@ struct FloatingScene: View {
     }
     /// From back to front.
     private static let things = [
-        Thing(id: "suitcase", middle: UnitPoint(x: 0.48, y: 0.46), depth: 0.7, slip: -0.14, period: 5.6, start: 0),
-        Thing(id: "coin", middle: UnitPoint(x: 0.77, y: 0.24), depth: 1.15, slip: -0.42, period: 3.7, start: 2.1),
-        Thing(id: "pin", middle: UnitPoint(x: 0.17, y: 0.33), depth: 1, slip: 0.2, period: 4.6, start: 4),
-        Thing(id: "cup", middle: UnitPoint(x: 0.20, y: 0.74), depth: 0.95, slip: 0.34, period: 4.1, start: 1.2),
-        Thing(id: "ticket", middle: UnitPoint(x: 0.72, y: 0.69), depth: 1.1, slip: 0.5, period: 5, start: 5.2),
+        Thing(id: "suitcase", middle: UnitPoint(x: 0.48, y: 0.46), place: CGPoint(x: 0.5, y: 132), side: 254, tall: 172, depth: 0.7, slip: -0.14, period: 5.6, start: 0),
+        Thing(id: "coin", middle: UnitPoint(x: 0.77, y: 0.24), place: CGPoint(x: 0.8, y: 54), side: 300, tall: 39, depth: 1.15, slip: -0.42, period: 3.7, start: 2.1),
+        Thing(id: "pin", middle: UnitPoint(x: 0.17, y: 0.33), place: CGPoint(x: 0.17, y: 86), side: 254, tall: 97, depth: 1, slip: 0.2, period: 4.6, start: 4),
+        Thing(id: "cup", middle: UnitPoint(x: 0.20, y: 0.74), place: CGPoint(x: 0.19, y: 196), side: 254, tall: 86, depth: 0.95, slip: 0.34, period: 4.1, start: 1.2),
+        Thing(id: "ticket", middle: UnitPoint(x: 0.72, y: 0.69), place: CGPoint(x: 0.78, y: 184), side: 254, tall: 82, depth: 1.1, slip: 0.5, period: 5, start: 5.2),
     ]
 
     var body: some View {
@@ -192,14 +196,16 @@ struct FloatingScene: View {
             .overlay {
                 TimelineView(.animation(paused: paused)) { context in
                     let _ = drift.step(to: context.date, still: still)
-                    ZStack {
+                    GeometryReader { frame in
                         // A little larger, so its edge never shows.
-                        layer("back").scaleEffect(1.3).offset(y: still ? 0 : -0.2 * drift.shift)
+                        Image(decorative: "Art/start-back").resizable().scaledToFill().frame(width: frame.size.width, height: height)
+                            .scaleEffect(1.3).offset(y: still ? 0 : -0.15 * drift.shift)
                         ForEach(Self.things) { thing in
                             let turn = drift.phase / thing.period * 2 * .pi + thing.start
-                            layer(thing.id)
+                            let spot = spot(thing, turn, width: frame.size.width)
+                            Image(decorative: "Art/start-" + thing.id).resizable().frame(width: thing.side, height: thing.side)
                                 .rotationEffect(.degrees(still ? 0 : cos(turn * 0.8) * drift.tilt * thing.depth), anchor: thing.middle)
-                                .offset(x: still ? 0 : cos(turn * 0.6) * drift.reach * 0.35 * thing.depth, y: still ? 0 : sin(turn) * drift.reach * thing.depth + drift.trail * thing.depth + drift.shift * thing.slip)
+                                .offset(spot)
                         }
                     }
                 }
@@ -209,7 +215,25 @@ struct FloatingScene: View {
             .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { old, new in drift.moved(from: old, to: new) }
     }
 
-    private func layer(_ name: String) -> some View { Image(decorative: "Art/start-" + name).resizable().scaledToFill() }
+    /// From the corner of the scene to the corner of the thing's picture.
+    private func spot(_ thing: Thing, _ turn: Double, width: CGFloat) -> CGSize {
+        var x = thing.place.x * width - thing.middle.x * thing.side
+        var y = thing.place.y - thing.middle.y * thing.side
+        if !still {
+            let sway: Double = cos(turn * 0.6) * drift.reach * 0.35 * thing.depth
+            let rise: Double = (sin(turn) * drift.reach + drift.trail) * thing.depth + drift.shift * thing.slip
+            x += CGFloat(sway)
+            y += CGFloat(held(rise, thing))
+        }
+        return CGSize(width: x, height: y)
+    }
+
+    /// Slows a thing down as it nears the edge, so nothing is ever cut off by the frame.
+    private func held(_ rise: Double, _ thing: Thing) -> Double {
+        let room = rise < 0 ? thing.place.y - thing.tall / 2 : height - thing.place.y - thing.tall / 2
+        let limit = max(Double(room) - 8, 1)
+        return limit * tanh(rise / limit)
+    }
 
     /// Keeps the motion continuous: scrolling speeds the drift up and widens it, then both ease back.
     private final class Drift {

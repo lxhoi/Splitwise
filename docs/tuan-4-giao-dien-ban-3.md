@@ -55,7 +55,7 @@ Bản “Cắt ra, khép lại” có khối màu lớn, thẻ và viền than d
 | Chỗ | Chuyển động | Chạy khi nào |
 |---|---|---|
 | Pizza ở số dư tổng | Bánh co lại lấy đà, lưỡi dao chém qua trong 0,07 giây ở góc 30°, các miếng văng rộng rồi về chỗ | Mở tab Groups hoặc Friends |
-| Khung Start your first group | Năm vật lơ lửng lệch nhịp. Khi vuốt, vật gần (vé, ly) chạy nhanh hơn trang, vật xa (đồng xu, vali) chạy chậm lại; vuốt nhanh thì bay mạnh hơn rồi êm dần | Luôn chạy khi khung đang hiện |
+| Khung Start your first group | Năm vật lơ lửng lệch nhịp. Khi vuốt, vật gần (vé, ly) chạy nhanh hơn trang, vật xa (đồng xu, vali) chạy chậm lại; vuốt nhanh thì bay mạnh hơn rồi êm dần. Không vật nào bị khung cắt | Luôn chạy khi khung đang hiện |
 | Icon Type | Vali kéo tay cầm rồi nghiêng, mái nhà nhấc lên, hai trái tim đập, cờ lều bay | Chạm vào ô đó |
 
 Reduce Motion: mọi hình đứng yên ở trạng thái cuối. Cần kiểm chứng: chưa xem ba chuyển động này trên Simulator.
