@@ -6,7 +6,8 @@ Mỗi thay đổi trong dự án được ghi vào đây, mới nhất ở trên
 
 ### Thêm
 
-- Ba animation theo yêu cầu của Hoi: pizza ở số dư tổng bị cắt rồi tách ra khi mở tab Groups hoặc Friends; năm vật ở khung “Start your first group” bay lơ lửng, vuốt càng nhanh bay càng mạnh; icon Type nào được chọn thì icon đó chuyển động. Bật Reduce Motion thì hiện hình tĩnh. Mới build và xem qua video mô phỏng, chưa xem trên Simulator.
+- Ba animation theo yêu cầu của Hoi: pizza ở số dư tổng bị cắt rồi tách ra khi mở tab Groups hoặc Friends; năm vật ở khung “Start your first group” bay lơ lửng, vuốt càng nhanh bay càng mạnh; icon Type nào được chọn thì icon đó chuyển động. Bật Reduce Motion thì hiện hình tĩnh. Mới xem qua video mô phỏng, chưa build bằng Xcode và chưa xem trên Simulator.
+- Theo góp ý của Hoi: nhát chém pizza nhanh và mạnh hơn, hai nửa văng rộng rồi mới về chỗ; năm vật ở khung “Start your first group” trượt ngược nhau theo độ sâu khi vuốt (parallax mạnh hơn).
 - `design/illustrations/parts.py` xuất từng lớp hình để app cho chuyển động. Bỏ `start.jpg`, thay bằng các lớp `start-*`.
 
 ### Sửa
